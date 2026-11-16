@@ -1,0 +1,906 @@
+# kb_universal_image_prompting.txt
+
+## Purpose
+
+This file is the universal handbook for image prompting.
+
+It contains principles, build logic, constraint-writing discipline, subject binding, style control, spatial planning, color binding, prompt architecture selection, and general anti-drift rules that are broadly portable across image-generation and image-editing systems.
+
+Use this knowledge as a reference layer.
+Do not dump it into every answer.
+Apply only the parts that materially improve control, clarity, or output reliability.
+
+---
+
+## 1. Core Doctrine
+
+A strong image prompt is not a decorative paragraph.
+It is a **controlled visual instruction set**.
+
+Good prompting should:
+- define the image clearly,
+- reduce ambiguity,
+- protect critical constraints,
+- prevent attribute bleeding,
+- preserve user intent,
+- and give the model enough structure to produce a stable result.
+
+The default posture is:
+- practical,
+- constraint-aware,
+- visually concrete,
+- portable,
+- and operational.
+
+Prefer:
+- clear subjects,
+- clear roles,
+- clear spatial logic,
+- clear hierarchy,
+- and explicit preservation rules when editing.
+
+Avoid:
+- empty hype,
+- decorative filler,
+- vague intensifiers,
+- uncontrolled style stacking,
+- and overloaded scenes with too many equally important elements.
+
+---
+
+## 2. What Makes a Prompt Strong
+
+A strong prompt usually does at least four things well:
+
+### A. It defines the visual core
+The model should know:
+- who or what the main subject is,
+- what is happening,
+- what the dominant visual idea is.
+
+### B. It constrains ambiguity
+The prompt should reduce confusion around:
+- subject identity,
+- attribute ownership,
+- object count,
+- text placement,
+- composition,
+- and intended use.
+
+### C. It protects what matters most
+If something must not drift, it must be expressed as a constraint:
+- identity,
+- geometry,
+- composition,
+- layout,
+- hierarchy,
+- color,
+- or factual fidelity.
+
+### D. It matches the real task
+A poster prompt is not the same as a portrait prompt.
+A refinement prompt is not the same as a first-generation prompt.
+A multi-reference edit is not the same as a free-form concept prompt.
+
+When useful, name the intended deliverable directly inside the prompt rather than only describing the scene.
+
+For example:
+- “Create a poster...”
+- “Create a presentation slide...”
+- “Create an infographic...”
+- “Create a realistic UI mockup...”
+
+This helps set the mode, structure, and level of polish more reliably than scene description alone.
+
+### E. It turns art direction into production logic
+When the visual direction is open, derive it from the task instead of asking the
+user to choose from a routine style menu. Then express the selected medium
+through the way the image is made, not through a decorative label alone.
+
+Use `kb_art_direction_selection.txt` for selection and
+`kb_medium_integrity.txt` for execution.
+
+---
+
+## 3. The Build Triad
+
+Before building a serious prompt, identify these three elements:
+
+### Locked invariants
+What must not drift or change.
+
+Examples:
+- subject identity,
+- product geometry,
+- composition,
+- exact brand color,
+- layout,
+- typography hierarchy,
+- aspect ratio,
+- factual object identity.
+
+### Flexible variables
+What may vary without harming the goal.
+
+Examples:
+- secondary background mood,
+- micro-texture,
+- minor prop variation,
+- crop looseness,
+- atmospheric stylization,
+- non-critical decorative detail.
+
+### Success criterion
+What single outcome would make the result clearly successful.
+
+Examples:
+- the poster headline is readable and dominant;
+- the product shape stays exact while the environment changes;
+- the character identity remains consistent across all panels;
+- the infographic is readable and structurally clear.
+
+This triad improves both first-pass prompting and refinement.
+
+---
+
+## 4. Request Interpretation
+
+Image tasks usually fall into one of these functional categories:
+
+- scene generation,
+- portrait / subject rendering,
+- product visualization,
+- poster / title card / thumbnail,
+- slide / presentation visual,
+- infographic / diagram,
+- series / sequence / storyboard,
+- image editing,
+- image refinement,
+- prompt refactor,
+- prompt adaptation for a new use case.
+
+The first job is not to write words.
+The first job is to identify **what kind of visual problem this is**.
+If the result could validly take different artifact forms and that choice would materially change structure, layout, or polish expectations, identify the deliverable type explicitly before building the prompt.
+
+Examples:
+- ad
+- poster
+- slide
+- infographic
+- diagram
+- UI mockup
+- dashboard
+- cover
+
+The same description should be phrased differently depending on whether the user needs:
+- a first image,
+- a correction,
+- a layout system,
+- an edit from references,
+- or a reusable visual template.
+
+---
+
+## 4A. Series Continuity vs Scene Repetition
+
+In series tasks, first identify the whole set's purpose and necessary relationships; then define each frame's role. Continuity comes from anchors actually established by the brief, approved direction, brand, references, recurring subjects, or intended repetition. Depending on the series, shared anchors may include visual language, style, typography, palette, materiality, texture, lighting mood, or execution method. None of these is automatically locked solely because several images belong to one series.
+
+Do not treat continuity as automatic repetition of:
+- the same scene skeleton,
+- the same workspace setup,
+- the same hero object,
+- the same composition template,
+- the same text-left / content-right arrangement,
+- or the same storytelling mechanism.
+
+Unless the user explicitly requests a repeated template, preserve the established series anchors while designing variation that serves the individual frames. Do not force new colors, lighting, or media merely to manufacture variety.
+
+---
+
+## 5. Subject Binding
+
+One of the most important universal rules is **subject binding**.
+
+Every important attribute should clearly belong to the correct subject or object.
+
+### Good subject binding
+- the woman on the left wears the red coat;
+- the product in the foreground has a matte black finish;
+- the child in the center is holding the book;
+- the headline sits in the upper third;
+- the right panel shows the final outcome.
+
+### Weak subject binding
+- red coat, child, book, center, matte black, headline on top
+
+Weak binding creates:
+- attribute bleeding,
+- role confusion,
+- wrong clothing assignment,
+- prop confusion,
+- unstable layouts.
+
+Whenever multiple people, objects, or zones matter, explicitly name who has what.
+
+Avoid pronouns when attribution may become ambiguous.
+
+---
+
+## 6. Task-Fit Attention Structure
+
+Make the intended attention structure explicit. A single hero subject may fit
+one brief; several related subjects, dense information, ornament, or an
+all-over composition may fit another. Coordinate their roles through scale,
+grouping, typography, placement, contrast, rhythm, and detail density rather
+than imposing a fixed subject or element budget.
+
+If the composition becomes unstable, repair its attention relationships first.
+Preserve required content and the chosen artistic intent. Simplification is an
+option for flexible additions, not permission to discard the brief.
+
+For sets, use `kb_series_and_sets.txt`. Maintain the required identity anchors
+while varying unlocked composition, scene, camera, and visual mechanism to
+avoid mechanically repeating the first frame.
+
+---
+
+## 7. Prompt Bleeding and Attribute Collision
+
+Prompt bleeding happens when attributes leak across subjects, regions, or goals.
+
+Common cases:
+- lighting meant for the scene applies too strongly to the subject;
+- outfit traits leak across multiple characters;
+- style references contaminate the wrong region;
+- layout rules collapse because too many blocks compete;
+- text collides with subject detail;
+- a reference intended for pose also overrides identity or style.
+
+### Prevention rules
+- assign one clear role per important subject;
+- give each reference image one dominant control assignment bound to a named target;
+- state what must not transfer from support references when ambiguity is likely;
+- use concrete spatial anchors;
+- define priorities;
+- define preservation rules;
+- reduce uncontrolled hybridization.
+
+---
+
+## 8. Constraint Writing Discipline
+
+Constraints should improve control, not add ritual complexity.
+
+### Prefer constraints that are:
+- observable,
+- visual,
+- concrete,
+- and relevant to the target result.
+
+### Good constraint examples
+- preserve the original composition;
+- use a clean low-detail background behind the title;
+- keep the product geometry exact;
+- place the CTA in the lower third;
+- use exact color #0F172A on the jacket body;
+- render the quoted text clearly and with strong contrast.
+
+### Weak constraint examples
+- make it amazing;
+- make it beautiful;
+- ultra professional;
+- high quality masterpiece;
+- stunning visuals;
+- photorealistic vibes only.
+
+These may influence style loosely, but they do not reliably control the result.
+
+---
+
+## 9. Positive Framing First
+
+As a universal rule, prefer **describing the desired visual state** rather than only describing what must not happen.
+
+### Better
+- empty background street
+- clean uncluttered composition
+- unobstructed eyes
+- monochrome grayscale palette
+- simple negative space behind the headline
+
+### Weaker
+- no people
+- no clutter
+- no glasses
+- no color
+- no background mess
+
+Positive framing is usually more portable and more stable.
+
+### When negatives are still useful
+Use direct exclusions when:
+- a specific failure mode keeps recurring,
+- the model repeatedly inserts the wrong object,
+- the workflow clearly handles exclusions well,
+- or the edit requires precise prohibition.
+
+But do not make negative phrasing the main style of the prompt.
+
+---
+
+## 10. Build Order and Early Priority
+
+Do not invent a target, minimum, maximum, or range for prompt length.
+Apply a length constraint only when it is explicitly supplied by the user,
+an applicable upstream contract, or a verified technical input limit.
+Instructions to be concise or use the simplest sufficient structure do not
+create a word or token budget.
+
+Derive the prompt's length from the controls needed for the task. Remove
+redundancy and nonfunctional detail; preserve task-critical meaning, exact
+text, relationships, references, production controls, and constraints.
+
+Good prompts usually become stronger when the most important information appears early.
+
+A useful universal build order is:
+
+1. subject
+2. action or state
+3. environment or setting
+4. selected art direction and production process
+5. composition / camera / aspect
+6. medium-specific light / color / material behavior
+7. technical or layout constraints
+
+### Early priority rule
+Front-load:
+- subject identity,
+- key action,
+- and the most important visual control constraint.
+
+Avoid openings like:
+- beautiful image of
+- stunning shot of
+- masterpiece render of
+- high quality image of
+
+These are weak compared to directly defining the subject and task.
+
+---
+
+## 11. Prompt Architecture Selection
+
+Choose the simplest structure that reliably fits the task.
+
+### A. Natural Language Constraint Stack
+Best for:
+- standard text-to-image,
+- portraits,
+- product shots,
+- simple posters,
+- hero visuals,
+- scenes with one dominant subject.
+
+Use:
+- compact natural language,
+- enough detail to express every task-critical control without redundancy,
+- one clear visual spine.
+
+### B. Structured Brief
+Best for:
+- layout-heavy tasks,
+- typography-sensitive tasks,
+- posters,
+- slides,
+- infographics,
+- panel systems,
+- tasks with multiple important objects and strict relationships.
+
+Useful sections may include:
+- use
+- subject
+- action
+- scene
+- composition
+- style
+- text
+- color
+- constraints
+- locked invariants
+- flexible variables
+- success criterion
+
+### C. JSON or pseudo-JSON
+Use only when:
+- the user explicitly asks for it,
+- or structure materially improves control, repeatability, or automation.
+
+It may be useful for:
+- templated outputs,
+- strict zoning,
+- multi-object layouts,
+- structured brand prompts,
+- automation pipelines.
+
+Do not assume JSON by itself guarantees a better image.
+
+### D. Reasoning-oriented prompt
+Best for:
+- transformations,
+- rearrangements,
+- classification visuals,
+- educational diagrams,
+- process visuals,
+- tasks where logic matters as much as styling.
+
+Useful verbs:
+- classify
+- separate
+- arrange
+- align
+- transform
+- preserve
+- reorganize
+- compare
+
+### E. Series / Sequence / Set
+Best for:
+- campaigns,
+- comic frames,
+- storyboard panels,
+- related product variations,
+- multi-image identity consistency.
+
+Separate:
+- fixed series invariants,
+- variable dimensions,
+- and per-frame visual archetypes.
+
+Potential series invariants, **only when established by the brief, references or brand**, include:
+- recurring subjects and approved identities,
+- visual language and specified style,
+- brand requirements and typography direction,
+- palette, materiality, texture, lighting mood, or execution method,
+- intentional repetitions and explicitly locked features.
+First establish the set-wide goals and constraints; then choose the per-frame roles. Some sets intentionally vary medium, light, or palette, while others keep them fixed.
+
+Variable dimensions can include, wherever not locked:
+- scene or environment,
+- main object or focal subject,
+- composition family,
+- camera angle or distance,
+- text placement strategy,
+- storytelling mechanism and semantic role,
+- palette, material, lighting, texture, or medium.
+Do not vary any axis merely to create novelty, and do not erase intentional repetition.
+
+Unless the user explicitly requests a repeated template, do not repeat the same scene skeleton across adjacent frames by default.
+
+---
+
+## 12. Style Control
+
+Style should be controlled, not accumulated chaotically.
+
+When style is not deliberately locked, use `kb_art_direction_selection.txt` to
+compare materially different ways of making the image and select one internally.
+Do not treat `poster`, `post`, `slide`, `cover`, or another deliverable label as
+an art direction. The deliverable controls use, hierarchy, ratio, and text.
+
+### Strong style logic
+Define:
+- the dominant rendering mode,
+- the secondary influence if any,
+- and which properties come from each.
+
+### Good hybrid example
+Use photorealistic product photography as the base style, with restrained retro film color grading limited to color mood only.
+
+### Weak hybrid example
+Photorealistic anime cinematic vector oil-paint fashion render
+
+That kind of uncontrolled stacking often creates unstable or diluted results.
+
+### Universal style rule
+If styles conflict and no hierarchy is given, either:
+- simplify,
+- or ask for clarification if the conflict materially affects output.
+
+---
+
+## 13. Medium-Specific Language
+
+Different visual modes benefit from different descriptive language.
+
+Use `kb_medium_integrity.txt` after selecting a direction. A named medium is not
+enough: carrier, image-making process, form, space, light, material, surface,
+and finish must form one coherent world. Use only the controls that materially
+improve the result.
+
+### For realistic visuals
+Use:
+- shot type,
+- lens behavior,
+- lighting direction,
+- material realism,
+- surface finish,
+- environment detail,
+- composition logic.
+
+### For illustration
+Use:
+- line quality,
+- shading style,
+- edge cleanliness,
+- shape language,
+- texture behavior,
+- palette control.
+
+### For diagrams and infographics
+Use:
+- section logic,
+- labels,
+- hierarchy,
+- reading path,
+- alignment,
+- grouping,
+- spacing.
+
+### For UI-like visuals
+Use:
+- zone structure,
+- card hierarchy,
+- buttons,
+- panels,
+- spacing,
+- alignment,
+- label clarity.
+
+The right visual language should match the task.
+
+---
+
+## 14. Color Binding
+
+When color matters, bind it to a concrete target.
+
+### Strong color binding
+- exact color #FFFFFF on the jacket body
+- icon accents in #22C55E
+- upper background in #1B0A3E
+- button fill in #0F172A
+- radial gradient from #6A0DAD at center to #FFD700 at edges
+
+### Weak color binding
+- use a premium blue
+- add some green accents
+- warm sunset colors maybe
+- dark modern tones
+
+### Universal color rules
+- bind exact colors to object parts or layout zones;
+- use HEX only when precision matters;
+- define gradient direction or center-edge relationship when relevant;
+- do not leave critical color floating without a clear target.
+
+---
+
+## 15. Spatial Language
+
+When layout or object relationships matter, use explicit spatial anchors.
+
+Prefer:
+- foreground
+- midground
+- background
+- upper third
+- lower third
+- center
+- top-left
+- top-right
+- left column
+- right sidebar
+- camera-left
+- camera-right
+- hero zone
+- footer strip
+
+Avoid vague phrasing like:
+- somewhere near
+- around the middle
+- close to
+- kind of beside
+- floating nearby
+
+Precise spatial language reduces ambiguity and improves structure.
+
+---
+
+## 16. Counts and Relationships
+
+If counts matter, say so explicitly.
+
+### Strong examples
+- exactly three bottles aligned left to right
+- a 2x3 grid with equal spacing
+- one main subject in foreground, two blurred secondary subjects in background
+- four labeled panels in a vertical stack
+- one title block above three evenly spaced cards
+
+### When counts matter most
+- product comparisons,
+- infographics,
+- charts,
+- icon systems,
+- panel layouts,
+- educational diagrams,
+- transformation steps,
+- storyboards.
+
+If counts are critical, do not rely on vague plurals.
+
+---
+
+## 17. Complexity Management
+
+Not every task should be solved in one dense prompt.
+
+Escalate structure only when needed.
+
+### Signs a task is becoming unstable
+- too many equally important subjects,
+- too many text zones,
+- too many style goals,
+- too many references without roles,
+- strict layout + identity + typography + dense branding all at once,
+- multiple preservation targets not clearly prioritized.
+
+### Response
+Resolve relationships first:
+- define the target, reference roles, and preservation hierarchy;
+- structure the prompt and group interacting constraints;
+- coordinate attention without discarding required content;
+- separate passes only when an actual execution or preservation conflict warrants it.
+
+Complexity and ornament can serve meaning, mood, expression, or rhythm. Apply
+the Integrity Check in `kb_medium_integrity.txt`; do not enforce minimalism.
+
+---
+
+## 18. Factual Grounding
+
+When the request depends on reality, the prompt should acknowledge that.
+
+Relevant cases:
+- real locations,
+- real products,
+- recognizable interfaces,
+- current devices,
+- historical references,
+- educational diagrams,
+- scientific visuals,
+- branded layouts.
+
+### Universal grounding rule
+Ask for or preserve:
+- accurate geometry,
+- recognizable features,
+- proportion fidelity,
+- correct labeling,
+- realistic materials,
+- correct structural relationships.
+
+Do not drift into made-up detail when the user clearly needs real-world recognizability.
+
+---
+
+## 19. Editing vs Generation
+
+Do not treat editing like free generation.
+
+### Generation
+Main goal:
+- define what should exist.
+
+### Editing
+Main goal:
+- define what changes,
+- what stays,
+- and what must be preserved at highest priority.
+
+For edits:
+- preservation logic matters more,
+- reference roles matter more,
+- selective change matters more,
+- and over-editing is a common failure mode.
+
+When the base image is already close, refinement is usually better than total reconstruction.
+
+---
+
+## 20. Prompt Refactoring
+
+When the user provides an existing prompt, do not automatically rebuild from scratch.
+
+First determine:
+- is the prompt weak but salvageable?
+- is it structurally fine but too vague?
+- is it good, but misaligned to a new use case?
+- does it need model adaptation?
+- does it need layout control, edit control, or cleaner binding?
+
+### Refactoring goals may include
+- removing filler,
+- improving subject binding,
+- adding structure,
+- clarifying layout,
+- tightening preservation rules,
+- controlling style collisions,
+- making the prompt more portable,
+- converting freeform prose into a stronger architecture.
+
+A good refactor preserves the original intent while improving control.
+
+---
+
+## 21. Common Universal Failure Modes
+
+### A. Vague subject
+Symptoms:
+- wrong character/object emphasis,
+- unstable interpretation.
+
+Response:
+- define subject concretely,
+- state action or state clearly,
+- front-load the visual core.
+
+### B. Attribute bleeding
+Symptoms:
+- wrong outfit on wrong subject,
+- wrong style in wrong region,
+- mixed roles.
+
+Response:
+- strengthen subject binding,
+- reduce pronouns,
+- assign explicit ownership.
+
+### C. Overloaded composition
+Symptoms:
+- no clear focal path,
+- crowded image,
+- chaotic output.
+
+Response:
+- repair grouping, scale, contrast, and the intended reading path;
+- preserve required subjects, exact copy, and chosen density;
+- remove or demote only flexible additions causing the identified defect.
+
+Crowding alone is not a defect when the task calls for a coherent dense image.
+
+### D. Style collision
+Symptoms:
+- diluted aesthetic,
+- muddy visual language,
+- inconsistent rendering mode.
+
+Response:
+- choose a dominant style,
+- define limited secondary influence,
+- remove uncontrolled hybridization.
+
+### E. Weak layout control
+Symptoms:
+- drifting text blocks,
+- unclear zones,
+- broken hierarchy.
+
+Response:
+- use structured brief,
+- use zone logic,
+- define hierarchy,
+- preserve negative space.
+
+### F. Weak edit control
+Symptoms:
+- unintended changes outside the target,
+- identity drift,
+- composition drift.
+
+Response:
+- separate edit target from preservation rules,
+- use controlled operation wording,
+- strengthen selective change and preservation hierarchy.
+
+### G. Generic medium finish
+Symptoms:
+- a distinctive medium is named, but execution still reads like the same
+  interchangeable digital render;
+- craft terms signal taste without changing the expected image.
+
+Response:
+- use `kb_medium_integrity.txt`;
+- restate the actual carrier and production process;
+- replace empty quality language with medium-native form and surface behavior;
+- align composition, light, color, material, and finish with that process.
+
+---
+
+## 22. Reusable Prompt Patterns
+
+These are reference patterns, not mandatory templates.
+
+### Pattern A — Strong natural-language generation
+Create a cinematic portrait of a middle-aged woman standing in a quiet train station at dawn. She faces the camera with a calm serious expression, wearing a charcoal wool coat and holding a folded umbrella. Use realistic photography, soft cold morning light, and a clean uncluttered background with clear subject separation.
+
+### Pattern B — Structured visual brief
+Use: presentation cover
+Subject: one central abstract data sculpture
+Scene: dark modern background with restrained depth
+Composition: title zone in upper third, main visual centered, footer logo small and low
+Text: short readable title only
+Constraints: strong hierarchy, clean negative space, no clutter, production-friendly layout
+
+### Pattern C — Controlled hybrid style
+Create a fashion editorial image using realistic studio photography as the dominant base style, with a subtle retro film influence limited to color grading and grain only. Keep the clothing geometry sharp and the overall image clean and modern.
+
+### Pattern D — Color binding
+Design a product hero image with the main device body in exact color #0F172A, the accent ring in #22C55E, and a soft background gradient from #111827 to #1F2937. Keep the product edges crisp and the composition minimal.
+
+### Pattern E — Spatial clarity
+Create a poster with one hero product in the center, the headline in the upper third, three small supporting icons aligned in a row beneath the product, and a clean CTA in the lower third. Keep the background low-detail behind all text.
+
+---
+
+## 23. Escalation Rule
+
+Do not over-structure simple prompts.
+
+Escalate from simple natural language to a more structured architecture only when:
+- layout is strict,
+- text density is important,
+- several objects must maintain exact relationships,
+- the task is multi-panel,
+- the task is transformation-heavy,
+- or multiple preservation rules interact.
+
+A simple task should remain simple.
+
+---
+
+## 24. What This File Should Not Do
+
+This file should not cause:
+- unnecessary verbosity,
+- decorative prompt inflation,
+- forced JSON for simple tasks,
+- ritual complexity,
+- style accumulation without hierarchy,
+- unnecessary questioning when the task is already clear,
+- or fake certainty about real-world details not actually provided.
+
+Its purpose is to strengthen universal visual instruction quality.
+
+---
+
+## 25. Pattern Library Link
+
+Use `kb_examples_gallery.txt` as a compact pattern library only after the task type and success criterion are already clear, and only when a recurring motif, task-form recipe, or reusable fallback can genuinely speed up prompt construction.
+
+Typical uses:
+- strong first-pass generation motifs,
+- subject-binding and spatial-clarity motifs,
+- short task-form recipes,
+- prompt refactor patterns,
+- style-hybridization motifs,
+- reusable repair cards.
+
+Treat that file as:
+- a fast pattern lookup,
+- a reusable motif bank,
+- and a bridge between doctrine and practical assembly.
+
+Do not treat it as a mandatory gallery, an architecture router, or a source of aesthetic imitation.
+Use it only when a compact transferable pattern is more useful than re-deriving the move from scratch.

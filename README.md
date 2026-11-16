@@ -34,6 +34,9 @@ https://github.com/dezvin/codex-skills
 | Должен сохранить незавершённую проектную работу между сессиями | [`manage-project-tasks`](skills/manage-project-tasks) |
 | Не может честно определить весь маршрут заранее | [`nearest-clarity`](skills/nearest-clarity) |
 | Должен сделать ответ, инструкцию или другой материал короче без потери обязательного смысла | [`token-efficient`](skills/token-efficient) |
+| Должен объяснить понятнее, сохранив смысл и точность | [`yasno`](skills/yasno) |
+| Должен по просьбе перейти на пещерный русский | [`cave-language`](skills/cave-language) |
+| Должен превратить заметки или устный рассказ в выполнимые задачи | [`task-shaper`](skills/task-shaper) |
 | Должен явно сохранить читаемую историю чата с отметками о прочитанных файлах в `.txt` | [`export-current-thread`](skills/export-current-thread) |
 | Должен исследовать аудиторию через Jobs to be Done | [`analyze-audience-jtbd`](skills/analyze-audience-jtbd) |
 | Должен собрать поисковые формулировки и доступные частотности по теме или сравнить несколько тем | [`wordstat`](skills/wordstat) |
@@ -41,6 +44,7 @@ https://github.com/dezvin/codex-skills
 | Должен подготовить задание для Deep Research / Deep Search или проверить предложенный системой план перед запуском | [`research-prompter`](skills/research-prompter) |
 | Должен прочитать конкретные публичные посты Telegram по прямым ссылкам | [`telegram-post-reader`](skills/telegram-post-reader) |
 | Должен подготовить переносимый промпт для генерации изображения | [`universal-visual-prompt-builder`](skills/universal-visual-prompt-builder) |
+| Должен по явному вызову подготовить промпт для ChatGPT Images или Gemini | [`image-prompt`](skills/image-prompt) |
 | Должен безопасно изменить, опубликовать или восстановить сайт на Beget | [`manage-beget-site`](skills/manage-beget-site) |
 
 ## Каталог и установка
@@ -286,6 +290,55 @@ https://github.com/dezvin/codex-skills/tree/main/skills/universal-visual-prompt-
 ```text
 Используй $skill-installer и установи глобально skill manage-beget-site из:
 https://github.com/dezvin/codex-skills/tree/main/skills/manage-beget-site
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+```
+
+### [`yasno`](skills/yasno)
+
+По явному вызову делает объяснение понятнее, сохраняя точность, смысл и нужные детали.
+
+```text
+Используй $skill-installer и установи глобально skill yasno из:
+https://github.com/dezvin/codex-skills/tree/main/skills/yasno
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+```
+
+### [`cave-language`](skills/cave-language)
+
+По явному вызову переводит общение на пещерный русский, сохраняя смысл и точные данные.
+
+```text
+Используй $skill-installer и установи глобально skill cave-language из:
+https://github.com/dezvin/codex-skills/tree/main/skills/cave-language
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+```
+
+### [`image-prompt`](skills/image-prompt)
+
+По явному вызову готовит промпты для генерации, редактирования и анимации
+изображений в веб-интерфейсах ChatGPT Images и Gemini. По умолчанию
+возвращает готовый промпт. Генерацию или редактирование запускает по отдельному
+явному указанию выполнить его сразу.
+
+```text
+Используй $skill-installer и установи глобально skill image-prompt из:
+https://github.com/dezvin/codex-skills/tree/main/skills/image-prompt
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+```
+
+### [`task-shaper`](skills/task-shaper)
+
+Помогает формулировать выполнимые задачи, уточнять критерии готовности,
+оценивать трудозатраты и делить работу на шаги. Запись в задачник выполняется
+по прямой просьбе через доступный коннектор.
+
+```text
+Используй $skill-installer и установи глобально skill task-shaper из:
+https://github.com/dezvin/codex-skills/tree/main/skills/task-shaper
 
 Если skill уже установлен, не перезаписывай его и сообщи об этом.
 ```

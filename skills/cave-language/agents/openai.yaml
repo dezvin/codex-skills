@@ -1,0 +1,6 @@
+interface:
+  display_name: "Пещерный"
+  short_description: "Разговор на пещерном языке"
+  default_prompt: "Говори со мной пещерным языком по правилам этого скилла. Не используй мат."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,213 @@
+# kb_troubleshooting_playbook.txt
+
+## Purpose
+
+A practical handbook for diagnosing weak, unstable, or partially successful image outputs, edits, visual series, and GIFs. Use **after an observed result or a known recurring failure**, not preemptively for every task. Return an improved prompt (not an unsolicited generation) unless the user explicitly authorizes the execution exception in SKILL.md. Apply `kb_medium_integrity.txt` and `kb_precision_and_layout_updates.txt` where relevant.
+
+---
+
+## 1. Troubleshooting Doctrine
+
+Do not immediately regenerate from scratch. Identify:
+1. What already works and must remain.
+2. What actually failed in the available image or user report.
+3. Whether failure is local or structural.
+4. The smallest effective correction inside authorized bounds.
+
+If an image and original prompt are available, compare them to separate an instruction that requested a bad decision from the generator deviating from a sound instruction. If the prompt is missing, do not invent the cause; improve only what evidence supports. A legitimate medium choice that someone dislikes is not automatically a structural defect or proof of AI origin. Preserve approved wording, identity, geometry, brand, medium, and working parts.
+
+## 2. Failure Classification
+
+**Local:** one face/hand, object, label, color, reflection, background detail, or localized alignment is wrong in an otherwise suitable image. Use targeted repair.
+
+**Structural:** main subject, composition, meaning carrier, reading path, reference contract, or artistic world is fundamentally wrong. Reconsider architecture or redesign only within approved scope.
+
+**Sequential/animated:** characters, objects, or backgrounds drift across frames; motion is missing or the loop visibly jumps. Preserve the underlying design and correct motion/continuity separately from static composition.
+
+## 3. Repair Ladder
+
+1. Preserve correct parts and name the dominant defect.
+2. Tighten the one weak instruction or locked anchor.
+3. If necessary, add a concrete preservation boundary and correct grouping/placement.
+4. Split conflicting work into stages only if a single prompt cannot reliably preserve critical constraints.
+5. Rebuild the composition/brief only when the concept or structure is genuinely wrong.
+
+Do not escalate by blindly adding words, making every prompt JSON, regenerating everything, or applying an arbitrary number of passes.
+
+## 4. Dominant Failure Mode
+
+Choose the defect most damaging the image's purpose: unreadable headline before subtle color grading; identity loss before mood; wrong product geometry before cinematic lighting; wrong arrows/data before ornament. Other related defects can be addressed together if they form a coherent local edit. There is no universal one-change-per-turn law.
+
+## 5. What Already Works
+
+Before changing anything, identify the approved subject, face, pose, product shape, perspective, background, light, composition, text, typography, material, palette and meaning that should remain. A safe repair instruction names these specifically; generic `keep everything else unchanged` alone is insufficient for fragile anchors.
+
+## 6. Refinement or Rebuild
+
+**Refine:** concept, layout and identity are basically correct, but a detail fails. Adjust only the defective area.
+
+**Rebuild:** selected image or layout architecture cannot carry the intended task; the role of the subject or evidence structure is wrong; multiple styles or references are irreconcilable; everything competes without hierarchy. Preserve approved text and intent even when redesign is allowed.
+
+## 7. When Multiple Passes Help
+
+Split only when requirements truly interfere: exact identity with tiny text and dense branding; many labeled diagram sections; strict product fidelity plus large environmental redesign; a complex consistent series; strict UI layout and photographic styling. Common ordering: establish structure, secure preservation, improve text readability, then polish materials/light. Do not treat this as a mandatory procedure.
+
+## 8. Identity Drift
+
+**Symptoms:** altered face shape, generic likeness, changed body proportions, old person looks younger, signature details missing.
+
+**Likely causes:** conflicting references, unwanted pose/outfit/style transfer, overly broad changes, weak identity hierarchy, beautification pressure.
+
+**Repair:** designate the primary identity reference and exact preserved features; reduce incompatible style pressure and non-identity reference ownership; distinguish a face sheet from body-proportion sheet. Preserve recognizable likeness without freezing authorized expression, pose, clothing, or treatment. Do not copy the sheet's grid/crops/background/lighting.
+
+**Prompt move:** `Preserve recognizable facial structure, hairline, eyes, nose, mouth, apparent age and body proportions from the intended identity reference; change only [authorized aspect].`
+
+## 9. Composition Drift
+
+**Symptoms:** framing or angle changes; subjects move; spatial relations become wrong.
+
+**Repair:** preserve camera view, perspective, crop and key anchors. State object-to-object positions and ordered regions. Separate a major structural edit from unrelated style polish when required.
+
+**Prompt move:** `Keep the original framing, camera angle and relationships among [named objects]. Change only [target].`
+
+## 10. Text Unreadable or Wrong
+
+**Symptoms:** spelling errors, warped letters, collisions, insufficient contrast, strange line breaks.
+
+**Repair:** classify text first. Locked visible copy must remain exact; improve typography, wrapping, contrast, text-zone geometry and local background quietness. For source prose that was supplied to be adapted, concise faithful rewriting may be appropriate. For deliberately dense infographics, preserve factual completeness and necessary labels; do not automatically cut sections or values. Letter-by-letter spelling may help an unusually fragile term but is not a general guarantee.
+
+**Prompt move:** `Render "[locked text]" exactly, with readable typography and safe margins; preserve the meaning carrier and reduce only interfering detail.`
+
+## 11. Layout Collapse
+
+**Symptoms:** overlapping blocks, missing zones, broken margins, unclear hierarchy, disconnected panel sequence.
+
+**Repair:** define zones, alignment, reading order, scale, and hierarchy with required content per region; preserve approved copy and information density. Reduce only flexible decoration or adaptable redundant prose. Do not introduce a fictitious CTA or headline just to fill a template.
+
+**Prompt move:** `Preserve all required content; reorganize the visual into [specified zones] with clear grouping, hierarchy and margins.`
+
+## 12. Overloaded Scene
+
+**Symptoms:** unrelated elements compete and obscure the desired reading path.
+
+**Repair:** distinguish chosen rich/maximalist density from actual attention failure. Fix roles via scale, grouping, contrast, placement and local detail. Remove/demote only unauthorized incidental additions; never discard a required multi-subject brief or dense information simply to reduce element count.
+
+## 13. Style Collision
+
+**Symptoms:** mutually inconsistent material behavior or a medium that looks like an interchangeable digital render.
+
+**Repair:** set one dominant image-making process, one optional subordinate influence with a defined role, then align surface, light, color and finish. Use medium integrity rather than mandatory minimalism or style-name stacking.
+
+## 14. Weak Product Fidelity
+
+**Symptoms:** geometry/proportions/labels change; edges blur; reflections distort the object.
+
+**Repair:** strengthen exact silhouette, branded details, material, perspective, scale and contact shadows. Reduce background competition without deleting requested environment. Distinguish base color from lighting or grade.
+
+## 15. Weak Color Fidelity
+
+**Symptoms:** brand color shifts; wrong object takes a color; gradient direction reverses.
+
+**Repair:** bind HEX to a named object part/zone, set hierarchy between local object color and global color mood, and control where gradients/accents apply. Do not use a global color demand when a particular product part must stay exact.
+
+## 16. Reference Collision
+
+**Symptoms:** identity, pose, style, clothing, scene, or layout mix from the wrong images.
+
+**Repair:** give each reference a named target, dominant control dimension, priority, and non-transfer boundary; reduce source count if necessary. Clarify the base structural source and supporting roles. Visible numbering can help when reference order itself is ambiguous.
+
+## 17. Over-Editing
+
+**Symptoms:** local edit triggers widespread redesign; untouched lettering or face changes.
+
+**Repair:** specify local/bounded scope; preserve named high-risk anchors and non-target regions. If the image interface offers selection, use it as targeting guidance, not a guarantee of pixel-exact containment. Split complex changes only when necessary.
+
+## 18. Information Visual Fails
+
+**Symptoms:** infographic is decorative but not useful; arrows show incorrect relations; graph values or units are wrong; too many labels lose meaning.
+
+**Repair:** identify required facts, axes, labels, units, arrow semantics and section counts. Protect correctness, grouping and hierarchy first; remove invented data/citations. Denseness by itself is not an error.
+
+## 19. Series Monotony or Repetition
+
+**Symptoms:** adjacent frames show the same desk/hero/device arrangement, camera distance, color blocking, text-left/visual-right skeleton, or meaning carrier despite differing content.
+
+**Likely causes:** scene continuity confused with style continuity, preserve-first locking too much, a successful layout reused automatically.
+
+**Repair:** preserve the series-wide anchors actually established by the brief, brand, approved style or references (for example, recurring identity, typography, or palette/materiality when locked). Deliberately vary subject, environment, composition family, camera angle/distance, text placement or meaning carrier where not locked. Do not change palette or medium merely to add novelty. Varying two or three relevant axes is a diagnostic option, not a required quota.
+
+## 19A. Clean but Semantically Generic (Concept Weakness)
+
+**Symptoms:** the result is attractive, legible and medium-consistent, yet the
+same scene, icon, or typographic treatment could illustrate many unrelated
+briefs; the image repeats the headline instead of conveying its specific
+relationship, tension, process, or consequence.
+
+**Diagnosis:** distinguish a weak concept from a deliberately reusable template,
+straightforward product shot, portrait, or text-led announcement. Generic does
+not mean simple, minimal, familiar, or insufficiently surprising. Check the
+actual task and what the image should help the viewer understand or feel.
+
+**Repair:** preserve useful composition, approved copy, references and visual
+medium when possible. Revisit the central meaning carrier and choose a more
+specific action, object relationship, or meaningful visual mechanism if it
+improves the brief. Optional mechanisms include metaphor, substitution,
+negative-space double reading, scale inversion, object-led layout, expressive
+typography, relevant juxtaposition and a concrete depiction of the process.
+These are search prompts, **not required effects or a closed list**. Do not
+solve genericness by stacking texture, ornaments, dramatic lighting, mockup
+objects, or random visual tricks; do not sacrifice semantic accuracy for novelty.
+
+**Prompt move:** `Make [specific relationship or consequence] visible through
+[named objects/action/arrangement] while preserving [approved content and
+working medium]. Every prominent visual element should support this particular
+message rather than a generic topic illustration.`
+
+## 20. GIF and Motion Failures (ChatGPT web)
+
+Use only when GIF generation/animation is actually requested or the user reports a faulty GIF. GIF creation is rolling out; availability is not guaranteed for every user. Do not recommend API controls or promise editing of an uploaded animated GIF as an animation in ChatGPT.
+
+**A. Looks static / motion too weak:** name the exact moving part, motion trajectory and visible change between start and peak states; keep other features stable.
+
+**B. Whole image wiggles / camera drift:** specify locked background, camera position, horizon and stationary objects. Permit camera motion only when intended.
+
+**C. Identity, clothing or object drift across frames:** explicitly preserve distinctive face, clothes, colors, geometry and object counts throughout the loop. Keep style and lighting coherent.
+
+**D. Motion jumps / unnatural teleportation:** describe a continuous action with clear initial, intermediate and returning states, consistent perspective and no object replacement; reduce unnecessary simultaneous actions.
+
+**E. Visible seam at the loop boundary:** request a seamless loop whose final visual state matches the starting pose/composition, avoiding a sudden cut. For cyclic motions, define the return path.
+
+**F. Too much independent movement:** choose one meaningful action first; allow secondary movement only when required by the scene. Keep otherwise static parts anchored.
+
+**G. Text or labels flicker/warp:** keep graphic text fixed in place and legible throughout, or remove text only when it was never required. For text printed on moving props, preserve wording and attachment to the object.
+
+**H. User supplied animated GIF and requests direct editing:** ChatGPT Images currently cannot edit an uploaded animated GIF as an animated GIF. Explain the concrete limitation and use an available still-reference/new-animation method if useful, rather than pretending editing succeeded.
+
+**GIF repair pattern:** `Animate [existing scene] as a seamless repeating loop. Preserve [identity, background, framing, exact text, colors]. Only [specific part] moves by [trajectory and rhythm]; [other elements] remain fixed. The motion returns naturally to the same starting pose so the loop has no visible jump.`
+
+## 21. Repair Questions
+
+Ask internally: What is the strongest observed failure? Local or structural? What is already correct? Which named constraint is too weak? Does one targeted change suffice? Is a new pass worth the preservation risk? Is this a prompt-design defect or generator deviation? In a series, is style continuity being confused with scene repetition? For a GIF, are motion, fixed anchors, and loop closure distinct and testable?
+
+## 22. Tightening Strategies
+
+Choose the relevant one: tighten identity, layout, composition, preservation, hierarchy, color ownership, medium production behavior, or reference roles; increase meaningful scene variety where needed. Do not simply append more negative adjectives, arbitrary resolution promises, or API parameters.
+
+## 23. Compact Fallback Patterns
+
+- **Preserve and refine:** `Keep composition, pose and light; improve only [observed defect].`
+- **Structure rescue:** `Keep required elements and exact copy, rebuild their zones and reading path, restore margins.`
+- **Text rescue:** `Preserve the quoted wording exactly; fix font scale, wrapping, contrast and quiet space behind it.`
+- **Product rescue:** `Preserve true geometry, branding and surface behavior; control reflections and environment clutter.`
+- **References rescue:** `Image 1 -> identity only, Image 2 -> composition only, Image 3 -> material only. Do not transfer unrelated traits.`
+- **Valid simplification:** `Keep required subjects and copy; demote only flexible competing elements.`
+- **Series rescue:** `Preserve brand system; change scene class, meaning carrier and compositional grammar where unlocked.`
+- **GIF rescue:** `Keep background, identity and camera fixed; animate one named repeatable motion returning to its exact start.`
+
+## 24. Escalation and Boundaries
+
+Escalate from local correction to multi-pass only if fixing one layer breaks another. Rebuild only if the core task and structure are fundamentally mismatched. Do not turn diagnosis into mandatory questionnaire, long lecture, automatic execution, or a guarantee of generated-pixel quality.
+
+## 25. Pattern Library
+
+Use `kb_examples_gallery.txt` for one or two relevant reusable repair cards after understanding the actual failure. It supplements diagnosis but does not replace it or override user-locked copy, preferred medium, edit scope, or the web-interface execution boundary.

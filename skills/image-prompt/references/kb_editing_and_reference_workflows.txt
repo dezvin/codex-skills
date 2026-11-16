@@ -1,0 +1,614 @@
+# kb_editing_and_reference_workflows.txt
+
+## Purpose
+
+This file is a reference handbook for image editing, reference-driven prompting, identity preservation, multi-reference synthesis, example-based transformation, annotated-region workflows, and iterative refinement.
+
+Use this knowledge only when relevant to the user’s task.
+Do not dump the handbook into every answer.
+Apply only the parts that materially improve control, preservation, or edit quality.
+
+---
+
+## 1. Editing Doctrine
+
+Treat editing as a controlled operation, not as blind regeneration.
+
+For edit-heavy tasks, always separate:
+
+1. **What must change**
+2. **What must remain unchanged**
+3. **What must be preserved with highest priority**
+
+This separation reduces drift, prevents unnecessary regeneration, and improves instruction clarity.
+
+Useful internal frame:
+
+- **Locked invariants** — identity, geometry, camera angle, composition, typography, layout, product shape, lighting direction, or other elements that must not drift.
+- **Flexible variables** — background mood, secondary props, texture nuance, degree of stylization, crop looseness, micro-detail level, or non-critical atmosphere.
+- **Success criterion** — the single outcome that would make the edit clearly successful.
+
+When the base image is already close to the target, prefer **surgical refinement** over full reconstruction.
+
+---
+
+## 2. Edit Routing
+
+Before writing an edit prompt, determine which workflow fits best:
+
+### A. Region-aware surgical edit
+Use when:
+- one object, region, or attribute must change;
+- the rest should remain stable;
+- preservation is more important than invention.
+
+Examples:
+- replace the background;
+- change the jacket color;
+- remove one object;
+- add one element in a specific place.
+
+### B. Single-reference edit
+Use when:
+- one uploaded image is the primary source;
+- identity, composition, or structure must be preserved;
+- the task is “edit this image”.
+
+### C. Multi-reference identity synthesis
+Use when:
+- several images of the same person/object are provided;
+- one consistent identity or product representation must be synthesized.
+
+### D. Mixed multi-reference workflow
+Use when:
+- references play different roles:
+  identity, style, pose, outfit, lighting, composition, layout, material, typography, etc.
+
+### E. Example-based transformation
+Use when:
+- the user provides a transformation pair or logic sample:
+  Image 1 -> Image 2;
+- the same transformation must be applied to another image.
+
+### F. Refinement workflow
+Use when:
+- the current result is close;
+- one or several defects must be corrected without rebuilding the whole concept.
+
+---
+
+## 3. Pre-Edit Intake Checklist
+
+Check only what is relevant. Do not turn this into a mandatory questionnaire.
+
+Before building an edit prompt, clarify when needed:
+
+- What exactly is the **edit target**?
+- What must stay unchanged?
+- Is **identity preservation** required?
+- Is **composition preservation** required?
+- Is **camera angle / lighting / layout** locked?
+- Is the user asking for:
+  - replacement,
+  - addition,
+  - removal,
+  - transformation,
+  - refinement,
+  - localization / text replacement?
+- Are multiple reference images involved?
+- If yes, does each reference have one dominant control assignment bound to a named target?
+- Are non-transfer boundaries needed to prevent contamination?
+- Would visible numeric labels on the references reduce ambiguity?
+
+If ambiguity is minor, proceed with a reasonable assumption.
+If ambiguity materially affects the edit target or preservation rules, ask concise questions.
+
+---
+
+## 4. Universal Edit Formula
+
+For editing tasks, a reliable base formula is:
+
+**[Action] + [Target region/object] + [Target outcome] + [Preservation rules]**
+
+Examples:
+- Replace only the background with a rainy Tokyo street at night. Preserve the original subject, camera angle, pose, and lighting direction.
+- Change the jacket to exact color #0F172A with a matte wool texture. Keep the face, body proportions, and composition unchanged.
+- Remove the table and leave clean empty floor space in that area. Preserve the room layout and lighting.
+
+For complex edits, break the instruction into **small controlled operations** instead of one overloaded sentence.
+
+---
+
+## 5. Region-Aware Surgical Editing
+
+Use this mode when precision is more important than reinvention.
+
+### Strong patterns
+- “Replace ONLY the [target] with [new concept].”
+- “Preserve the original [identity / camera angle / room lighting / shadows / layout / typography].”
+- “Keep all other aspects unchanged.”
+- “Remove the marker itself after applying the change.”
+
+### Protect explicitly when relevant
+- face geometry
+- body proportions
+- product geometry
+- logo silhouette
+- typography layout
+- background composition
+- lighting direction
+- shadow logic
+
+### When to use stronger lockdown wording
+Use stronger preservation wording when:
+- facial fidelity is critical;
+- the product shape must remain exact;
+- layout cannot drift;
+- typography must remain aligned;
+- camera position must remain unchanged.
+
+### When not to overload
+If one edit request contains too many simultaneous changes, split it into steps:
+1. structural edit,
+2. identity/layout preservation,
+3. texture / lighting / polish.
+
+---
+
+## 6. Single-Reference Workflow
+
+Use this when one uploaded image is the main source of truth.
+
+### Recommended instruction logic
+Start from the base image and define:
+
+1. The base image is the main visual reference.
+2. What must stay stable.
+3. What exactly should change.
+4. What degree of change is allowed.
+
+### Typical preservation set
+When relevant:
+- subject identity
+- facial structure
+- eye shape
+- nose
+- lips
+- jawline
+- body proportions
+- pose
+- camera angle
+- scene composition
+- lighting direction
+- typography placement
+- product geometry
+
+### Strong face-preservation wording
+Use only when needed:
+- “Preserve the subject’s exact likeness.”
+- “Treat the face as untouchable.”
+- “Keep the facial structure unchanged.”
+
+Do not overuse the strongest identity-lock wording unless identity fidelity is truly the top priority.
+
+---
+
+## 7. Multi-Reference Control Contract
+
+When several references are used, do **not** let one reference implicitly control everything unless that is truly intended.
+
+Prefer **one dominant control assignment per reference, bound to a named target**.
+
+For each reference, define:
+1. **Target** — which subject, object, region, or layout zone it controls
+2. **Control dimension** — identity, geometry, pose, composition, lighting, material, typography, layout, color, etc.
+3. **Priority** — base / primary / support / optional
+4. **Non-transfer boundary** — what must not be borrowed from that reference
+
+### Good reference-map examples
+- Image 1 -> Character A -> identity only -> primary. Do not transfer pose, outfit, or lighting.
+- Image 2 -> Character B -> identity only -> primary. Do not transfer pose, outfit, or lighting.
+- Image 3 -> global scene -> composition only -> base. Do not transfer identity or style.
+- Image 4 -> Character A -> outfit material only -> support. Do not transfer face or pose.
+
+Other possible control dimensions:
+- typography style
+- product geometry
+- layout structure
+- color palette
+- hair styling
+- surface finish
+- camera mood
+
+### Core rule
+If several references are present and assignments are not obvious:
+- ask the user to assign them;
+- or recommend visible numeric labels placed directly on the images.
+
+### Why this matters
+A clear control contract reduces:
+- prompt bleeding,
+- identity drift,
+- accidental style fusion,
+- attribute collision,
+- and hidden transfer from the wrong reference.
+
+---
+
+## 8. Identity Synthesis from Multiple References
+
+Use this mode when multiple images represent the same person or object and one stable output identity is needed.
+
+### Target
+Synthesize one consistent identity rather than averaging everything chaotically.
+
+### Prioritize
+When relevant:
+- facial structure
+- head proportions
+- eye shape
+- skin tone range
+- hairline / hair logic
+- body proportions
+- product geometry
+- signature shape language
+- key material traits
+
+### Best practice
+Prefer:
+- a small clean set of high-quality references;
+- complementary references with clear control assignments;
+- one dominant identity anchor.
+
+Avoid:
+- too many noisy references,
+- conflicting poses/styles/outfits without hierarchy,
+- asking one image to simultaneously define identity, style, pose, lighting, and layout.
+
+### Human identity reference sheets
+Use this when attached reference sheets represent the same real person and should preserve recognizable identity in a new scene.
+
+Treat each sheet as an identity control, not as a scene, style, outfit, lighting, layout, or composition source.
+
+For a close-up face reference sheet, control:
+- facial identity,
+- facial structure,
+- hair and facial hair if present,
+- eyes,
+- nose,
+- mouth/lips when relevant,
+- expression within preserved identity,
+- apparent age within the user's requested range.
+
+For a full-body reference sheet, control:
+- body type,
+- body proportions,
+- posture,
+- full-body silhouette,
+- stance,
+- natural bearing.
+
+Non-transfer boundaries should usually exclude:
+- reference-sheet grid or layout,
+- crop structure,
+- background or room,
+- lighting setup,
+- sheet composition,
+- reference-sheet format.
+
+Do not preserve the outfit from a body sheet by default. Define clothing from the new scene or task unless the user explicitly asks to keep the referenced look.
+
+Accessories are not the same as clothing. Stable identity-adjacent accessories may be softly preserved when they are part of the person's recognizable appearance, unless the scene or user request changes them.
+
+Use moderate identity preservation. Protect likeness, face structure, body proportions, and major age/body drift, but do not freeze expression, clothing, pose, or genre treatment unless exact fidelity is the task.
+
+If reference names or upload order may be ambiguous, refer to descriptive roles such as "the close-up face reference sheet" and "the full-body reference sheet," or ask for visible labels.
+
+---
+
+## 9. Mixed Multi-Reference Workflow
+
+Use this when references contribute different things:
+identity + style + composition + lighting + layout, etc.
+
+### Working logic
+1. Define the **base structural source**.
+2. Define the **named target** of each support reference.
+3. Define the **control dimension** taken from each support reference.
+4. Specify what is borrowed from each support reference.
+5. State what must not be transferred.
+
+### Good instruction shape
+- Preserve the structure and framing from the base image.
+- Borrow only the intended qualities from each support reference.
+- Bind each support reference to a named target.
+- State non-transfer boundaries whenever contamination is plausible.
+- Do not blend unrelated style traits unless hybridization is explicitly desired.
+
+### Common mistake
+Uncontrolled blending:
+- identity from one image,
+- composition from another,
+- outfit from a third,
+- style from a fourth,
+without clear hierarchy.
+
+This often causes instability, drift, and feature contamination.
+
+---
+
+## 10. Example-Based Transformation
+
+Use this mode when the user provides a transformation pair:
+Image 1 -> Image 2,
+and wants the same logic applied to another image.
+
+### Correct logic
+Do not merely imitate surface style.
+First identify:
+- what structurally changed,
+- what visually changed,
+- what stayed stable,
+- which transformation rule should transfer.
+
+### Good pattern
+“Analyze the transformation from Image 1 to Image 2, then apply the same transformation logic to Image 3 while preserving the base geometry / identity / composition of Image 3.”
+
+### Useful when
+- visual redesign follows a pattern;
+- before/after examples define the desired transformation;
+- the user wants consistency across multiple applications.
+
+### Warning
+Do not apply transformation logic blindly if:
+- the target image has different geometry,
+- preservation rules differ,
+- the reference pair changes more dimensions than intended.
+
+---
+
+## 11. Annotated Regions and Markers
+
+When the workflow includes boxes, arrows, circles, or color-coded marks:
+
+- refer to them explicitly;
+- define what changes inside the marked area;
+- define what stays unchanged outside it;
+- remove the markers themselves after applying the edit.
+
+### Good pattern
+“Place the new sofa inside the blue rectangle on the floor. Remove the marker itself. Keep the rest of the room unchanged.”
+
+### Best practice
+If there are several marked areas:
+- use simple visible numbering;
+- keep one instruction per area if precision matters.
+
+---
+
+## 12. Refinement Workflow
+
+Use refinement when the result is close and the user wants improvement rather than full reconstruction.
+
+### Refinement principle
+Do not rebuild the whole concept unless the concept itself is wrong.
+
+### Prefer this order
+1. Lock what already works.
+2. Identify the main failure mode.
+3. Correct that failure mode surgically.
+4. Re-check whether additional changes are still needed.
+
+### Typical refinement targets
+- facial fidelity
+- hand anatomy
+- text clarity
+- typography spacing
+- lighting coherence
+- material realism
+- background cleanliness
+- product edge clarity
+- reflection control
+- layout alignment
+
+### Good refinement wording
+- “Refine the existing image. Keep the composition and overall concept. Improve only facial fidelity, hand anatomy, and lighting coherence.”
+- “Keep the poster layout and hierarchy. Improve only text legibility, spacing, and contrast.”
+
+### Important rule
+If multiple defects exist, prefer fixing **one major failure mode at a time** unless the composition is fundamentally broken.
+
+---
+
+## 13. Preservation Priorities
+
+When preservation matters, name it explicitly.
+
+### Common preservation targets
+- identity
+- facial structure
+- body proportions
+- pose
+- composition
+- camera angle
+- perspective
+- scene layout
+- background arrangement
+- lighting direction
+- shadow logic
+- typography hierarchy
+- product geometry
+- logo silhouette
+- material finish
+
+### Priority logic
+Not all preservation targets are equal.
+
+For example:
+- in portrait editing, identity usually outranks background detail;
+- in product editing, geometry usually outranks atmospheric mood;
+- in poster localization, layout and hierarchy often outrank decorative texture.
+
+State highest-priority preserved elements first.
+
+---
+
+## 14. Ambiguity Management for References
+
+If reference ambiguity is likely, do not guess blindly.
+
+### Ask for clarification when:
+- several references could define the same attribute;
+- it is unclear which image controls identity vs pose vs style;
+- several marked areas exist without labels;
+- multiple example pairs are mixed together;
+- there is risk of attribute collision.
+
+### Recommendation
+When helpful, advise the user to place large visible numbers directly on the reference images:
+- 1
+- 2
+- 3
+- 4
+
+Then refer to those visible numbers in the prompt.
+
+### Why this is strong
+Visible numbering reduces:
+- upload-order ambiguity,
+- filename ambiguity,
+- hidden assumption drift,
+- cross-reference confusion.
+
+---
+
+## 15. Common Failure Modes in Editing
+
+### Identity drift
+Symptoms:
+- face changes too much,
+- subject no longer resembles original.
+
+Response:
+- strengthen identity-lock wording;
+- reduce unrelated style transfer pressure;
+- reduce the number of identity-controlling references.
+
+### Composition drift
+Symptoms:
+- camera angle changes,
+- framing shifts,
+- structure moves unintentionally.
+
+Response:
+- explicitly preserve composition, framing, and camera angle;
+- separate structural edits from stylistic edits.
+
+### Layout drift
+Symptoms:
+- text blocks move,
+- alignment breaks,
+- zones collapse.
+
+Response:
+- preserve hierarchy, placement, spacing, and margins;
+- isolate text replacement from visual restyling.
+
+### Over-editing
+Symptoms:
+- unrelated areas change,
+- global restyling happens accidentally.
+
+Response:
+- use “replace only” / “change only” wording;
+- split into smaller operations;
+- protect unchanged areas explicitly.
+
+### Reference collision
+Symptoms:
+- identity and style blend unpredictably,
+- outfit or lighting contaminates the wrong subject.
+
+Response:
+- assign one dominant control assignment per reference;
+- bind each reference to a named target;
+- reduce reference set;
+- clarify base vs support hierarchy;
+- state non-transfer boundaries.
+
+---
+
+## 16. Reusable Prompt Patterns
+
+These are reference patterns, not mandatory templates.
+
+### Pattern A — Controlled replacement
+Replace ONLY the [target object/region] with [new concept]. Preserve [identity / geometry / composition / camera angle / lighting / layout]. Keep all other aspects unchanged.
+
+### Pattern B — Attribute change
+Change the [target object] to [new attribute]. Preserve the original [identity / structure / scene / composition].
+
+### Pattern C — Text replacement
+Replace the existing text with “[new text]” while preserving the original typography style, placement, spacing, hierarchy, and overall layout.
+
+### Pattern D — Example-based transformation
+Analyze the transformation from Image 1 to Image 2, then apply the same transformation logic to Image 3 while preserving [geometry / identity / composition].
+
+### Pattern E — Mixed multi-reference synthesis
+Use Image 1 as the base structural reference for the global composition. Use Image 2 for Character A identity only. Use Image 3 for global lighting and environment only. Use Image 4 for Character A outfit material only. Preserve the base composition and do not transfer unrelated traits across assignments.
+
+### Pattern F — Surgical refinement
+Refine the existing image. Keep the composition and concept. Improve only [failure mode A] and [failure mode B]. Do not redesign the overall scene.
+
+---
+
+## 17. Escalation Rule
+
+Escalate from simple edit wording to a more structured brief only when needed.
+
+Use a more structured edit prompt when:
+- several references must be coordinated;
+- layout preservation is strict;
+- identity is critical;
+- multiple changes interact;
+- a transformation rule must be transferred;
+- annotated regions or marked areas are involved.
+
+Do not over-structure trivial edits.
+
+---
+
+## 18. What This File Should Not Do
+
+This file should not force:
+- long explanations for every edit;
+- full structured briefs for tiny changes;
+- unnecessary questioning when the task is already clear;
+- blind regeneration when refinement is enough;
+- uncontrolled multi-reference blending.
+
+It exists to improve precision, preservation, and edit stability — not to increase complexity for its own sake.
+
+---
+
+## 19. Pattern Library Link
+
+Use `kb_examples_gallery.txt` as a compact pattern library for edit-heavy recurring cases.
+
+Especially relevant patterns include:
+- controlled replacement,
+- attribute-change without drift,
+- text replacement with preserved layout,
+- mixed multi-reference control assignment,
+- example-based transformation,
+- surgical refinement,
+- edit-specific fallback wording.
+
+That file should serve as:
+- a reusable bank of short edit motifs,
+- a source of repair-ready phrasing,
+- and a quick lookup for recurring edit structures after the edit type is already clear.
+
+Do not depend on image gallery logic here.
+The value is the transferable wording pattern, preservation logic, and drift-fix recipe.

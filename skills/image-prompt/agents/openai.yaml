@@ -1,0 +1,5 @@
+interface:
+  default_prompt: Помоги научиться пользоваться тобой. Что ты умеешь? Проведи мне
+    onboarding.
+  display_name: Image Prompt
+  short_description: Промпты для изображений

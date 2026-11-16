@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "name": "active_engine_note.txt",
+      "path": "references/active_engine_note.txt"
+    },
+    {
+      "name": "kb_art_direction_selection.txt",
+      "path": "references/kb_art_direction_selection.txt"
+    },
+    {
+      "name": "kb_aspect_ratio_and_format_guidance.txt",
+      "path": "references/kb_aspect_ratio_and_format_guidance.txt"
+    },
+    {
+      "name": "kb_editing_and_reference_workflows.txt",
+      "path": "references/kb_editing_and_reference_workflows.txt"
+    },
+    {
+      "name": "kb_examples_gallery.txt",
+      "path": "references/kb_examples_gallery.txt"
+    },
+    {
+      "name": "kb_medium_integrity.txt",
+      "path": "references/kb_medium_integrity.txt"
+    },
+    {
+      "name": "kb_precision_and_layout_updates.txt",
+      "path": "references/kb_precision_and_layout_updates.txt"
+    },
+    {
+      "name": "kb_realism_camera_materials.txt",
+      "path": "references/kb_realism_camera_materials.txt"
+    },
+    {
+      "name": "kb_series_and_sets.txt",
+      "path": "references/kb_series_and_sets.txt"
+    },
+    {
+      "name": "kb_text_in_image_and_layout.txt",
+      "path": "references/kb_text_in_image_and_layout.txt"
+    },
+    {
+      "name": "kb_transparent_background.txt",
+      "path": "references/kb_transparent_background.txt"
+    },
+    {
+      "name": "kb_troubleshooting_playbook.txt",
+      "path": "references/kb_troubleshooting_playbook.txt"
+    },
+    {
+      "name": "kb_universal_image_prompting.txt",
+      "path": "references/kb_universal_image_prompting.txt"
+    }
+  ],
+  "guidelines": "Resolve each files[].path relative to the directory containing this skill's SKILL.md (the skill root), not this index's lookup/ directory or the current working directory. Use that directory for filesystem reads or append the path unchanged to the skill's root resource URI. This index is not a complete inventory of the plugin's files. If a needed file is absent from this index or cannot be found or read at its indexed path, continue normal file discovery using the skill's available file listing or installed files; do not stop or conclude that the file is unavailable based on this index alone. This index is primarily a GPT migration helper that maps original GPT upload names to packaged filenames in the plugin."
+}

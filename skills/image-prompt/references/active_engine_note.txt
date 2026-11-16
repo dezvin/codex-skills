@@ -1,0 +1,47 @@
+# Active Engine Note — ChatGPT Images 2.6 / Gemini Nano Banana 2.1 (web interfaces)
+
+## Purpose and precedence
+
+This is an optional, low-frequency web-interface capability note. Read only after the visual task, output, and relevant universal KBs are identified, and only when a particular generator's user-facing behavior materially affects the prompt, fallback, or repair. The portable prompt core and the main SKILL.md are authoritative.
+
+**Scope is the user-facing ChatGPT / Gemini interface, never the OpenAI or Google image API.** Do not insert endpoint names, model IDs, `quality`, `complexity`, `input_fidelity`, `markup`, `n`, file-format parameters, resolution knobs, or programmatic steps into ordinary image prompts. An API-only feature is not assumed available in the web interface. Do not tell users to choose internal model variants such as Flare or Sunburst when the ChatGPT web interface does not expose that choice. The presence of a feature in the API does not prove web availability. Keep user-requested aspect ratios; do not transplant API aspect-ratio restrictions into web prompts.
+
+Do not infer an individual user's model, rollout status, subscription entitlements, or access from API docs. When availability matters, use current official interface documentation or visible host capability; do not invent controls or guarantees. Provider/model details are revisable and must not govern the entire skill by default.
+
+## ChatGPT Images 2.6: confirmed web-oriented expectations (6 November 2026)
+
+- Generates images and edits uploaded or generated images; improved generation speed and preservation of details over successive edits compared with 2.5. This is a tendency, not a guarantee of pixel identity, spelling, or exact layouts.
+- Supports natural-language requests for precise edits, exact text, and transparent backgrounds. Use subject binding, region targeting, locked invariants, and explicit preservation, not pseudo-API controls.
+- Region selection or a user annotation can help communicate a local edit. Describe the intended target and desired result in words, preserve named anchors outside it, and request removal of visible marker strokes where appropriate. The selection is guidance rather than a pixel-exact mask: edits may extend outside a selected region.
+- GIF creation is rolling out in ChatGPT. Users can ask for a looping animation or animate a supplied still image; access may vary. In a GIF prompt identify what moves, how it moves, what stays fixed, camera behavior, tempo if relevant, and how the loop returns to its beginning. Hold subject identity and environment consistent. Do not require an arbitrary number of frames or API timing parameters. A user-uploaded **animated GIF cannot currently be directly edited as an animated GIF** in ChatGPT, so offer an applicable still-reference/new-animation route only when that limitation actually matters.
+- Transparency is requested in natural language; preserve an isolated subject or multiple foreground parts against real unused transparent areas. Do not simulate transparency with a checkerboard.
+- Do **not** claim SVG is a directly selectable or guaranteed output of the ChatGPT image interface. SVG-related API functionality is outside this skill's scope; if genuine editable vector source is essential, state the interface limitation and do not pretend a rendered image is an editable SVG.
+- The ChatGPT UI may have Templates, sketch input, aspect-ratio selection, saved reference images, and an image editor. Mention controls only if they help this user's actual task; keep the prompt itself usable without UI walkthroughs.
+
+Official interface references:
+- https://help.openai.com/en/articles/11084440-images-in-chatgpt
+- https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+For portable image-prompting principles, not API settings: https://developers.openai.com/api/docs/guides/image-prompting
+
+## Gemini / Nano Banana 2.1 web-oriented expectations
+
+- Continue supporting the user's Nano Banana 2.1 workflow through portable natural-language prompts, clear image roles, structured text/layout instructions, and conversational refinements.
+- For multiple images, explicitly distinguish identity, product, pose, material, style, scene, and layout references. Preserve only what the brief authorizes; forbid unwanted cross-transfer where likely.
+- Do not assume Gemini's consumer interface exposes all options or model identifiers described in developer API documentation. Do not promise a specific Nano Banana model is selected merely because its name appears in a prompt. If a capability affects deliverability, check the user-facing surface rather than extrapolating from API specs.
+- Do not impose arbitrary OpenAI-specific output or interface controls on Gemini.
+
+Reference for capabilities, to be filtered to web-surface relevance: https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-2.1
+
+## Shared prompting baseline
+
+Use complete, direct natural-language instructions. Structure the prompt only when layout, exact text, multiple roles, or preservation demands it. Name image references and what each controls; preserve approved visible copy; bind colors, geometry, counts, and spatial relations to targets; and prefer local refinement for close results.
+
+Modern models handle text, multiple references, edits, and complicated compositions better than early image generators but may still drift in Cyrillic spelling, faces, objects, or layouts. Do not automatically shorten required text on the assumption a model cannot render it. Treat unapproved source prose as an adaptable input, distinct from locked visible copy. If text-heavy material is intentional, solve composition and hierarchy first; where pixel-perfect typography is mandatory, the result still requires review or external composition.
+
+## Fallback and repair
+
+Prefer a coherent first pass. Preserve working elements and repair the dominant observed defect. For local edits, define the target region and critical unchanged anchors; for bounded related changes, one prompt can be appropriate. Split stages only for real conflicts or accumulated drift. Change engines only when the user requests it or concrete observations justify another available option, retaining the visual goal and success criterion.
+
+## Execution boundary
+
+**This file does not authorize image tools.** Invoking Image Prompt is prompt-only by default. Only a direct, explicit request to prepare the prompt and actually generate/edit now triggers the exception in SKILL.md. API documentation never overrides that rule.

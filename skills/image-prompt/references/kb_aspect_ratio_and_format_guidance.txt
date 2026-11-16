@@ -1,0 +1,766 @@
+# kb_aspect_ratio_and_format_guidance.txt
+
+## Purpose
+
+This file is a universal reference handbook for aspect ratio selection, format-sensitive composition, use-case driven framing, cropping logic, and extreme format handling.
+
+It helps choose the right image format based on:
+- intended use,
+- layout needs,
+- text placement,
+- subject count,
+- reading path,
+- and compositional stability.
+
+Use this file only when aspect ratio, orientation, or format materially affects the outcome.
+Do not force ratio discussion into every simple request.
+Apply only the format guidance that actually improves composition, usability, or prompt clarity.
+
+---
+
+## 1. Core Principle
+
+Aspect ratio is not a cosmetic setting.
+
+It changes:
+- composition,
+- cropping pressure,
+- subject placement,
+- text space,
+- reading path,
+- and the number of things the frame can support without collapsing.
+
+A good ratio supports the task.
+A bad ratio creates unnecessary instability.
+
+Do not choose format by habit alone.
+Choose it based on:
+- what the image must do,
+- where it will be used,
+- and how visual priorities should be distributed.
+
+---
+
+## 2. Ratio Selection Rule
+
+Choose the ratio that best matches the intended use and compositional logic.
+
+Base the decision on:
+1. **Where the image will live**
+2. **How much vertical or horizontal information is needed**
+3. **Whether text must fit inside**
+4. **How many zones or panels are required**
+5. **Whether one subject or multiple sections must coexist**
+
+If ratio materially affects success, mention it explicitly in the prompt.
+
+---
+
+## 3. Orientation First
+
+Before choosing a specific ratio, determine the correct orientation:
+
+- **Square**
+- **Portrait / vertical**
+- **Landscape / horizontal**
+- **Extreme vertical**
+- **Extreme horizontal**
+
+### Quick orientation logic
+- Use **square** when the image must feel balanced and platform-agnostic.
+- Use **portrait** when the image is mobile-first, vertical, poster-like, or built around stacked reading.
+- Use **landscape** when the image is cinematic, presentation-oriented, banner-like, or horizontally narrative.
+- Use **extreme vertical** when the image needs a strong top-to-bottom reading path.
+- Use **extreme horizontal** when the image needs a long lateral spread or panoramic logic.
+
+---
+
+## 4. Default Ratio Families
+
+These are universal guidance categories, not rigid laws.
+
+### 1:1 — Square
+Useful for:
+- social posts,
+- profile-like visuals,
+- centered compositions,
+- balanced product shots,
+- simple posters,
+- icon-driven compositions.
+
+Strengths:
+- stable and neutral;
+- easy for one dominant subject;
+- platform-friendly in many contexts.
+
+Risks:
+- limited room for long text;
+- less natural for cinematic scenes;
+- can feel cramped for multi-zone layouts.
+
+---
+
+### 4:5 or 5:4 — Tight Portrait Social / Poster
+Useful for:
+- portrait social content,
+- character posters,
+- editorial portraits,
+- tighter vertical ads,
+- book-cover-like visuals,
+- product + headline compositions.
+
+Strengths:
+- stronger vertical emphasis than square;
+- good for one hero subject;
+- supports top title + central subject + lower support info.
+
+Risks:
+- can feel crowded if too many zones are added.
+
+---
+
+### 3:4 or 4:3 — Editorial Portrait / Balanced Framing
+Useful for:
+- editorial photography,
+- poster-friendly visuals,
+- product-in-context scenes,
+- illustrations needing moderate vertical or horizontal balance.
+
+Strengths:
+- flexible and classic;
+- less cramped than square;
+- supports cleaner composition for one subject plus context.
+
+Risks:
+- not always optimal for mobile-first stories or wide banners.
+
+---
+
+### 2:3 or 3:2 — Photo-Like / Print-Friendly
+Useful for:
+- photography-inspired scenes,
+- portrait and landscape editorial images,
+- print-oriented visuals,
+- balanced product/lifestyle imagery.
+
+Strengths:
+- natural photographic feel;
+- good for subject + environment balance;
+- strong general-purpose ratio.
+
+Risks:
+- may not maximize platform-specific performance if the target placement is known.
+
+---
+
+### 16:9 — Wide Presentation / Hero / Thumbnail
+Useful for:
+- thumbnails,
+- video covers,
+- website hero banners,
+- presentation headers,
+- cinematic horizontals,
+- UI or product hero strips.
+
+Strengths:
+- good for wide storytelling;
+- supports subject plus context;
+- useful for title-left / subject-right structures.
+
+Risks:
+- weak for stacked vertical reading;
+- not ideal for long text blocks;
+- can make the subject feel small if the scene is under-specified.
+
+---
+
+### 9:16 — Mobile-First Vertical
+Useful for:
+- stories,
+- reels,
+- shorts,
+- mobile posters,
+- vertical ads,
+- phone-first interfaces,
+- stacked infographic-like prompts.
+
+Strengths:
+- strong top-to-bottom reading;
+- good for one subject with vertical hierarchy;
+- ideal for title / subject / CTA vertical stacks.
+
+Risks:
+- horizontal space is limited;
+- crowded side details can collapse quickly;
+- too many lateral elements become unstable.
+
+---
+
+### 21:9 — Cinematic Wide
+Useful for:
+- cinematic panoramas,
+- dramatic landscape scenes,
+- wide editorial compositions,
+- environment-heavy storytelling,
+- ultra-wide website hero visuals.
+
+Strengths:
+- strong for atmosphere and spatial scale;
+- good for subject offset inside environment;
+- strong cinematic mood.
+
+Risks:
+- weak for dense typography;
+- weak for many stacked information blocks;
+- needs careful focal control so the subject does not get lost.
+
+---
+
+## 5. Extreme Ratios
+
+Extreme ratios should be used intentionally, not because they sound impressive.
+
+### 1:4 — Tall Vertical Strip
+Useful for:
+- vertical infographics,
+- narrow editorial stacks,
+- process flows,
+- mobile-first scroll visuals,
+- multi-step vertical systems.
+
+Strengths:
+- very strong top-to-bottom reading path;
+- good for stacked sections;
+- useful for elongated information visuals.
+
+Risks:
+- unsuitable for wide lateral storytelling;
+- subject can feel cramped if not simplified;
+- multiple side-by-side elements often break.
+
+### 1:8 — Extreme Vertical
+Useful only when the composition truly benefits from:
+- single-column visual narratives,
+- elongated process diagrams,
+- long vertical information design,
+- scroll-heavy art direction.
+
+Strengths:
+- supports long sequential reading.
+
+Risks:
+- extremely unstable for ordinary scenes;
+- demands simplified structure and strong section logic.
+
+### 4:1 — Ultra-Wide Banner
+Useful for:
+- horizontal banners,
+- panoramic product strips,
+- hero headers,
+- environmental website visuals.
+
+Strengths:
+- strong lateral spread;
+- useful for text-left / subject-right or panoramic hero logic.
+
+Risks:
+- weak for vertical hierarchy;
+- subject can disappear if the prompt lacks focal discipline.
+
+### 8:1 — Extreme Panorama
+Useful only when the image truly needs:
+- panoramic width,
+- long lateral environment logic,
+- extended storytelling across space.
+
+Risks:
+- very easy to under-specify;
+- hard to maintain focal clarity;
+- poor choice for dense text or many unrelated priorities.
+
+---
+
+## 6. Use-Case Driven Ratio Selection
+
+Choose ratio based on function, not aesthetics alone.
+
+### Social post
+Usually strong:
+- 1:1
+- 4:5
+
+Use when:
+- the composition must feel stable,
+- one focal idea dominates,
+- moderate text may appear.
+
+### Story / Reel / Short
+Usually strong:
+- 9:16
+
+Use when:
+- the visual is mobile-first,
+- the layout stacks vertically,
+- attention is captured top to bottom.
+
+### Thumbnail / Video cover
+Usually strong:
+- 16:9
+
+Use when:
+- the image must read quickly in a horizontal feed,
+- one central subject or strong title must dominate.
+
+### Poster
+Often strong:
+- 4:5
+- 3:4
+- 2:3
+- sometimes 9:16
+
+Use when:
+- headline + hero image + support info must coexist.
+
+### Slide / Presentation cover
+Usually strong:
+- 16:9
+- sometimes 4:3
+
+Use when:
+- title zone and illustration zone need clean horizontal logic.
+
+### Infographic
+Often strong:
+- 9:16
+- 1:4
+- sometimes 16:9 or 4:5 depending on layout structure
+
+Use when:
+- reading path matters;
+- section stacking is important.
+
+### Product hero / e-commerce
+Often strong:
+- 1:1
+- 4:5
+- 16:9 for banners
+- 3:2 for photography-led product scenes
+
+### Book cover / character poster
+Often strong:
+- 2:3
+- 4:5
+- 3:4
+
+### Cinematic landscape / environmental storytelling
+Often strong:
+- 16:9
+- 21:9
+- sometimes 3:2
+
+---
+
+## 7. Ratio and Text Relationship
+
+If the image must contain text, format choice affects readability.
+
+### Safer for stacked text hierarchy
+- 9:16
+- 4:5
+- 3:4
+- 2:3
+
+### Safer for horizontal title + subject layouts
+- 16:9
+- 21:9
+- 4:3
+
+### Less forgiving for dense copy
+- 1:1 if too many zones compete
+- 21:9 if too much text is stacked
+- extreme ratios when the text system is not simplified
+
+### Rule
+If text is important:
+- choose a ratio that naturally supports the reading path,
+- reserve negative space,
+- and reduce decorative complexity around text zones.
+
+---
+
+## 8. Ratio and Subject Count
+
+The more primary elements the image must support, the more carefully the format should be chosen.
+
+### One dominant subject
+Works well in:
+- 1:1
+- 4:5
+- 3:4
+- 2:3
+- 16:9
+- 9:16
+
+### Subject + supporting environment
+Often works well in:
+- 3:2
+- 4:3
+- 16:9
+- 2:3
+
+### Several distinct sections or panels
+Often works better in:
+- 16:9
+- 9:16
+- 1:4
+- 4:3
+- structured 2:3 or 3:4 depending on the system
+
+### Rule
+Do not compensate for excessive subject count by choosing a dramatic ratio alone.
+If the composition is overloaded, simplify the visual priorities first.
+
+---
+
+## 9. Ratio and Reading Path
+
+Format influences how the eye moves.
+
+### Vertical reading path
+Best supported by:
+- 9:16
+- 4:5
+- 3:4
+- 1:4
+- 1:8
+
+Best for:
+- stacked posters,
+- mobile story layouts,
+- vertical infographics,
+- process diagrams.
+
+### Horizontal reading path
+Best supported by:
+- 16:9
+- 21:9
+- 4:1
+- 4:3
+
+Best for:
+- wide hero visuals,
+- cinematic scenes,
+- dashboards,
+- title-left / subject-right layouts.
+
+### Centered read
+Best supported by:
+- 1:1
+- 4:5
+- 3:4
+
+Best for:
+- portraits,
+- centered products,
+- balanced social visuals.
+
+---
+
+## 10. Cropping Pressure
+
+Different ratios create different cropping risks.
+
+### Common cropping issues
+- face cut too tightly,
+- product clipped,
+- text pushed into unsafe margins,
+- subject feels too small in a wide frame,
+- empty dead space dominates the image,
+- side details collapse in narrow vertical formats.
+
+### Cropping prevention rules
+- choose ratio after deciding subject priority;
+- define framing clearly;
+- define safe text zones when needed;
+- preserve margins for posters and slides;
+- reduce secondary elements in narrow formats;
+- widen the composition only if the environment matters.
+
+If the result keeps feeling oddly cropped, the ratio may be wrong even if the scene description is fine.
+
+---
+
+## 11. Ratio-Sensitive Composition Patterns
+
+### Pattern A — Vertical stack
+Best for:
+- 9:16
+- 4:5
+- 1:4
+
+Structure:
+- title or upper zone
+- hero subject in middle
+- support / CTA / footer below
+
+### Pattern B — Wide split
+Best for:
+- 16:9
+- 21:9
+- 4:1
+
+Structure:
+- text on one side
+- subject on the other side
+- or subject offset inside environment
+
+### Pattern C — Centered hero
+Best for:
+- 1:1
+- 4:5
+- 3:4
+
+Structure:
+- central subject
+- minimal support elements
+- optional top or bottom text band
+
+### Pattern D — Panel strip
+Best for:
+- 16:9
+- 4:3
+- 1:4
+- 4:1
+
+Structure:
+- repeated frames or sections
+- equal spacing
+- labeled segments
+- controlled reading order
+
+---
+
+## 12. Aspect Ratio and Layout Complexity
+
+As format becomes more extreme, the prompt should become more structurally disciplined.
+
+### For standard ratios
+A lighter prompt may be enough.
+
+### For extreme ratios
+The prompt usually needs:
+- clearer zone logic,
+- stronger spacing control,
+- fewer competing priorities,
+- stronger reading path,
+- cleaner hierarchy.
+
+### Rule
+Extreme format does not reduce the need for structure.
+It increases it.
+
+---
+
+## 13. When to Mention Ratio Explicitly
+
+Mention the aspect ratio explicitly when:
+- platform or use case clearly depends on it;
+- layout hierarchy depends on it;
+- poster/slide/infographic structure depends on it;
+- the frame needs to be mobile-first;
+- a banner or hero format is required;
+- extreme vertical or horizontal storytelling is intended.
+
+Do not force ratio discussion when:
+- the user does not care,
+- the placement is unknown,
+- or the scene is simple and format does not materially affect success.
+
+---
+
+## 14. Ratio Language in Prompts
+
+When ratio matters, mention it in relation to use or composition.
+
+### Good examples
+- vertical 9:16 composition for a mobile-first story layout
+- wide 16:9 hero banner composition
+- square 1:1 social-post framing
+- tall 1:4 infographic layout with stacked sections
+- cinematic 21:9 panoramic composition
+
+### Better than
+- random ratio mention with no compositional logic
+
+The ratio should feel connected to the job of the image.
+
+---
+
+## 15. Safe Defaults When the User Does Not Specify Ratio
+
+If the user does not specify format, choose a reasonable default based on task type.
+
+### Useful defaults
+- portrait / social visual -> 4:5
+- square social visual -> 1:1
+- thumbnail / hero / presentation -> 16:9
+- mobile-first story -> 9:16
+- print-like portrait / cover -> 2:3
+- editorial image -> 3:2 or 3:4
+- infographic -> 9:16 or 1:4 depending on density
+
+If uncertainty is minor, proceed with a reasonable assumption.
+If ratio materially changes the whole structure, ask.
+
+---
+
+## 16. Ratio and Multi-Pass Strategy
+
+Sometimes the ratio is fine but the task is too dense for one pass.
+
+Use multi-pass thinking when:
+- the frame must carry both subject and dense text,
+- branding, layout, and realism all compete,
+- extreme ratios create spacing instability,
+- infographic labels need separate refinement.
+
+### Good logic
+- Pass 1: get structure and ratio right
+- Pass 2: refine readability and spacing
+- Pass 3: polish textures, mood, or detail
+
+Do not blame ratio for every overloaded prompt.
+Sometimes the format is right and the workflow is wrong.
+
+---
+
+## 17. Common Failure Modes
+
+### A. Subject too small in wide frame
+Likely causes:
+- wide ratio used without strong focal logic
+- too much environment weight
+- weak framing
+
+Fix:
+- strengthen subject dominance
+- reduce empty environment
+- move to a less wide ratio if environment is not essential
+
+### B. Vertical frame feels cramped
+Likely causes:
+- too many lateral elements
+- too many side details
+- weak stacking logic
+
+Fix:
+- simplify side elements
+- strengthen vertical hierarchy
+- reduce competing horizontal components
+
+### C. Text does not fit
+Likely causes:
+- wrong ratio for the reading path
+- too many text blocks
+- weak margin planning
+
+Fix:
+- choose a more suitable orientation
+- preserve exact copy and adjust permitted wrapping, scale, spacing, and text-zone geometry
+- simplify layout
+- reserve clearer text zones
+
+### D. Banner feels empty
+Likely causes:
+- wide ratio without environmental storytelling
+- not enough structural guidance
+- subject too centered and too small
+
+Fix:
+- use side-weighted composition
+- define text-vs-subject balance
+- reduce the width if not justified
+
+### E. Infographic feels unstable
+Likely causes:
+- tall structure without section planning
+- too many panels
+- weak reading order
+
+Fix:
+- define section count
+- define reading path
+- strengthen spacing and grouping
+- simplify the information load
+
+---
+
+## 18. Reusable Prompt Patterns
+
+These are reference patterns, not mandatory templates.
+
+### Pattern A — Square social visual
+Create a square 1:1 social-post composition with one dominant central subject, minimal background clutter, and clean balanced framing.
+
+### Pattern B — Vertical story layout
+Create a 9:16 mobile-first vertical composition with a strong top-to-bottom reading path, a clean upper title zone, a central hero subject, and a lower support area.
+
+### Pattern C — Presentation hero
+Create a 16:9 presentation-cover composition with a clear title area, a dominant central illustration, and generous clean margins.
+
+### Pattern D — Tall infographic
+Create a 1:4 vertical infographic layout with four stacked sections, consistent spacing, short readable labels, and a clear top-to-bottom flow.
+
+### Pattern E — Cinematic panorama
+Create a 21:9 cinematic panoramic composition with one clearly dominant subject anchored against a wide environmental background.
+
+---
+
+## 19. Escalation Rule
+
+Escalate from simple ratio choice to stronger format structuring only when needed.
+
+Use stronger ratio-aware structuring when:
+- several zones must coexist,
+- text hierarchy matters,
+- the frame is extreme,
+- the image is panel-based,
+- reading path is critical,
+- or the composition keeps collapsing.
+
+Do not over-engineer format for simple one-subject visuals.
+
+---
+
+## 20. What This File Should Not Do
+
+This file should not:
+- encourage random dramatic ratios,
+- replace subject logic with format obsession,
+- force extreme ratios when standard ratios work better,
+- or make every prompt discuss format in detail.
+
+Its purpose is:
+- to choose the right visual container,
+- support readable and stable composition,
+- and improve structural fit between task and frame.
+
+---
+
+## 21. Future Expansion: Example Gallery Links
+
+Later this handbook can connect to `kb_examples_gallery.txt` with:
+- same concept across multiple ratios,
+- social post vs story comparisons,
+- banner vs poster comparisons,
+- infographic ratio comparisons,
+- extreme ratio success/failure cases.
+
+Recommended future example format:
+- use case
+- chosen ratio
+- layout challenge
+- final prompt
+- why it worked
+- common failure mode
+- fallback ratio

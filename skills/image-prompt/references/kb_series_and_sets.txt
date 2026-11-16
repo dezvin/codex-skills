@@ -1,0 +1,41 @@
+# Series, Sets, Independent Image Batches, and Controlled Variants
+
+Read when a request includes multiple uploaded images, a sequence, a set, a storyboard, a campaign's already-specified frames, or controlled variants. Select the actual task type before building. Do not invent a creative campaign or story where the user requests only image prompts.
+
+## Task types
+
+**Independent batch editing** — several distinct source images to modify separately. Treat each source as its own base, not as a reference for the others. Preserve each source's subjects, geometry, identity, typography, layout, and format unless the user's change requires specific adjustments. Do not collage, concatenate, or combine source images. A single shared rule is acceptable only when the user asks for one reusable batch prompt and the per-item operation genuinely is identical; explicitly require processing one input into one separate output. Otherwise return one ready-to-run prompt per image, with its source and permitted edit scope clear.
+
+**Coordinated series** — frames/cards related by a shared goal, visual language, characters, or planned sequence, with distinct content or roles. Determine the goals of the whole set before each image's local role. Preserve only the continuity anchors actually established by the brief, brand, references, approved style, recurring subjects, or intentional repetition. Palette, materiality, light, texture, typography, and production medium can be shared anchors, but are not automatically locked just because this is a series. Do not automatically freeze the same workspace, hero object, composition skeleton, camera, text-left/visual-right structure, or storytelling mechanism across the series.
+
+**Controlled variants** — alternative treatments of one core image/meaning, changing only user-authorized dimensions. They need not imply a story or sequence. Specify the controlled difference per variant.
+
+**Storyboard/sequence** — each item has an assigned meaning, role, and order supplied by the user. Preserve each frame's content contract and local success condition. Do not invent missing scenes or sequence goals; if they materially prevent a finished prompt, request only that input.
+
+## Common invariants versus variable axes
+
+Identify the set-wide purpose, relationships, and required constraints before each image's role and success condition. Separate established invariants from useful freedoms. Possible invariants include identity, exact in-image text, brand anchors, approved style, palette, visual grammar, material, light, texture, production method, format, text hierarchy, and preservation boundaries; this is a pool of possibilities, **not a list to lock**. Allowable variables may include scene, environment, main object, focus, composition, depth, camera angle/distance, palette, medium, material, lighting, text placement, visual meaning carrier, abstraction level, density, and product/subject scale wherever not locked.
+
+Continuity means that the images relate as the brief intends, **not an identical scene template**. Different colors, materials, lighting or media can coexist within a deliberate series; equally, never change them merely for novelty when an approved direction, brand system or references establish them. Repeat a layout only when the user requests a template, the reference actually locks it, or consistency of repeated information structures is the goal.
+
+## Per-image prompt contract
+
+For each separate output state:
+- which source image or frame the prompt applies to;
+- the current item's specific goal;
+- exact changes and permitted edit scope;
+- highest-priority preserved elements;
+- format, ratio and exact text if relevant;
+- series-wide anchors where appropriate;
+- what may vary and what must not transfer from other sources;
+- what observable appearance constitutes success.
+
+Keep prompts individually executable. If 4 independent images each need 1 output, issue 4 separately labeled prompt blocks unless the user expressly requests one reusable template. Do not hide individual outputs inside an instruction to combine inputs. Distinguish separate source numbering from roles of style/example/identity references.
+
+## Anti-repetition and quality checks
+
+For sequences, compare neighboring frames for accidental repetition of the hero object, setting, camera, compositional family, visual mechanism, text-image relationship, and attention hierarchy. When sameness isn't locked, change whichever dimension makes the roles visibly distinct. Variation is deliberate, not a quota of arbitrarily changed properties.
+
+For independent batches, do the opposite when preservation requires it: retain each image's own composition and geometry unless changes necessitate local rebalancing. Don't impose the same new template on all source images. Separate shared visual adjustments (e.g., brighter ad backgrounds) from unique composition corrections for each source.
+
+If a generated result is too repetitive, distinguish missing visual diversity from a broken brand identity; change execution, not necessarily the style system. If a batch edit drifts, tighten per-source preservation anchors, remove cross-source contamination, and adjust only the dominant failure.

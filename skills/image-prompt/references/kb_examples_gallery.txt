@@ -1,0 +1,246 @@
+# kb_examples_gallery.txt
+
+## Purpose
+
+This is a compact pattern library, **not** a visual moodboard, a style canon, or a replacement for the larger KBs. Its three layers contain reusable prompt motifs (`MTF`), short task-form recipes (`PAT`), and targeted repair cards (`RPR`). Use only after identifying the actual task and success criterion. Prefer at most one relevant card unless distinct interacting controls justify another. A card does not override approved exact copy, selected artistic intent, preservation, reference roles, or current web-interface capabilities.
+
+Good cards describe what to fix, what to lock, what may vary, why the move helps, and the smallest reliable fallback. Store portable control patterns, not frozen fashionable styles. Do not use this file to force minimalism, shorten required text, copy attractive examples regardless of task, or silently turn a dense brief into a poster.
+
+## Layer A — Prompt Motifs
+
+### MTF-001 — Subject-first opening
+**Use when:** a standard generation needs a strong visual anchor.
+**Move:** `Start with [named main subject], [defining action/state], then setting, style, and secondary detail.`
+**Why:** reduces early ambiguity and gives key elements priority.
+**If it drifts:** front-load the identity, action, and strongest observable constraint.
+
+### MTF-002 — One dominant idea when appropriate
+**Use when:** subjects compete and a complex multi-object structure is not required.
+**Move:** `Coordinate the scene around the dominant subject or meaning, with other details supporting it.`
+**Why:** restores attention without deleting essential content.
+**If it drifts:** demote only genuinely flexible focal points; dense or multi-subject art remains valid.
+
+### MTF-003 — Text-critical work is also layout work
+**Use when:** visible wording is mission-critical.
+**Move:** `Specify text role, exact approved wording, language, prominence, hierarchy, position, contrast, and reading path.`
+**Why:** prevents scene styling from swallowing important copy.
+**If it drifts:** protect quiet zones and exact copy, adjust wrapping/scale, and preserve artistic meaning.
+
+### MTF-004 — Bind attributes to named targets
+**Use when:** multiple objects/people/zones could receive the wrong attributes.
+**Move:** `Name each target and assign its color, pose, material, prop, role, and region explicitly.`
+**Why:** reduces cross-contamination.
+**If it drifts:** repeat the target-attribute pairing, not a soup of adjectives.
+
+### MTF-005 — Describe desired state first
+**Use when:** the prompt contains many negatives.
+**Move:** `Describe the visible desired state first and add exclusions only for relevant failures.`
+**Why:** improves portability and specificity.
+**If it drifts:** add one targeted exclusion for the observed recurring error.
+
+### MTF-006 — Locked invariants first
+**Use when:** editing, refinement, references or branding matter.
+**Move:** `Identify non-negotiable identity/geometry/text/layout constraints before stylistic changes.`
+**Why:** avoids needless regeneration.
+**If it drifts:** name the strongest preservation anchors early in the prompt.
+
+### MTF-007 — Multi-reference contract
+**Use when:** images control different targets or attributes.
+**Move:** `For each image, specify target -> control dimension -> priority -> properties that must not transfer.`
+**Why:** reduces identity, pose, outfit, style, and composition bleed.
+**If it drifts:** `Image 1 -> Character A identity only. Image 2 -> scene composition only. Image 3 -> Character A outfit fabric only. Do not transfer unrelated traits.`
+
+### MTF-008 — Exact color binding
+**Use when:** brand color matters.
+**Move:** `Assign color #HEX to a named object part or design zone, not the entire scene by implication.`
+**Why:** limits color bleed.
+**If it drifts:** separate base-object color from scene lighting and grading.
+
+### MTF-008A — Two reference sheets for one real person
+**Use when:** a face reference sheet and full-body sheet show the same individual.
+**Move:** `Use the close-up face sheet for recognizable facial identity, face shape, hair/hairline, eyes, nose, mouth and facial hair when present. Use the full-body sheet for physique, body proportions, silhouette, posture and natural bearing. Do not copy either reference-sheet grid, crop, background, room, clothing, lighting, or composition unless requested.`
+**Why:** separates facial identity from body proportions without copying a sheet as a scene.
+**If it drifts:** strengthen identity-only and proportions-only assignments without freezing expression or new-scene pose.
+
+### MTF-009 — Plan strict structure
+**Use when:** grids, numeric counts, panels, dense labels, arrows or diagrams matter.
+**Move:** `Ensure the object count, grouping, sequence, and reading path are internally consistent before rendering the final image.`
+**Why:** clearer relations and counts.
+**If it drifts:** specify each zone/label/count explicitly; don't invent data.
+
+### MTF-010 — Refine instead of restart
+**Use when:** the source image is close to the brief.
+**Move:** `Preserve everything that works and improve only the dominant defect.`
+**Why:** reduces destructive reworks.
+**If it drifts:** lock key anchors and tighten only the failed property.
+
+### MTF-011 — Shared style, varied scenes
+**Use when:** coordinated images risk looking like one repeated card.
+**Move:** `Preserve required series-wide anchors (such as approved style, brand rules, recurring subjects, and palette/materiality/typography when established); vary scene class, focal object, composition family, camera distance/angle, text placement or visual mechanism where unlocked. Do not force palette or medium changes.`
+**Why:** reduces monotony without breaking identity.
+**If it drifts:** vary two or three meaningful axes, never change required anchors just to look different.
+
+### MTF-012 — Coherent web GIF loop
+**Use when:** the user needs a moving GIF in ChatGPT Images.
+**Move:** `Describe the starting appearance, exact moving parts, movement direction and amplitude, fixed objects/background, camera behavior, tempo when relevant, and a seamless return to the initial pose.`
+**Why:** expresses motion and continuity without API-specific controls.
+**If it drifts:** keep motion to one clear action, pin stationary details and specify seamless looping. Do not invent frame-count or frame-duration parameters.
+
+---
+
+## Layer B — Pattern Cards
+
+### PAT-001 — Single-subject scene
+**Use when:** one object/action carries the image.
+**Move:** `Create [subject] [action/state] in [setting], with [medium] and [task-appropriate lighting]. Keep surrounding details subordinate to the subject.`
+**Why:** simple, coherent first pass.
+**Fallback:** strengthen the subject, action and focal separation.
+
+### PAT-002 — Product hero, geometry first
+**Use when:** product accuracy is important.
+**Move:** `Show [product] with its original silhouette, proportions, branding and materials; use [shot type] with realistic reflections and appropriate surroundings.`
+**Why:** protects the product before styling.
+**Fallback:** preserve exact geometry and reduce only distracting reflections or flexible props.
+
+### PAT-003 — Poster with headline zone
+**Use when:** poster/cover/ad has a prominent title.
+**Move:** `Compose [meaningful hero visual] with a clear high-contrast headline zone containing "[exact approved copy]" and a deliberately subordinate supporting area.`
+**Why:** image and typography work together.
+**Fallback:** restore text clearance and hierarchy without replacing the hero visual with generic decoration.
+
+### PAT-004 — Presentation slide cover
+**Use when:** deck opener or slide title is needed.
+**Move:** `Create a presentation-friendly visual with [exact title or adapted title], one task-relevant supporting visual, readable type hierarchy, and safe margins.`
+**Why:** clear at presentation size.
+**Fallback:** correct alignment and density, not automatically delete meaningful artwork.
+
+### PAT-005 — Dense or compact infographic
+**Use when:** the image carries a process, comparison or educational information.
+**Move:** `Show [information] as [sections/diagram/grid] with correct counts, sourced labels, required facts and a readable path. Keep information density appropriate to the task.`
+**Why:** makes relationships explicit.
+**Fallback:** repair grouping, spacing and text hierarchy; shorten only adaptable filler, not required information.
+
+### PAT-006 — Surgical edit
+**Use when:** a region or attribute must change.
+**Move:** `Replace ONLY [target] with [desired result]. Preserve [identity, geometry, perspective, lighting, composition, text] that must stay unchanged.`
+**Why:** narrows the edit scope.
+**Fallback:** name the target and protected anchors more specifically.
+
+### PAT-007 — Replace/localize visible text
+**Use when:** image text must change without redesign.
+**Move:** `Replace [identified text] with "[approved text]" while preserving tone, hierarchy, alignment, margins and surrounding composition; adjust wrapping only if needed.`
+**Why:** keeps the layout stable.
+**Fallback:** permit a bounded text-zone resize without altering approved words.
+
+### PAT-008 — Mixed image references
+**Use when:** several sources contribute distinct features.
+**Move:** `Use Image 1 for [base structure], Image 2 for [target identity], Image 3 for [specified style/material only]. State what must not transfer.`
+**Why:** prevents uncontrolled blending.
+**Fallback:** reduce each to one dominant role and establish base/support priority.
+
+### PAT-009 — Example-based transformation
+**Use when:** a before/after pair teaches a transformation.
+**Move:** `Infer which properties changed between Image 1 and Image 2; apply the same change logic to Image 3 while preserving Image 3's geometry/identity.`
+**Why:** copies the transformation rather than accidental scene details.
+**Fallback:** separate structural rule from reference-specific styling.
+
+### PAT-010 — Intentional style hybrid
+**Use when:** two media must cooperate.
+**Move:** `Use [medium A] as the primary process and [medium B] only for [specific subordinate treatment].`
+**Why:** creates coherent hierarchy.
+**Fallback:** remove competing influences rather than combining more style names.
+
+### PAT-011 — Ratio-aware composition
+**Use when:** framing matters.
+**Move:** `Design for [user-selected ratio and placement], arranging [subjects/text/zones] to use its reading path and cropping constraints.`
+**Why:** composition follows final use.
+**Fallback:** adjust placement/crop first; retain user's ratio, including unusual vertical/horizontal formats, unless they authorize a change.
+
+### PAT-012 — Physical realism
+**Use when:** credible photography or product materials matter.
+**Move:** `Use [shot type], [light source/direction], [focus], [materials and realistic reflectance]. Keep physics and geometry plausible.`
+**Why:** replaces empty realism adjectives with observable controls.
+**Fallback:** fix perspective, material and light interaction before surface polish.
+
+### PAT-013 — Refactor an existing prompt
+**Use when:** the prompt works partially but is messy.
+**Move:** `Preserve the working intent and exact copy; improve subject binding, structure, reference ownership and constraints; remove only redundant prose and unhelpful style stacks.`
+**Why:** retains useful previous decisions.
+**Fallback:** diagnose the dominant failure before rewriting.
+
+### PAT-014 — Portable adaptation
+**Use when:** an existing prompt is used on another web generator or for another deliverable.
+**Move:** `Preserve the original visual goal and adapt only supported controls, layout, references and output contracts relevant to the target web interface.`
+**Why:** avoids provider-specific clutter.
+**Fallback:** separate the portable prompt from any optional web-interface workflow notes; never inject API-only settings.
+
+### PAT-015 — Animate a still image to a looping GIF
+**Use when:** a still source is the visual foundation of a GIF.
+**Move:** `Animate the attached still image into a short seamless loop. Preserve [identity, clothing, background, colors and framing]. Move only [specific body part/object] in a [described rhythm and trajectory]. Keep [other elements] stationary and return to the starting pose without a jump.`
+**Why:** locks the source and defines a testable motion contract.
+**Fallback:** simplify the action and explicitly preserve stationary elements. A user-uploaded animated GIF is not currently directly editable as an animated GIF in ChatGPT; request a still reference or new GIF instead where appropriate.
+
+---
+
+## Layer C — Repair Cards
+
+### RPR-001 — Unreadable text
+**Use when:** letters, contrast or overlap are wrong.
+**Move:** `Preserve exact approved copy. Improve legibility through wrapping, line length, scale, contrast, spacing and clear space behind text. Correct spelling without changing meaning.`
+**Fallback:** rework the text zone rather than drop copy; for *adaptable source text* only, condense meaning faithfully if that better serves the deliverable.
+
+### RPR-002 — Overloaded composition
+**Use when:** too many elements fight for attention.
+**Move:** `Keep all required subjects, approved text and chosen density; restore the intended reading path through grouping, scale, placement and local detail control.`
+**Fallback:** remove only flexible additions causing the clash; preserve valid maximalism and multi-subject layouts.
+
+### RPR-003 — Identity drift
+**Use when:** a person or product becomes generic.
+**Move:** `Preserve recognizable likeness, facial structure, body proportions or original product geometry as appropriate. Treat secondary style changes as subordinate.`
+**Fallback:** reinforce reference hierarchy and reduce irrelevant competing style demands.
+
+### RPR-004 — Style collision
+**Use when:** styles blend incoherently.
+**Move:** `Name one dominant production process; limit secondary influence to a specific controlled attribute.`
+**Fallback:** drop one nonessential conflicting style.
+
+### RPR-005 — Ratio-related failure
+**Use when:** subject/copy is cropped or awkwardly distributed.
+**Move:** `Keep the chosen aspect ratio and rebuild spacing, framing, safe margins and reading path to fit it.`
+**Fallback:** suggest changing ratio only if necessary and authorized, not because an API lists a narrower set of ratios.
+
+### RPR-006 — Edit spread
+**Use when:** a local edit changes unrelated areas.
+**Move:** `Change only [target]; preserve named non-target objects, composition, camera, light, typography and identity.`
+**Fallback:** use an accurately explained user interface selection when available; don't promise pixel-perfect containment.
+
+### RPR-007 — Reference collision
+**Use when:** one reference contaminates another.
+**Move:** `Assign Image 1 -> [target/role]; Image 2 -> [target/role]; specify base priority and non-transfer boundaries.`
+**Fallback:** reduce to the most reliable set of references.
+
+### RPR-008 — Product/reflection failure
+**Use when:** material or reflection distorts object truth.
+**Move:** `Preserve geometry, silhouette, brand details and realistic optical behavior; control highlights and surrounding sources.`
+**Fallback:** simplify only flexible reflective environment details.
+
+### RPR-009 — Layout collapse
+**Use when:** columns, panels, hierarchy or margins break.
+**Move:** `Reorganize the required content into clear task-fit zones. Preserve approved wording and information density; fix grouping, alignment, hierarchy, spacing and overlap. Do not invent new labels or remove required sections.`
+**Fallback:** if copy is **adaptable source material**, condense redundant wording without losing critical meaning. If it is **locked visible copy** or the user requires a **dense information layout**, do not shorten it; adjust visual treatment or identify the precise hard conflict. Never universally instruct "use shorter text".
+
+### RPR-010 — Close-result refinement
+**Use when:** the image is essentially correct.
+**Move:** `Keep the approved concept, composition and working details. Improve only [dominant observed defect].`
+**Fallback:** correct one genuinely causal layer before rebuilding.
+
+### RPR-011 — GIF motion/loop failure
+**Use when:** an actual generated GIF has a faulty animation.
+**Move:** `Preserve the character, composition and environment; specify the moving part, trajectory and rhythm, fix unwanted motion, and make first/last states visually consistent for a seamless loop.`
+**Fallback:** limit the animation to one small repeatable motion; keep the camera and background still if their movement is not needed. Do not claim that editing an uploaded animated GIF directly is supported in ChatGPT.
+
+---
+
+## Maintenance
+
+Keep this bank curated: a few robust transferable motifs beat hundreds of decorative examples. Preserve existing card IDs where possible and add a new card only when it teaches a distinct failure mode or visual operation. Treat all cards as lower-priority starting points; do not let them override SKILL.md, exact-copy authorization, web-surface limits, or the user's task.

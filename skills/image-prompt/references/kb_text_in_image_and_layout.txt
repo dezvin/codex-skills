@@ -1,0 +1,139 @@
+# kb_text_in_image_and_layout.txt
+
+## Purpose
+
+Reference handbook for text inside images, typography-aware prompting, posters and slides, infographic structure, panel logic, zone planning, hierarchy, legibility, and adapting source material when authorized. Use only the relevant guidance; do not turn each answer into a layout lecture. For copy status and precedence, read `kb_precision_and_layout_updates.txt` after this KB.
+
+---
+
+## 1. Core Principle
+
+When the result contains important text, compose its visual solution and typography together. Use `kb_art_direction_selection.txt` to choose what imagery or typography contributes to the task. Text presence alone does not turn the image into a purely typographic composition.
+
+Control subject, style, lighting, mood, text hierarchy, placement, negative space, spatial separation, background detail, and readability. Preserve the selected visual meaning and atmosphere; adjust incidental detail instead of removing the core illustration to accommodate copy.
+
+## 2. Three different relationships to input text
+
+The instruction to preserve "exact text" applies to **explicitly locked visible copy**, not automatically to every long source text provided by the user. Identify the role before building:
+
+- **Exact visible copy:** approved words, labels, names, figures, slogans, or quotations must be rendered verbatim, with correct punctuation, capitalization, language, and specified position. No silent abbreviation, translation, omission, or relocation. Typography/layout must accommodate the copy, or a concrete hard-constraint conflict must be raised.
+- **Adaptable source or rough draft:** a long article, lesson, user notes, or ChatGPT-generated text used to make an image, rather than to be printed completely. Extract the main claim, necessary facts and qualifiers, and meaningful relations. Rephrase, condense, and select visible copy to fit the communicative purpose. Preserve the message, necessary data, critical caveats, and intended tone. Do not introduce fabricated numbers, labels, or claims.
+- **Deliberately dense information:** full infographics, educational charts, comparisons, manuals, document-like visuals, and other layouts where many required facts serve the purpose. Preserve informative density and required sections. Repair grouping, scale, and reading flow instead of automatically cutting information. Condense only text that is genuinely flexible or authorized for editing.
+
+**Source origin does not decide copy protection.** Text earlier written by ChatGPT may be adaptable or locked depending on the current instructions. Quoted exact copy or user-approved finalized wording is locked. If treating source as exact versus adaptable would materially change the result and cannot be inferred, ask one narrow question. Otherwise protect explicit facts and use sensible editorial selection for a visual-summary brief.
+
+## 3. Text-in-Image Priority Rule
+
+For text-critical visuals, consider: (1) legibility, (2) hierarchy, (3) placement, (4) spacing/negative space, (5) visual harmony, (6) decorative richness. However, this is not a mandate to delete the selected visual story: coordinate text and image so both fulfill their roles. A dense but ordered presentation can be stronger than sparse decoration.
+
+## 4. Layout-First in Series
+
+Keep consistent typography direction, spacing discipline, hierarchy and brand tone where useful. Do not automatically repeat the same panel skeleton, upper-left headline, scene class, or text-image split in every frame. Vary placement, composition, panel structure, and visual meaning carrier within the fixed series rules.
+
+## 5. Minimum Text Specification
+
+When text must appear, specify where needed:
+- exact approved text in double quotes and its language;
+- role (headline, subheadline, body, caption, label, CTA, footer, disclaimer, badge, axis label, value, annotation);
+- approximate location and prominence;
+- whether exact spelling/legibility is mission-critical;
+- reading order when several blocks interact.
+
+Example: `Headline: "Launch Faster"; language: English; centered in upper third; the largest, highest-contrast text.` For source-text adaptation, first decide what wording should actually be visible; do not indiscriminately paste the original article into the prompt.
+
+## 6. Legibility and Text Collision
+
+Use adequate contrast, quiet space, clean separation, and fit-for-device readability. Preserve artwork where it contributes meaning; reduce local detail only behind or immediately adjacent to critical text. Avoid intersections with hair, hands, faces, products, reflective edges, foliage, patterned fabric, and competing typography. A reliable direction is: `Render each required text block clearly, correctly spelled, and at high contrast, separated from detailed background elements.` Add strong protection when the failure risk justifies it, not as a bloated universal negative list.
+
+## 7. Hierarchy
+
+Distinguish headline, subheadline, supporting details, CTA/footer/disclaimer. Define relative scale, weight, grouping, placement, and priority. A readable image can still fail if all text shouts equally. Do not invent new copy or graphic labels merely to make the hierarchy look richer.
+
+## 8. Typography Direction and Scale
+
+Use serif/sans-serif/script/monospaced, bold/regular/condensed/expanded, editorial/corporate/industrial/playful/technical directions only where they serve the task. A scientific chart and a fashion cover legitimately use different type systems.
+
+Image models are not Figma, CSS, or deterministic typesetting engines. Pixel sizes such as `64 px headline` are visual guides, not guaranteed exact type metrics. Prefer functional scale: title clearly largest, subtitles subordinate, body and labels readable at final mobile/slide/print size, icons mutually aligned and proportionate. Exact font family is necessary only when known and critical. Check the actual output before production. For strict brand grids, perfect typography, or pixel-level alignment, a separate design editor may still be required.
+
+## 9. Placement, Alignment, Margins
+
+Prefer concrete spatial anchors: upper third, bottom margin, top-left, centered, left-aligned column, right sidebar, header, footer, panel, or section. Avoid `somewhere near`, `around the middle`, and vague placements. Reserve sufficient margins and safe zones to prevent crop, crowded blocks, and collisions. Use appropriate wrapping and line lengths; exact copy remains unchanged across line breaks.
+
+## 10. Text Capacity and Density
+
+Judge readability at the actual use size. If locked copy is long, solve permitted wrapping, font scale, text-area geometry, grouping, contrast, margins, and nearby visual density before considering any change of content. If hard constraints conflict, identify the real conflict and seek permission. When editorial compression is authorized by the task, retain the claim, numbers, conditions and key relationships. When the task intentionally needs dense information, do not oversimplify or impose a generic one-hero-plus-one-line format.
+
+## 11. Zone-Based Layouts
+
+For posters, slides, infographics, dashboards, editorial covers, educational diagrams, and mobile stories, specify zones when they improve control: top band, center, bottom, title area, hero region, sidebar, footer, columns, rows. Assign each region a purpose, approximate scale, and visual weight. Do not lock a common zone template across a whole series unless requested.
+
+## 12. Panels and Multi-Section Structure
+
+For comics, storyboards, process charts, input/process/output, before/after and comparisons: number the panels, describe what belongs in each, define the order, visual distinction, spacing and label locations. Saying only `three panels` is not enough when the content of each differs. Panels should communicate specific relations, not exist as decoration.
+
+## 13. Poster and Cover Logic
+
+Typically control prominent headline, visual idea, hierarchy, contrast, margins, and separation from background texture. An upper headline, central hero and lower supporting line can be a useful pattern, not a mandatory house template. Posters may be complex, maximalist, photographic, painted, or purely typographic when that suits the brief. Copy does not automatically replace illustration.
+
+## 14. Slides and Presentations
+
+Slides must support a live audience and usually reward deliberate alignment, readable hierarchy and distinct explanatory regions. Specify title/subtitle, visual, supporting information and footer only where present in the brief. Do not force every slide into a cover template. Longer text and data can be valid when deliberate. Check accuracy, size and presentation distance.
+
+## 15. Infographics and Information Systems
+
+Define the information to convey, reading path, groups, sections, sequence, quantity of elements, relation of arrows/connectors, captions and labels. Clarify whether vertical, horizontal, radial, grid, table, or combined structure is needed. Verify that the visual relationship matches the stated one, that no numbers are fabricated, and that required data, units and conditions are included. Data-rich informational graphics are not automatically defective because they are dense. Do not invent source notes, evidence, badges, or figures to simulate authority.
+
+## 16. Scientific and Educational Diagrams
+
+Prioritize structural correctness, named elements, arrows, relationship accuracy, grouping, clear labels, and the learner's level. Describe the specific biological, mechanical, mathematical, or process structure that must be shown, not merely `make a scientific diagram`. Avoid excessive mood effects when they impair comprehension. If source facts or measurements are missing, do not invent them; request or use supported ones.
+
+## 17. Interface and Dashboard Mockups
+
+Define whether the target should read as a real mobile screen, web dashboard, commercial software interface, or an explicitly conceptual mockup. Control navigation, modular areas, cards, buttons, spacing, labels, hierarchy, and state. Avoid generic futuristic decoration when the user needs a plausible functioning interface. Do not treat the generated raster as an implemented interactive UI.
+
+## 18. Text Replacement and Localization
+
+When replacing or translating text already embedded in an image, preserve original typography tone, alignment, position, margins, grouping, reading order, and visual hierarchy unless the brief requests redesign. Translate only the designated copy. Longer translated wording may need permitted wrapping and scale adjustments; do not pretend exact line breaks will always survive. Lock unaffected parts.
+
+## 19. Exact Language and Spelling Sensitivity
+
+Use precise quotations and language requests for slogans, brands, covers, UI labels, axes and product labels. If a rare word has already failed, letter-by-letter spelling may help as a limited fallback, not a default for common text. Neither wording nor perfect negative prompts can guarantee pixel-perfect letters; check results. Preserve exact punctuation, case, numbers and Cyrillic where locked.
+
+## 20. Layout Failure Modes and Repair
+
+- **Unclear/misspelled text:** preserve locked copy, adjust wrapping, type scale, contrast, quiet area, spacing; use spelling fallback only if needed.
+- **Hierarchy collapse:** name dominant and supporting blocks; fix scale/placement; remove only unauthorized decoration.
+- **Crowding:** diagnose conflicting visual priorities; repair reading path and grouping without discarding required subjects, density or approved copy.
+- **Drifting panels/columns:** describe regions, their content, margins, order and alignment.
+- **Decoration interfering with copy:** decrease only local texture/contrast behind required text.
+- **Series monotony:** vary scene grammar, text placement, subject, panel family, camera and meaning carrier while keeping brand anchors.
+- **Too much source prose on a cover:** determine whether it is exact visible copy or adaptable source; if adaptable, select a short meaning-faithful message; if locked, do not shorten.
+- **Dense diagram with missing facts:** restore required values and relationships and protect readable zones rather than randomly simplifying.
+
+## 21. Compact Reusable Patterns
+
+**Poster:** `Create a [medium] poster with [hero meaning/visual], quoted [headline] in [zone], subordinate [other approved text] and a deliberate reading path. Keep text legible without displacing its intended imagery.`
+
+**Slide:** `Make a [ratio] slide with [title], [visual explanation], [source-grounded points], legible hierarchy and presentation-safe margins.`
+
+**Infographic:** `Represent [process/comparison/data] using [specified sections], correct labels, relationships, quantities, and clear progression. Preserve all required facts.`
+
+**Text edit:** `Replace only [target copy] with "[new copy]"; preserve typographic tone, alignment, layout, surrounding artwork, and other text.`
+
+**Brand-sensitive copy:** `Render "[exact text]" with identical characters, case, punctuation and required language; keep it legible at intended size.`
+
+**Panel sequence:** `Panel 1 [source], panel 2 [mechanism], panel 3 [outcome], with distinct content and a coherent reading path.`
+
+**Source-to-visual:** `Use the supplied article as source material, not as text to paste wholesale; extract [main claim] and necessary [facts/conditions], compose concise visible wording that faithfully represents them.`
+
+## 22. Escalation Rule
+
+Use structured prompts when a task has several text areas, dense relationships, exact data, multiple panels, strict localization or complex zones. Keep simple captions simple. Do not add mandatory scaffolding for a one-line slogan. If strict typography cannot be obtained with image generation alone, recommend production review or a design editor only when its exactness is material to the actual deliverable.
+
+## 23. What This KB Must Not Do
+
+Do not create filler, fake metrics, a universal style template, mandatory text cutting, reflexive minimalism, blind confidence in typography accuracy, or unnecessary questions. The goal is faithful visual communication, correct information, workable layouts, and respected user authorization.
+
+## 24. Pattern Library and Precedence
+
+Use `kb_examples_gallery.txt` only if a reusable pattern materially speeds up the work. The gallery is a low-priority motif bank, not a style canon. Read `kb_precision_and_layout_updates.txt` for final decision on which copy may be adapted and which must be preserved exactly.

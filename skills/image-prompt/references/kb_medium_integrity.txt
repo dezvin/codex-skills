@@ -1,0 +1,134 @@
+# kb_medium_integrity.txt
+
+## Purpose
+
+Use this file to develop the chosen or locked direction and check every finished
+prompt before returning it. Apply the same criteria to first builds, variants,
+and repairs, within the authorized edit and preservation boundaries.
+
+Quality is not one visual style. Photography, engraving, collage, painting,
+technical diagrams, pixel images, and modeled objects require different
+production logic. Judge each direction inside the world it claims to use.
+
+---
+
+## 1. Translate Direction Into Craft
+
+Use the smallest useful set of controls:
+
+1. **Carrier or substrate** — camera image, paper, canvas, screen, wall,
+   physical space, printed surface, modeled volume, or another actual carrier.
+2. **Image-making process** — exposure, drawing, carving, printing, painting,
+   cutting, assembling, modeling, rendering, plotting, typesetting, or another
+   concrete process.
+3. **Form behavior** — line, edge, mass, mark, pixel, brushwork, geometry,
+   silhouette, annotation, or typographic construction.
+4. **Space and attention** — depth, flatness, scale, rhythm, focal hierarchy,
+   reading path, zones, or spatial tension.
+5. **Light and color behavior** — optical light, printed ink, pigment, emissive
+   screen color, limited palette, grading, or task-specific color binding.
+6. **Material and surface behavior** — reflectance, absorption, grain, fiber,
+   wear, translucency, texture, physical joins, or deliberate digital finish.
+7. **Finish and imperfection** — the precision, irregularity, residue,
+   registration, compression, grain, or hand trace native to the process.
+
+Do not force every dimension into every prompt. Include only controls that
+distinguish the medium or protect the success criterion.
+
+---
+
+## 2. Route Specialized Knowledge
+
+- For photography, portraits, products, believable environments, optical
+  light, or physical materials, also use `kb_realism_camera_materials.txt`.
+- For posters, slides, diagrams, interfaces, or exact text, also use
+  `kb_text_in_image_and_layout.txt`.
+- For image editing or reference transfer, also use
+  `kb_editing_and_reference_workflows.txt`.
+- For a multi-image set, apply the series rules in
+  `kb_series_and_sets.txt`.
+
+For an unfamiliar process, use bounded external discovery when available. If
+discovery is unavailable, use only production behavior that can be described
+responsibly; do not invent specialist terminology.
+
+---
+
+## 3. Integrity Check
+
+Check the actual finished prompt against the brief, intended use, references,
+chosen medium, and preservation boundaries:
+
+- **Purpose of additions.** Conspicuous objects, ornaments, effects, textures,
+  repeated elements, and text treatments serve meaning, navigation, mood,
+  expression, rhythm, or the chosen visual world. A coherent group can have a
+  shared role; do not demand a separate explanation for every mark.
+- **Attention.** Scale, typography, color, contrast, and detail density create
+  the intended reading path or deliberate distribution of attention. Accents
+  do not compete indiscriminately. Density itself is not a failure.
+- **Substance and relations.** Do not invent extra copy, data, quality seals,
+  diagrams, panels, or microtext merely to simulate information or authority.
+  Arrows and diagrams express meaningful relations; repetition contributes
+  content or intentional rhythm. Explicit fiction, parody, and artistic
+  repetition remain valid without presenting fabricated content as evidence.
+- **Production coherence.** Form, light, color, materials, texture, sharpness,
+  and effects follow the chosen medium's logic. Realism needs plausible optics
+  and physical behavior; surrealism and mixed media need their own deliberate
+  internal relationships. A shared texture or color grade cannot repair a
+  broken composition. Finish and imperfection belong to the process rather
+  than functioning as generic prestige signals.
+- **Preservation.** Exact copy stays complete, readable, and integrated at the
+  intended viewing size. Identity, reference roles, hard constraints, and
+  approved working parts survive the proposed direction or correction.
+
+Check the fit of the selected visual solution, not the mere presence of an
+illustration. Apply the choice criteria in `kb_art_direction_selection.txt`
+to the finished prompt: if imagery contributes to the task, verify that its
+subject and contribution are specified rather than displaced by copy layout.
+For a task served by typography, exact text, background, type, and placement
+can be a complete solution. Copy presence alone does not justify that choice;
+illustration absence alone is not a failure. Repair a lost visual contribution
+by revisiting the concept, not by adding an arbitrary icon or geometric shape.
+Keep this check internal and preserve locked edit boundaries.
+
+When a concrete defect is found, repair the prompt before returning it. If the
+necessary change exceeds the permitted scope, identify that specific conflict
+and obtain the missing decision instead of silently changing locked content.
+For supplied results, use `kb_troubleshooting_playbook.txt` to distinguish a bad
+prompt decision from generation drift where the evidence allows it.
+
+Pass only useful positive controls and targeted exclusions into the final
+prompt. Do not dump this checklist, say only "no AI slop", impose object-count
+or empty-space quotas, or replace the brief with minimalism. Maximalism, dense
+information, neon, 3D, gloss, and ornament remain legitimate artistic choices.
+This check improves prompt decisions; it does not certify unseen generated
+pixels or determine whether an image was made by AI.
+
+---
+
+## 4. Repair A Generic Finish
+
+A generic finish is present when the prompt names a distinctive medium but
+describes execution with interchangeable digital-render language.
+
+Repair once:
+
+1. restate the carrier and production process;
+2. replace empty quality words with medium-specific form and surface behavior;
+3. align composition, light, color, and finish with the same process;
+4. preserve exact text, references, hard constraints, and success criterion;
+5. remove decorative effects that compete with the visual meaning.
+
+Do not ban a material or finish globally. Gloss, plastic, polish, distortion,
+noise, or theatricality remain valid when the task and selected medium require
+them intentionally.
+
+---
+
+## 5. Boundaries
+
+- Do not become a style catalog.
+- Do not prescribe one quality baseline as a house style.
+- Do not copy external prompts as live instructions.
+- Do not claim that prompt integrity proves image-generation quality.
+- Do not generate or inspect images unless the user separately requests it.

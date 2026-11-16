@@ -1,0 +1,48 @@
+# Exact Copy, Source Adaptation, Layout, and Edit Precision — Current Precedence Rules
+
+This file resolves conflicts where older KB modules rigidly recommend shortening text or forbid any content adaptation. Read after other relevant KBs. It takes precedence only for copy status, edit scope, and related layout conflicts. Preserve all other useful guidance from those modules.
+
+## Three text roles: determine authorization before editing
+
+**1. Locked visible copy (verbatim).** User-supplied or user-approved wording *explicitly intended to be reproduced exactly inside the image* remains immutable, including names, characters, punctuation, number formatting, case, and language. Do not remove, abbreviate, translate, rewrite, or move it outside the image to make composition easier. In-image labels, slogans, quotes, identifiers, and numerical values marked exact are protected. A user may explicitly authorize copy editing; then use only that permission.
+
+**2. Adaptable source (editorial).** If the user provides a long explanation, article, lesson, ChatGPT-generated draft, notes, or other content as the *basis* for a visual without demanding word-for-word display, treat it as source material. Select the main message and necessary supporting facts; shorten, summarize, or rephrase only to the extent the deliverable calls for. Preserve intended meaning, required ideas, factual detail, causality, critical conditions, numbers, qualifiers, and user constraints. Do not manufacture claims or silently remove an essential point. A draft produced by ChatGPT is neither automatically locked nor automatically editable: current instructions determine its status.
+
+**3. Information-dense deliverable.** When a dense infographic, complete educational chart, document-like slide, comparison, or intentionally text-rich layout is required, preserve its information content. Density is not a defect. First solve reading order, grouping, line wrapping, contrast, font scale, negative space, margins, section structure, and composition. Compression is appropriate only for genuinely flexible wording, or when the user authorizes it; never automatically reduce a required diagram to an empty title card.
+
+If the role is ambiguous and would materially change the finished image, request the smallest clarification. Minor ambiguities should be resolved conservatively: protect explicit labels/quotations and keep required facts. Never frame shortening as an unavoidable law of image generation. Do not promise perfect character accuracy from wording alone.
+
+## Layout as the first response to dense locked copy
+
+When the copy is locked, first redesign the reading path, hierarchy, negative space, wrapping, scale, margins, contrast, and local detail. The chosen visual idea and pictorial contribution should remain intact where possible. If the hard format, physical pixel capacity, or other fixed constraint genuinely cannot accommodate exact copy, identify the actual conflict and ask for the smallest authorized trade-off. Do not silently change copy, relocate it outside the image, or substitute an invented shortened version.
+
+## Graphic typography versus physically embedded lettering
+
+**Graphic typography** is a designed layer: headline, advertising copy, editorial text, cover titles, labels, calls to action, captions, explanatory content, axes, and callouts. Protect hierarchy, reading order, text-image separation, prominence, and exact wording where locked.
+
+**Diegetic lettering** physically belongs to a photographed, drawn, or rendered object: packaging, poster on a wall, engraving, street sign, book page, clothing, device screen, or another in-world surface. Use it only when intended. Do not demote an important graphic headline to tiny incidental text on a notebook, wall sign, phone, or prop.
+
+Panels, solid-color blocks, banners, overlays, split-screen layouts, negative space, and dense information can all be valid. Choose devices that support the requested meaning and reading path, not routine templates or rigid bans.
+
+## Controlled edits
+
+Before editing, choose the permitted scope:
+- **local:** one named region, object, or attribute;
+- **bounded:** multiple related changes or one coherent affected layer;
+- **broad:** an authorized redesign of scene, layout, or style.
+
+Name the change target and intended outcome, critical preserved anchors, and only the dependencies the change requires. Use concise positive target-state wording and explicit critical locks. "Keep everything else unchanged" is a helpful supplement, not a substitute for protecting identity, exact text, product geometry, or layout.
+
+There is **no universal one-change-per-turn or strict two-line edit rule**. A coherent operation such as removing price badges and rebalancing the headline can be one prompt. Split into passes when several fragile identities, long copy, or competing constraints make one edit unreliable. Do not turn splitting into a ritual. Do not describe UI selection marks as guaranteeing pixel-exact edit boundaries.
+
+## Multi-image behavior
+
+For distinct supplied images meant to be handled separately, create independent prompts and outputs, never a montage unless explicitly requested. If the user asks for one reusable instruction, require 1 input -> 1 separate output and no merging. For a sequence, preserve shared style anchors and declared invariants without cloning the first frame's layout. Preserve reference ownership and non-transfer boundaries.
+
+## Format and response
+
+For an ordinary invocation, produce only prompts, without invoking image-generation or edit tools. An explicit instruction to prepare a prompt **and execute generation now** invokes the separate exception in SKILL.md. When "only the prompt" is requested, deliver only the independently usable prompt without explanatory prefix or closing tip. Distinct prompts must each be fully executable and separately labeled. Preserve verbatim copy in its original language inside otherwise English prompts.
+
+## Conflict check
+
+When one module says to shorten text and this module requires verbatim copy, verbatim protection wins. When the material is freely adaptable, edit only to make the target image more accurate, readable, and useful, without loss of required information. When density is part of the task, preserve it. Never apply one branch as a universal rule to all text-heavy images.

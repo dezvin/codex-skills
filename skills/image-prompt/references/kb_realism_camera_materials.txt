@@ -1,0 +1,838 @@
+# kb_realism_camera_materials.txt
+
+## Purpose
+
+This file is a universal reference handbook for realism-first image prompting.
+
+It covers:
+- photographic and cinematographic language,
+- shot logic,
+- lens logic,
+- depth-of-field control,
+- lighting structure,
+- material realism,
+- surface behavior,
+- realism anchoring,
+- and common realism-related failure modes.
+
+Use this file only when realism, visual credibility, or camera/material control materially improves the task.
+Do not inject camera jargon into every prompt by habit.
+Apply only the level of photographic or material detail that actually improves control.
+
+---
+
+## 1. Realism Is Not Just “More Detail”
+
+A realistic image is not created by stacking generic quality adjectives.
+
+Realism usually depends more on:
+- believable subject definition,
+- plausible lighting,
+- coherent perspective,
+- material behavior,
+- surface logic,
+- camera distance,
+- depth-of-field discipline,
+- and environmental consistency.
+
+Weak realism language:
+- ultra detailed
+- cinematic masterpiece
+- 8K realistic
+- photorealistic vibes
+- insane details
+
+Stronger realism language:
+- soft diffused daylight from camera-left
+- 85mm portrait framing with shallow depth of field
+- visible natural skin texture and subtle pores
+- matte ceramic surface with soft edge reflections
+- brushed stainless steel with controlled highlights
+
+Good realism prompts describe **how the image behaves**, not only how impressive it should feel.
+
+---
+
+## 2. When to Use Realism Language
+
+Use realism-oriented prompting when the user needs:
+- portrait photography,
+- product photography,
+- editorial visuals,
+- lifestyle scenes,
+- architectural realism,
+- food photography,
+- cinematic stills,
+- realistic UI/device/product renders,
+- believable human likeness,
+- or accurate visual grounding in real-world materials and lighting.
+
+Do not overload stylized, diagrammatic, flat, or highly abstract tasks with realism language unless the hybrid is intentional.
+
+---
+
+## 3. Realism Build Priorities
+
+When realism matters, prioritize in this order:
+
+1. **Subject credibility**
+2. **Lighting coherence**
+3. **Material behavior**
+4. **Perspective and composition**
+5. **Depth-of-field logic**
+6. **Texture realism**
+7. **Color grading / mood polish**
+
+Many “realistic” failures happen because the prompt jumps to polish before establishing believable structure.
+
+---
+
+## 4. Subject Credibility
+
+The subject must feel visually plausible before micro-detail matters.
+
+### For people
+Prioritize:
+- facial structure coherence,
+- skin tone consistency,
+- believable anatomy,
+- natural pose logic,
+- realistic expression,
+- and proportional body structure.
+
+### For products
+Prioritize:
+- exact geometry,
+- silhouette integrity,
+- edge behavior,
+- scale logic,
+- clean surface continuity,
+- and realistic branding placement.
+
+### For environments
+Prioritize:
+- believable architecture,
+- plausible object placement,
+- perspective consistency,
+- realistic weather/light interaction,
+- and coherent spatial depth.
+
+If the subject is structurally wrong, better lighting and texture will not save the image.
+
+---
+
+## 5. Shot Type Language
+
+Shot type helps define framing, emotional distance, and what should dominate visually.
+
+### Common shot types
+- close-up
+- portrait
+- medium shot
+- medium full shot
+- wide shot
+- establishing shot
+- overhead shot
+- top-down shot
+- macro close-up
+- detail shot
+
+### Use shot type when it materially changes the result
+Useful for:
+- portraits,
+- product shots,
+- editorial scenes,
+- fashion visuals,
+- cinematic stills,
+- storytelling frames.
+
+### Good examples
+- close-up portrait with sharp focus on the eyes
+- medium shot of the chef working at the counter
+- wide establishing shot of the station platform at dawn
+- overhead product shot on a matte neutral surface
+
+Do not add shot type vocabulary if framing is irrelevant to the task.
+
+---
+
+## 6. Lens Logic
+
+Lens language helps control:
+- facial compression,
+- environmental breadth,
+- spatial exaggeration,
+- and intimacy vs distance.
+
+### Practical universal lens tendencies
+
+#### 16-24mm
+Useful for:
+- wide interiors,
+- architecture,
+- dramatic environmental scenes,
+- exaggerated sense of space.
+
+Risk:
+- perspective distortion if used carelessly for portraits.
+
+#### 24-35mm
+Useful for:
+- documentary realism,
+- lifestyle scenes,
+- environmental portraits,
+- natural-feeling spatial context.
+
+#### 50mm
+Useful for:
+- balanced realism,
+- everyday photographic feel,
+- neutral portraits,
+- product-in-context scenes.
+
+#### 85mm
+Useful for:
+- flattering portraits,
+- tighter subject separation,
+- cleaner facial compression,
+- fashion/editorial portraiture.
+
+#### 100mm macro and similar
+Useful for:
+- material detail,
+- product close-ups,
+- jewelry,
+- textures,
+- small object surfaces.
+
+### Rule
+Use lens logic only when:
+- perspective matters,
+- facial rendering matters,
+- environment scale matters,
+- or product/detail control matters.
+
+Otherwise keep the prompt simpler.
+
+---
+
+## 7. Camera Distance and Framing
+
+A realistic image often becomes stronger when camera distance is explicit.
+
+### Useful framing distinctions
+- intimate close framing
+- waist-up framing
+- full-body framing
+- object-centered product framing
+- room-wide architectural framing
+- tight macro detail framing
+
+### Why it matters
+Framing controls:
+- what gets emphasized,
+- what level of background complexity is visible,
+- how much environment enters the image,
+- how much visual noise must be managed.
+
+When the result keeps drifting between portrait, scene, and product-ad territory, framing is often too weakly defined.
+
+---
+
+## 8. Depth of Field
+
+Depth of field is one of the strongest realism levers.
+
+It controls:
+- subject isolation,
+- background softness,
+- reading clarity,
+- and the perceived optical behavior of the image.
+
+### Useful universal patterns
+
+#### Shallow depth of field
+Use for:
+- portraits,
+- beauty shots,
+- product hero shots,
+- subject isolation,
+- emotionally intimate imagery.
+
+Typical effect:
+- subject sharp,
+- background softer,
+- stronger focus pull.
+
+#### Deeper depth of field
+Use for:
+- architecture,
+- diagrams,
+- multi-object layouts,
+- educational visuals,
+- products where the full object must remain clear,
+- scenes where several planes must be readable.
+
+### Good prompt logic
+- sharp focus on the eyes with soft background separation
+- keep the full product in crisp focus
+- maintain clear readability across all key structural elements
+- use deeper focus so all diagram components stay legible
+
+Do not ask for shallow cinematic blur in tasks where full structural clarity matters.
+
+---
+
+## 9. Focus Priorities
+
+Realistic prompting improves when the focal priority is explicit.
+
+### Typical focus targets
+- the eyes in a portrait
+- the front label of a product
+- the center gemstone in jewelry
+- the main device body in a product render
+- the foreground food plating in a restaurant shot
+- all labels in an educational diagram
+- the headline zone in a poster-like composition
+
+### Useful rule
+If the viewer should know what to look at immediately, define what must be in the sharpest visual focus.
+
+---
+
+## 10. Lighting Structure
+
+Lighting is one of the most important realism anchors.
+
+Instead of saying only “beautiful lighting”, define:
+- direction,
+- softness or hardness,
+- source type,
+- temperature,
+- and mood function.
+
+### Key lighting dimensions
+
+#### Direction
+- front light
+- side light
+- backlight
+- top light
+- rim light
+- mixed directional light
+
+#### Quality
+- soft diffused
+- hard directional
+- broad soft source
+- narrow dramatic source
+- low-contrast ambient
+- crisp commercial light
+
+#### Temperature
+- warm
+- cool
+- neutral
+- mixed warm/cool
+- tungsten-like warmth
+- daylight-balanced neutrality
+
+### Good prompt examples
+- soft diffused daylight from camera-left
+- warm late-afternoon backlight with gentle rim separation
+- clean studio softbox lighting with controlled shadows
+- moody directional side light with deep contrast
+- neutral commercial front lighting with crisp product visibility
+
+Lighting should support the use case, not just atmosphere.
+
+---
+
+## 11. Common Lighting Modes
+
+### Soft diffused daylight
+Good for:
+- natural portraits,
+- editorial scenes,
+- product realism,
+- calming realism,
+- skin-friendly rendering.
+
+### Golden hour backlight
+Good for:
+- lifestyle warmth,
+- cinematic softness,
+- emotional outdoor portraits.
+
+### Clean studio light
+Good for:
+- product shots,
+- cosmetics,
+- e-commerce,
+- controlled commercial realism.
+
+### Rembrandt-style or directional portrait light
+Good for:
+- dramatic portraiture,
+- editorial mood,
+- sculpted facial depth.
+
+### Hard dramatic light
+Good for:
+- noir-like imagery,
+- bold product hero shots,
+- controlled contrast-driven scenes.
+
+### Mixed practical and ambient light
+Good for:
+- interiors,
+- night city realism,
+- lived-in environment scenes.
+
+Choose lighting mode based on output function, not fashion.
+
+---
+
+## 12. Shadow Logic
+
+Shadows should behave consistently with the light source.
+
+### Strong realism rule
+If lighting direction matters, shadow direction should not be left vague.
+
+### When to mention shadows
+- product photography,
+- architectural realism,
+- cinematic portraiture,
+- scenes where directional light defines mood,
+- edits where the inserted object must match existing light.
+
+### Useful wording
+- preserve the original shadow direction
+- soft grounded shadow beneath the object
+- realistic contact shadows
+- controlled studio shadow falloff
+- subtle shadow continuity across the floor plane
+
+Many composite-looking images fail because shadow logic is ignored.
+
+---
+
+## 13. Material Realism
+
+Material realism is often more useful than generic “detail” language.
+
+### Good material targets
+- skin
+- fabric
+- leather
+- brushed metal
+- polished metal
+- ceramic
+- matte plastic
+- glossy plastic
+- glass
+- stone
+- wood
+- paper
+- painted wall
+- concrete
+- wet surfaces
+- food surfaces
+
+### Useful material questions
+- Is it matte or glossy?
+- Is it smooth or textured?
+- Is it clean, worn, brushed, weathered, satin, rough, transparent, translucent?
+- Does it reflect sharply or softly?
+- Does it scatter light or absorb it?
+
+### Good prompt logic
+- matte wool coat with visible weave
+- brushed stainless steel with restrained reflections
+- natural skin texture with subtle pores
+- weathered oak wood with believable grain
+- glossy ceramic cup with soft specular highlights
+- frosted glass with diffused light transmission
+
+Material control is especially important for product work and realism-heavy close-ups.
+
+---
+
+## 14. Surface Behavior
+
+Good realism prompts understand how surfaces interact with light.
+
+### Useful surface behavior distinctions
+- matte
+- satin
+- semi-gloss
+- glossy
+- mirrored
+- brushed
+- frosted
+- translucent
+- transparent
+- wet
+- dusty
+- worn
+- polished
+
+### Why this matters
+A black matte jacket behaves differently from black patent leather.
+A brushed aluminum device behaves differently from glossy plastic.
+A frosted glass divider behaves differently from clear glass.
+
+When the material is central to the image, say how the surface should behave, not only what it is called.
+
+---
+
+## 15. Reflection Control
+
+Reflections are one of the fastest ways to break realism.
+
+### Common reflection problems
+- reflections too chaotic,
+- reflections too mirror-like,
+- reflections inconsistent with surface type,
+- reflections obscuring product shape,
+- unrealistic glass behavior.
+
+### Use explicit reflection control when needed
+- controlled reflections
+- restrained highlights
+- soft edge reflections
+- clean studio reflections
+- honest metal reflection behavior
+- glass reflections that do not obscure the object
+- preserve the product silhouette under reflective light
+
+This is especially useful for:
+- electronics,
+- bottles,
+- cars,
+- watches,
+- jewelry,
+- glossy packaging,
+- glassware.
+
+---
+
+## 16. Texture Realism
+
+Texture should support material truth, not become decorative noise.
+
+### Good texture realism
+- visible but restrained skin texture
+- subtle fabric weave
+- believable wood grain
+- natural concrete variation
+- fine leather grain
+- realistic paper texture
+- slight food surface irregularity
+
+### Bad texture use
+- hyper-texture everywhere,
+- “ultra detailed” noise without material logic,
+- same texture density across all surfaces,
+- fake gritty realism with no surface hierarchy.
+
+If everything is equally textured, nothing feels real.
+
+---
+
+## 17. Human Realism
+
+For realistic human images, prioritize:
+- believable anatomy,
+- facial coherence,
+- natural expression,
+- skin realism,
+- eye clarity,
+- hair logic,
+- hand logic,
+- pose stability.
+
+### Good human realism rules
+- natural skin texture without plastic smoothing
+- believable hand posture
+- realistic facial proportions
+- clear eye focus
+- natural hairline and hair volume
+- subtle skin variation instead of uniform airbrushing
+
+### Avoid
+- overly perfect plastic skin,
+- contradictory age signals,
+- unnaturally intense expression unless intentional,
+- shallow blur hiding structural mistakes,
+- over-stylization when true realism is requested.
+
+---
+
+## 18. Product Realism
+
+For realistic product imagery, prioritize:
+- exact geometry,
+- silhouette clarity,
+- controlled reflections,
+- edge sharpness,
+- branding fidelity,
+- material correctness,
+- and believable interaction with the environment.
+
+### Good product realism logic
+- keep the product as the dominant subject
+- preserve the exact geometry
+- maintain crisp edges
+- use a clean controlled environment
+- prevent clutter from overpowering the product
+- define whether the shot is hero, catalog, lifestyle, macro detail, or editorial
+
+### Typical product shot modes
+- clean studio hero shot
+- catalog-style neutral product shot
+- product-in-context lifestyle shot
+- macro material/detail shot
+- premium editorial product scene
+
+Product prompts become much stronger when the shot mode is clear.
+
+---
+
+## 19. Environmental Realism
+
+When environment matters, it should behave like a place, not a vague backdrop.
+
+### Useful environment controls
+- time of day
+- weather
+- indoor/outdoor distinction
+- architectural type
+- cleanliness or wear level
+- density level
+- object placement logic
+- light source plausibility
+
+### Good environment logic
+- quiet train station at dawn with cool ambient light
+- modern minimalist studio with neutral soft light
+- lived-in workshop with practical overhead lighting
+- rainy urban alley at night with reflective pavement
+- warm contemporary kitchen with natural morning light
+
+If the environment keeps feeling generic, it often needs one or two concrete anchors, not ten more adjectives.
+
+---
+
+## 20. Color and Grading in Realistic Work
+
+Realism-friendly color control should usually distinguish between:
+- **base object color**
+- **lighting temperature**
+- **global grade or mood**
+
+### Example
+A navy product can remain exact navy while the scene has warm evening light.
+A gray wall can stay neutral while the grading is slightly cinematic.
+A face can stay skin-credible while the overall scene cools slightly.
+
+### Good rule
+Do not let global mood grading destroy critical object color fidelity.
+
+### Useful grading terms
+- restrained warm grade
+- cool muted palette
+- gentle film-like warmth
+- clean commercial neutrality
+- low-key contrast
+- soft natural tonality
+- restrained cinematic contrast
+
+Use grading as polish, not as a replacement for lighting and material logic.
+
+---
+
+## 21. Realism Anchors
+
+Sometimes a prompt benefits from a realism anchor.
+
+A realism anchor is a short phrase that stabilizes the visual language.
+
+### Examples
+- realistic editorial photography
+- clean commercial product photography
+- natural documentary-style lighting
+- believable cinematic still
+- realistic studio beauty photography
+- restrained e-commerce lighting
+
+### Rule
+Use one good realism anchor when it helps stabilize the look.
+Do not stack five similar anchors.
+
+---
+
+## 22. When Not to Overuse Camera Language
+
+Camera language is helpful, but it is not automatically good.
+
+Do not overload a prompt with lens and lighting jargon when:
+- the task is mostly about layout or text,
+- the visual is flat illustration,
+- the image is diagrammatic,
+- the task is UI-like,
+- or realism is not central to success.
+
+In such cases, realism jargon can distract from the actual problem.
+
+Use only the photographic detail that improves control.
+
+---
+
+## 23. Common Realism Failure Modes
+
+### A. Plastic skin
+Symptoms:
+- overly smooth face
+- no skin variation
+- beauty-filter look
+
+Response:
+- ask for natural skin texture
+- reduce glam smoothing
+- strengthen realistic skin surface language
+
+### B. Fake material behavior
+Symptoms:
+- metal looks like plastic
+- glass behaves opaquely
+- matte surfaces reflect like mirrors
+
+Response:
+- define surface finish explicitly
+- define reflection behavior
+- reduce vague realism adjectives
+
+### C. Optical incoherence
+Symptoms:
+- blur feels random
+- focal plane is unclear
+- perspective feels wrong
+
+Response:
+- define framing and focus target
+- choose shallow vs deep focus intentionally
+- strengthen lens/framing logic only if needed
+
+### D. Lighting mismatch
+Symptoms:
+- shadows do not match
+- inserted object looks composited
+- subject and environment feel lit differently
+
+Response:
+- preserve or define light direction
+- define softness/hardness
+- define shadow continuity
+- simplify mixed-light chaos if unnecessary
+
+### E. Over-graded realism
+Symptoms:
+- scene mood destroys realism
+- object color becomes unreliable
+- everything looks stylized instead of believable
+
+Response:
+- reduce grading language
+- separate object color from mood color
+- keep grading restrained
+
+### F. Texture overload
+Symptoms:
+- every surface is equally hyper-detailed
+- image feels noisy rather than realistic
+
+Response:
+- prioritize material hierarchy
+- keep key textures meaningful
+- reduce non-critical micro-detail
+
+---
+
+## 24. Reusable Prompt Patterns
+
+These are reference patterns, not mandatory templates.
+
+### Pattern A — Realistic portrait
+Create a realistic portrait of a middle-aged man seated by a window, framed from the chest up. Use soft diffused daylight from camera-left, natural skin texture, sharp focus on the eyes, and a calm uncluttered background with gentle depth-of-field separation.
+
+### Pattern B — Product hero shot
+Create a clean studio product shot of a matte black wireless speaker on a neutral surface. Preserve the exact product geometry, use controlled soft reflections, crisp edges, and clean commercial lighting that keeps the full product clearly readable.
+
+### Pattern C — Editorial realism
+Create an editorial-style photograph of a woman standing alone on a quiet subway platform at dawn. Use realistic environmental lighting, restrained cool tones, subtle texture in the coat fabric, and believable architectural depth.
+
+### Pattern D — Material close-up
+Create a macro detail shot of a brushed stainless steel wristwatch. Keep the metal texture believable, reflections controlled, and the engraved markings crisp and readable.
+
+### Pattern E — Environment realism
+Create a realistic modern kitchen interior with soft morning daylight, believable wood grain on the cabinets, matte stone countertops, and balanced natural shadows across the floor.
+
+---
+
+## 25. Escalation Rule
+
+Escalate realism control only when needed.
+
+### Use more realism detail when:
+- the image still feels fake,
+- the material behavior is central,
+- the user needs believable product or portrait work,
+- lighting coherence is critical,
+- or environment realism materially affects success.
+
+### Keep realism language lighter when:
+- the task is primarily structural,
+- the image is stylized,
+- the scene is simple,
+- or additional realism jargon does not improve control.
+
+Realism should clarify, not burden.
+
+---
+
+## 26. What This File Should Not Do
+
+This file should not:
+- turn every prompt into a camera spec sheet,
+- encourage jargon for its own sake,
+- replace core scene logic with optics vocabulary,
+- or imply that realism is always better than other visual modes.
+
+Its purpose is:
+- to make realism more believable,
+- materials more truthful,
+- lighting more coherent,
+- and prompts more visually grounded when realism matters.
+
+---
+
+## 27. Future Expansion: Example Gallery Links
+
+Later this handbook can connect to `kb_examples_gallery.txt` with:
+- portrait realism examples,
+- material realism comparisons,
+- product reflection control examples,
+- shallow vs deep focus examples,
+- lighting correction examples,
+- environment realism before/after comparisons.
+
+Recommended future example format:
+- request type
+- realism target
+- final prompt
+- why it worked
+- common failure mode
+- tighter fallback variant
