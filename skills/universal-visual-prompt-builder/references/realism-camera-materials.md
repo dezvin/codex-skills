@@ -1,287 +1,50 @@
-# Realism Camera Materials
+# Realism, Camera, Materials, And Reflections
 
-## Table Of Contents
+Read this reference when photography, portrait credibility, product fidelity, optical lighting, believable environments, or physical materials shape the design.
 
-1. Purpose
-2. Read When
-3. Core Principle
-4. Realism Priorities
-5. Subject Credibility
-6. Shot, Framing, And Lens
-7. Focus And Depth
-8. Lighting And Shadows
-9. Materials And Surfaces
-10. Color And Grading
-11. Realism Anchors
-12. Failure Modes
-13. What This File Must Not Do
+## 1. Realism Priorities
 
-## 1. Purpose
+Build realism from structure upward rather than piling hype adjectives ("8K cinematic masterpiece"):
+1. Subject credibility (anatomy, geometry, plausible placement)
+2. Lighting coherence (direction, source type, temperature, shadow logic)
+3. Material behavior & reflection control
+4. Perspective, framing, and focus depth
+5. Texture hierarchy and restrained color grading (polish never rescues broken structure)
 
-This reference controls realism-first prompts: photography, camera distance, lens logic, lighting, material behavior, product fidelity, portrait credibility, and believable environments.
+## 2. Subject Credibility
 
-## 2. Read When
+- **People:** preserve natural anatomy, facial coherence, believable hand posture, natural hairline and hair volume, consistent age signals, visible skin texture, plausible pose, and real expression rather than generic beauty smoothing.
+- **Products:** lock exact geometry, silhouette integrity, scale logic, and confirmed labeling. Choose one product mode unless a deliberate hybrid is needed: `catalog` (neutral, comparison-ready), `hero` (dominant presentation), `lifestyle` (believable use context), `macro/detail` (material/mechanism close-up), or `editorial` (expressive direction preserving product truth).
+- **Environments:** choose only 1–3 meaningful spatial anchors (time of day, weather, architectural type, wear level, light source) supporting perspective and light coherence.
 
-Read this file only when realism materially improves the task.
+## 3. Shot Types, Lenses & Depth Of Field
 
-Use for:
+Specify shot type and lens focal length only when they shape perspective and subject separation:
+- **Shots:** `close-up`, `portrait`, `medium`, `medium-full`, `wide`, `establishing`, `overhead / top-down`, `macro detail`.
+- **Lens logic:**
+  - `16–24mm` — expansive interiors, architectural scale, dramatic foreground-to-background depth (avoid close-up portraits at this range due to wide-angle facial distortion).
+  - `24–35mm` — documentary scene, balanced context and environmental storytelling.
+  - `50mm` — neutral human-eye realism with natural proportions.
+  - `85mm` — flattering editorial portraits, clean background separation, facial compression.
+  - `100mm macro` — tactile product engineering, textures, jewelry, fine surface detail.
+- **Focus priorities & depth:** declare exact focus targets explicitly (`"sharp focus on the eyes"`, `"sharp focus on the front product label"`, or `"crisp focus across all diagram labels"`). Use shallow DoF for portraits, beauty, and hero product isolation—never use shallow blur to hide structural mistakes; use deep focus for architecture, multi-object layouts, diagrams, and crisp readable labels.
 
-- portraits;
-- product photography;
-- editorial visuals;
-- lifestyle scenes;
-- architectural realism;
-- realistic UI/device/product renders;
-- believable human likeness;
-- material or lighting fidelity.
+## 4. Lighting, Shadows & Color Separation
 
-Do not use for flat diagrams, UI-like layouts, abstract visuals, or text-first images unless realism is part of the success criterion.
+- Define light by **direction**, **softness/hardness**, **source type** (soft diffused daylight, studio softbox, warm backlight, directional side light, mixed practical + ambient), **temperature**, and **mood role**.
+- State matching **contact and cast shadow logic** whenever products, architecture, or composited objects sit on surfaces.
+- Separate **base object color**, **lighting temperature**, and **global grade** (`restrained warm grade`, `clean commercial neutrality`, `low-key contrast`) so mood grading never distorts verified product, skin, or brand colors. Use at most one stabilizing realism anchor (`realistic editorial photography`, `clean commercial product shot`, `natural documentary lighting`).
 
-## 3. Core Principle
+## 5. Materials, Texture Hierarchy & Reflection Control
 
-Realism is not created by generic quality adjectives.
+Describe physical surface behavior rather than making every pixel hyper-detailed (preserve texture hierarchy):
+- **Surface qualities:** matte vs glossy, rough vs smooth, translucent vs opaque, brushed vs polished metal, natural fabric weave, real skin pores, contact shadows.
+- **Reflection control** (critical for glass, polished metal, screens, electronics, and glossy packaging): specify light-source placement and soft diffused specular roll-off so reflections reveal form cleanly instead of blowing out labels, creating muddy gray glare, or inventing stray studio rigs.
 
-Realism usually depends on:
+## 6. Realism Repair
 
-- believable subject definition;
-- coherent lighting;
-- material behavior;
-- perspective;
-- camera distance;
-- depth-of-field discipline;
-- environmental consistency.
-
-Avoid:
-
-- ultra detailed;
-- cinematic masterpiece;
-- 8K realistic;
-- photorealistic vibes;
-- insane details.
-
-Prefer concrete behavior:
-
-- soft diffused daylight from camera-left;
-- visible natural skin texture;
-- matte ceramic surface with soft edge reflections;
-- brushed stainless steel with controlled highlights.
-
-## 4. Realism Priorities
-
-When realism matters, prioritize:
-
-1. subject credibility;
-2. lighting coherence;
-3. material behavior;
-4. perspective and composition;
-5. focus/depth logic;
-6. texture realism;
-7. color grade or mood polish.
-
-Do not jump to polish before believable structure.
-
-## 5. Subject Credibility
-
-People:
-
-- facial structure coherence;
-- natural anatomy;
-- plausible pose;
-- realistic expression;
-- proportional body structure;
-- natural skin texture when relevant.
-
-Products:
-
-- exact geometry;
-- silhouette integrity;
-- edge behavior;
-- scale logic;
-- surface continuity;
-- realistic label or branding placement if confirmed.
-
-When it changes composition or polish, choose one product-image mode:
-
-- `catalog` - neutral, complete, comparison-friendly visibility;
-- `hero` - dominant product with stronger presentation and focal control;
-- `lifestyle` - product used or placed in believable context;
-- `macro/detail` - material, mechanism, texture, or feature close-up;
-- `editorial` - expressive art direction while preserving product truth.
-
-Do not blend several product modes unless the task explicitly needs a hybrid.
-
-Environments:
-
-- plausible architecture;
-- coherent object placement;
-- perspective consistency;
-- believable light interaction;
-- spatial depth.
-
-When environment carries meaning, include only the anchors needed to establish
-place and plausibility, such as time of day, weather, architectural type,
-cleanliness or wear level, spatial density, object-placement logic, or a
-plausible light source. Every anchor must stabilize the result; do not add the
-whole list by habit.
-
-## 6. Shot, Framing, And Lens
-
-Use shot type only when it changes the result.
-
-Common shot types:
-
-- close-up;
-- portrait;
-- medium shot;
-- medium full shot;
-- wide shot;
-- establishing shot;
-- overhead shot;
-- top-down shot;
-- macro detail.
-
-Lens logic:
-
-- `24-35mm`: wider environment, documentary or spatial feel;
-- `50mm`: neutral everyday realism;
-- `85mm`: portraits, subject separation, facial compression;
-- `100mm macro`: product detail, jewelry, textures.
-
-Do not add lens jargon when framing is irrelevant.
-
-## 7. Focus And Depth
-
-Use focus to define what matters.
-
-Shallow depth of field:
-
-- portraits;
-- beauty shots;
-- product hero shots;
-- subject isolation.
-
-Deeper focus:
-
-- architecture;
-- diagrams;
-- multi-object layouts;
-- product clarity;
-- educational visuals;
-- text/label readability.
-
-Do not ask for cinematic blur when structural clarity matters.
-
-## 8. Lighting And Shadows
-
-Define lighting by:
-
-- direction;
-- softness/hardness;
-- source type;
-- temperature;
-- mood function.
-
-Useful modes:
-
-- soft diffused daylight;
-- clean studio softbox;
-- warm backlight;
-- neutral commercial light;
-- directional side light;
-- mixed practical and ambient light.
-
-Shadows should match light.
-
-Mention shadow logic for:
-
-- product photography;
-- composite edits;
-- architecture;
-- scenes where inserted objects must fit.
-
-## 9. Materials And Surfaces
-
-Material realism depends on surface behavior.
-
-Define only what matters:
-
-- matte vs glossy;
-- rough vs smooth;
-- translucent vs opaque;
-- brushed vs polished metal;
-- soft fabric weave;
-- natural skin texture;
-- glass reflections;
-- contact shadows.
-
-Avoid making every surface hyper-detailed. Texture hierarchy matters.
-
-## 10. Color And Grading
-
-Separate:
-
-- base object color;
-- lighting temperature;
-- global grade or mood.
-
-Do not let global mood destroy exact product, brand, skin, or material color.
-
-Useful grade terms:
-
-- restrained warm grade;
-- clean commercial neutrality;
-- soft natural tonality;
-- gentle film-like warmth;
-- low-key contrast.
-
-Use grading as polish, not a replacement for lighting and material logic.
-
-## 11. Realism Anchors
-
-Use a concise realism anchor when it stabilizes the image.
-
-Examples:
-
-- realistic editorial photography;
-- clean commercial product photography;
-- natural documentary-style lighting;
-- believable cinematic still;
-- realistic studio portrait.
-
-Do not stack several similar anchors.
-
-## 12. Failure Modes
-
-Plastic skin:
-
-- ask for natural skin texture and reduce beauty smoothing.
-
-Fake material:
-
-- define surface finish and reflection behavior.
-
-Optical incoherence:
-
-- define framing, focal target, and perspective.
-
-Lighting mismatch:
-
-- preserve or define light direction and shadow continuity.
-
-Over-graded realism:
-
-- reduce grading and separate object color from mood.
-
-Texture overload:
-
-- prioritize key textures and reduce non-critical detail.
-
-## 13. What This File Must Not Do
-
-This file must not:
-
-- inject camera jargon into every prompt;
-- distract from text or layout tasks;
-- make realism a style default;
-- override task, style, reference, or edit constraints;
-- add photographic detail that does not improve control.
+- *Plastic skin:* specify natural skin pores/texture and drop beauty-smoothing language.
+- *Fake material / flat glare:* name surface roughness (`brushed`, `matte ceramic`, `satin glaze`) and controlled softbox/window reflection edges.
+- *Optical distortion or mismatch:* specify focal length (`50mm` / `85mm` for portraits), framing distance, and unified perspective.
+- *Lighting / color drift:* lock unified shadow direction and separate object color from ambient warmth/grading.
+- *Texture overload:* isolate focal textures on the hero subject and soften background surface complexity.

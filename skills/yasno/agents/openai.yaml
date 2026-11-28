@@ -3,4 +3,4 @@ interface:
   short_description: "Понятнее без потери смысла"
   default_prompt: "Сделай свой предыдущий ответ легче для понимания: сохрани необходимый смысл и точность, но снизь нагрузку на внимание."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

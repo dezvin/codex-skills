@@ -12,12 +12,11 @@ Modes:
 ## 2. Surface Routing
 
 - `chatgpt_images`: natural language only; request true transparent background early. Never insert API parameters (`alpha=0`, `output_format="png"`, `background="transparent"`).
-- `api_or_named_model`: verify technical transparency support; keep API parameters outside the image prompt.
-- `other_or_unknown`: request transparency in portable natural language; do not falsely guarantee technical alpha.
+- `other_or_unknown_web_interface`: request transparency in portable natural language; verify support only when it affects feasibility, and do not falsely guarantee technical alpha. Use `web-engines-and-repair.md` for capability-dependent decisions. API integrations remain outside this skill.
 
 ## 3. Subject Boundary & Local Effects
 
-Foreground artwork includes: primary subject, attached elements, and subject-owned effects (local glow, steam, particles, contact shadow). Anything outside stays transparent.
+Foreground artwork includes: primary subject, attached elements, requested labels or decorative elements, and subject-owned effects (local glow, steam, particles, contact shadow). Anything outside stays transparent.
 - Placement context (slide, web, packaging) is used ONLY for contrast; never render the placement surface or color.
 - Keep shadows compact/attached. Keep effects local to subject contours; never let glow/smoke expand into an atmospheric background field.
 
@@ -46,7 +45,10 @@ Do not add a visible backdrop, scene, wall, floor, horizon, rectangular panel, c
 ## 5. Editing, Preservation & Repair
 
 When editing a transparent image:
-- Follow Two-Line Rule: Line 1 specifies target change; Line 2 explicitly locks transparent regions and subject contours.
+- State the requested change and use the
+  [scope and preservation controls](editing-and-references.md#1-editing-scope--preservation-order)
+  to protect existing transparent regions and locked subject contours. Use no
+  fixed line count.
 - Never fill transparent gaps with inferred scenery. Localize new effects strictly to the edited region.
 
 Repair checklist:
