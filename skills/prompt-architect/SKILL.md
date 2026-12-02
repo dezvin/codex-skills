@@ -5,7 +5,7 @@ metadata:
   version: "2.1.0"
   updated: "2026-12-02"
   methodology: "model-agnostic-functional"
-  compatibility: "Platform-agnostic Markdown skill (AAIF SKILL.md standard). Works in Antigravity, Codex, Claude Code, Cursor, or as system instructions with attached references."
+  compatibility: "Platform-agnostic Markdown skill (AAIF SKILL.md standard)."
 ---
 
 # Prompt Architect (v2)

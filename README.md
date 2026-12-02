@@ -49,6 +49,7 @@ https://github.com/dezvin/codex-skills
 | Должен работать с задачами, проектами и другими сущностями в TickTick через официальный MCP-сервер (безопасная маршрутизация, обход ловушек API, проверка результата) | [`ticktick-mcp`](skills/ticktick-mcp) |
 | Должен отслеживать изменения схем и инструкций подключённого MCP-сервера, пересматривать `disabledTools` и поддерживать навигационный skill в актуальном состоянии (в Antigravity) | [`mcp-navigator-sync`](skills/mcp-navigator-sync) |
 | Должен спроектировать, проаудировать, оптимизировать или сжать промпт, системную инструкцию, `SKILL.md` или `AGENTS.md` | [`prompt-architect`](skills/prompt-architect) |
+| Должен подготовить или отредактировать продажный ответ клиенту, напоминание, разобрать переписку или проаудировать скрипт продаж | [`sales-messaging`](skills/sales-messaging) |
 
 ## Каталог и установка
 
@@ -395,6 +396,21 @@ Markdown-пакет (Codex, Antigravity, Claude Code, Cursor); для API и в�
 ```text
 Используй $skill-installer и установи глобально skill prompt-architect из:
 https://github.com/dezvin/codex-skills/tree/main/skills/prompt-architect
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+```
+
+### [`sales-messaging`](skills/sales-messaging)
+
+Помогает вести продажную переписку с клиентами и лидами (B2C и B2B): готовит и
+редактирует ответы и повторные напоминания, разбирает прошедшие диалоги и
+аудирует скрипты продаж без выдумки условий и нарушения границ полномочий. Не
+предназначен для лендингов, рекламы, контентных постов, холодных массовых
+рассылок и обычной техподдержки.
+
+```text
+Используй $skill-installer и установи глобально skill sales-messaging из:
+https://github.com/dezvin/codex-skills/tree/main/skills/sales-messaging
 
 Если skill уже установлен, не перезаписывай его и сообщи об этом.
 ```
