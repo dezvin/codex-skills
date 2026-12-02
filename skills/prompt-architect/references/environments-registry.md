@@ -47,12 +47,35 @@
 
 ---
 
-## 4. Первоисточники реестра сред (проверено на 2026-12-02)
+## 4. Практические профили популярных агентных сред *(специфика хостов, не универсальные правила)*
+
+### Google Antigravity (App / CLI / IDE)
+*(Сверяй свежие изменения по `https://antigravity.google/llms.txt`.)*
+- **Правила и лимиты:** `AGENTS.md` и `GEMINI.md` работают без YAML-шапки (`always_on`), подгружаются кумулятивно от глобального профиля (`~/.gemini/config/`) и вверх от рабочей папки до корня репозитория (не из подпапок ниже `cwd`), с дедупликацией по пути. Встраивание содержимого другого файла делается через `@[label](path)` (обычное `@path` вставляет только ссылку). Лимиты: `24 КБ` на файл и отдельный бюджет `20 000` токенов (`defaultRulesBudget`) на все `always_on`/глобальные правила.
+- **Модульные правила, скиллы и JSON-конфиги:** `.agents/rules/*.md` сканируются плоско и поддерживают YAML-триггеры `always_on`, `glob` (маски вроде `"*.ts"` брать в кавычки), `model_decision` и `manual` (в CLI ручной `@`-триггер не поддерживается); отсутствие YAML или `trigger` в `camelCase` приводит к молчаливому игнорированию файла. Проектные скиллы лежат в `.agents/skills/<name>/SKILL.md`, глобальные — в `~/.gemini/config/skills/`. Внешние папки и фильтры (`inherits`, `include_only`/`exclude`) подключаются через `.agents/rules.json`, `skills.json` и `plugins.json`; редкие связки «правила + скиллы + MCP + хуки» удобно упаковывать в отключаемые плагины.
+- **Контекст, MCP и приоритет:** для Neon окно в Antigravity ограничено `512K`, дефолт рассуждений — `Medium`; MCP-инструменты по умолчанию `lazy-loaded` (`"eager": true` оставлять только для частых вызовов). Приоритет при совпадении имён: проект (cwd -> корень) -> проектные `skills.json`/`plugins.json` -> глобальный `~/.gemini/config/` -> встроенные -> глобальные JSON-конфиги.
+- **Технический контроль, контуры и сессия:** приоритет прав `Deny > Ask > Allow` + `Terminal Sandbox` + синхронные shell-хуки в `.agents/hooks.json` (`PreToolUse`, `PostToolUse`, `Stop`). Встроенные контуры исполнения: `Orchestrator` (планировщик + быстрый исполнитель для повседневного цикла), чистый флагман (для глубоких сквозных задач), `/run-workflow` (детерминированный конвейер), `/swarm` (параллельные агенты с согласованием интерфейсов), `/goal` (автономное доведение). Для длинных сессий нативно доступны `/compact <фокус>`, `handoff`/`@conversation:`, `Fork`, `/rewind`, read-only `/btw` и `/context` (в CLI).
+
+### OpenAI Codex (CLI / IDE / App / Cloud)
+*(Сверяй свежие изменения по `https://developers.openai.com/codex` и `https://learn.chatgpt.com/docs/changelog`.)*
+- **Правила (`AGENTS.md` и переопределения):** глобально Codex читает `~/.codex/AGENTS.override.md` или `~/.codex/AGENTS.md` (первый непустой); в проекте идёт от корня репозитория вниз к `cwd`, беря не более одного файла на папку в порядке `AGENTS.override.md` -> `AGENTS.md` -> `project_doc_fallback_filenames`. Общий объём ограничен `project_doc_max_bytes` (по умолчанию `32 KiB` / `32768` байт; настраивается в конфиге).
+- **Скиллы и каталог:** проектные скиллы сканируются в `.agents/skills/<name>/SKILL.md` от `cwd` вверх до корня репозитория; личные глобальные — в `~/.agents/skills/` (поддерживается и наследуемый `~/.codex/skills/`). Бюджет каталога доступных скиллов по умолчанию — `2%` окна контекста; при совпадении `name` скиллы не сливаются.
+- **Конфигурация, роли, хуки и плагины:** проектные настройки доверенного репозитория хранятся в `.codex/config.toml` (песочница, MCP, модель, `reasoning` по умолчанию, `project_doc_max_bytes`, кастомные роли субагентов `[agents.<role>]`, настройки скиллов `[[skills.config]]` и плагинов `[plugins.*]`). Жизненные хуки (`PreToolUse` и др.) задаются в `[hooks]` внутри `config.toml` или в соседнем `hooks.json`.
+
+### Совместимость в одном репозитории (Antigravity + Codex)
+- **Общие правила проекта:** `AGENTS.md` в корне (и при необходимости во вложенных папках) — нативно читается обоими хостами.
+- **Общие проектные скиллы:** `.agents/skills/<name>/SKILL.md` (стандарт AAIF) — нативно сканируется и Antigravity, и Codex без дублирования.
+- **Гибридная схема для доменных правил (без упаковки в `SKILL.md`):** положи правило в `.agents/rules/<name>.md` с YAML-триггером (`model_decision` / `glob`) для автоподгрузки в Antigravity и добавь в `AGENTS.md` короткий маршрут обычной ссылкой (без `@[label](path)`, чтобы не вшивать файл целиком) — тогда Codex откроет его по маршруту, а Antigravity дедуплицирует по пути.
+- **Хост-специфические настройки:** выносить отдельно — `GEMINI.md` и `.agents/hooks.json` для Antigravity; `AGENTS.override.md` и `.codex/config.toml` для Codex.
+
+---
+
+## 5. Первоисточники реестра сред (проверено на 2026-12-02)
 
 - Стандарт переносимых навыков AAIF (`SKILL.md`): `https://agentskills.io`
 - Эффективность репозиторных контекст-файлов (`AGENTS.md` / `CLAUDE.md`): ETH Zurich, `arXiv:2602.11988`
-- OpenAI Codex Loop & Skills: `https://openai.com/index/unrolling-the-codex-agent-loop/`, `https://developers.openai.com/plugins/concepts/skills`
+- OpenAI Codex Docs, Changelog & Skills: `https://developers.openai.com/codex`, `https://learn.chatgpt.com/docs/changelog`, `https://developers.openai.com/plugins/concepts/skills`
 - Claude Code Memory & Hooks: `https://code.claude.com/docs/en/memory`, `https://code.claude.com/docs/en/hooks`
-- Google Antigravity Rules: `https://antigravity.google/docs/rules/`
+- Google Antigravity Docs & Live Index: `https://antigravity.google/docs/rules/`, `https://antigravity.google/llms.txt`
 - OpenAI Structured Outputs: `https://developers.openai.com/api/docs/guides/structured-outputs`
 - *Конкретные числовые лимиты файлов/токенов отдельных хостов могут меняться при обновлениях клиента — перепроверяй их в актуальной документации целевой среды.*
