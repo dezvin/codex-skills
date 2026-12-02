@@ -25,7 +25,7 @@ python "<skill-directory>\scripts\export_current_thread.py" --json
 
 Or run via the known platform paths:
 - In Antigravity: `python "$env:USERPROFILE\.gemini\config\skills\export-current-thread\scripts\export_current_thread.py" --json`
-- In Codex: `python "$env:USERPROFILE\.codex\skills\export-current-thread\scripts\export_current_thread.py" --json`
+- In Codex / shared skills: `python "$env:USERPROFILE\.agents\skills\export-current-thread\scripts\export_current_thread.py" --json`
 
 2. If `python` is unavailable but `py` exists, substitute `py`.
 

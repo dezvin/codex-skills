@@ -388,7 +388,9 @@ https://github.com/dezvin/codex-skills/tree/main/skills/mcp-navigator-sync
 конкретную модель и среду. Отделяет текстовые правила от внешних механизмов
 среды (схем, инструментов, песочницы, проверок) и подгружает профильные
 справочники из `references/` только по триггеру. Платформонезависимый
-Markdown-пакет (Codex, Antigravity, Claude Code, Cursor).
+Markdown-пакет (Codex, Antigravity, Claude Code, Cursor); для API и веб-чатов
+без файлового доступа в пакете есть автономная версия
+`standalone/prompt-architect-standalone.md`.
 
 ```text
 Используй $skill-installer и установи глобально skill prompt-architect из:
