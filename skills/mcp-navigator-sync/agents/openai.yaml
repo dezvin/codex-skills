@@ -1,0 +1,7 @@
+interface:
+  display_name: "MCP Navigator Sync"
+  short_description: "Detect MCP schema drift and maintain navigation skills safely"
+  default_prompt: "Use $mcp-navigator-sync to check tracked MCP servers for drift, review disabledTools, and safely sync navigation skills."
+
+policy:
+  allow_implicit_invocation: true

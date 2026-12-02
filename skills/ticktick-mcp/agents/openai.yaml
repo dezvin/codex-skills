@@ -1,0 +1,15 @@
+interface:
+  display_name: "TickTick MCP Navigator"
+  short_description: "Route TickTick MCP reads, writes, and batch actions safely"
+  default_prompt: "Use $ticktick-mcp to select the right TickTick MCP tools, avoid API traps, and verify results."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ticktick"
+      description: "Official TickTick MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.ticktick.com/"
+
+policy:
+  allow_implicit_invocation: true

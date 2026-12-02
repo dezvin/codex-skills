@@ -46,6 +46,9 @@ https://github.com/dezvin/codex-skills
 | Должен подготовить переносимый промпт для генерации изображения | [`universal-visual-prompt-builder`](skills/universal-visual-prompt-builder) |
 | Должен по явному вызову подготовить промпт для ChatGPT Images или Gemini | [`image-prompt`](skills/image-prompt) |
 | Должен безопасно изменить, опубликовать или восстановить сайт на Beget | [`manage-beget-site`](skills/manage-beget-site) |
+| Должен работать с задачами, проектами и другими сущностями в TickTick через официальный MCP-сервер (безопасная маршрутизация, обход ловушек API, проверка результата) | [`ticktick-mcp`](skills/ticktick-mcp) |
+| Должен отслеживать изменения схем и инструкций подключённого MCP-сервера, пересматривать `disabledTools` и поддерживать навигационный skill в актуальном состоянии (в Antigravity) | [`mcp-navigator-sync`](skills/mcp-navigator-sync) |
+| Должен спроектировать, проаудировать, оптимизировать или сжать промпт, системную инструкцию, `SKILL.md` или `AGENTS.md` | [`prompt-architect`](skills/prompt-architect) |
 
 ## Каталог и установка
 
@@ -339,6 +342,57 @@ https://github.com/dezvin/codex-skills/tree/main/skills/image-prompt
 ```text
 Используй $skill-installer и установи глобально skill task-shaper из:
 https://github.com/dezvin/codex-skills/tree/main/skills/task-shaper
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+```
+
+### [`ticktick-mcp`](skills/ticktick-mcp)
+
+Маршрутизирует чтение, поиск, создание, изменение, перенос, завершение и
+пакетные операции через официальный TickTick MCP (`https://mcp.ticktick.com/`).
+Совместим с Codex и Google Antigravity; не дублирует методологию `task-shaper`
+и хорошо работает с ним в паре. Требует подключённого TickTick MCP — пошаговая
+настройка для обеих сред лежит в `references/setup.md` и в обычной работе не
+загружается.
+
+```text
+Используй $skill-installer и установи глобально skill ticktick-mcp из:
+https://github.com/dezvin/codex-skills/tree/main/skills/ticktick-mcp
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+После установки проверь, подключён ли официальный MCP-сервер ticktick. Если не подключён, прочитай references/setup.md внутри установленного skill и помоги настроить подключение для текущей среды (Codex или Antigravity), не запрашивая API-токен в чат.
+```
+
+### [`mcp-navigator-sync`](skills/mcp-navigator-sync)
+
+Универсальное сопровождение навигационных MCP-скиллов через нормализованные
+контрольные суммы, структурный diff, 4-стадийный учёт состояния, бэкап/откат и
+пересмотр `disabledTools` (0 вызовов LLM при отсутствии изменений). Требует
+Python 3.10+ (без сторонних библиотек). Автоматический мониторинг локального
+кэша схем и хуков (`SessionStart` / `PreToolUse`) сейчас поддерживается для
+Google Antigravity; целевой навигационный skill при этом может находиться в
+любой локальной папке (включая `.codex/skills/`).
+
+```text
+Используй $skill-installer и установи глобально skill mcp-navigator-sync из:
+https://github.com/dezvin/codex-skills/tree/main/skills/mcp-navigator-sync
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+После установки (в Google Antigravity, при наличии Python 3.10+) помоги выполнить первичную настройку по разделу «Первичная настройка» в SKILL.md: зарегистрировать нужный подключённый MCP-сервер через `scripts/mcp_drift.py register`, установить хуки через `scripts/mcp_drift.py install-hooks` (с сохранением существующих хуков) и зафиксировать стартовый baseline через `scripts/mcp_drift.py accept <server>`.
+```
+
+### [`prompt-architect`](skills/prompt-architect)
+
+Проектирует, диагностирует, оптимизирует, сжимает и пересобирает промпты,
+системные инструкции, `SKILL.md`, `AGENTS.md` и агентные архитектуры под
+конкретную модель и среду. Отделяет текстовые правила от внешних механизмов
+среды (схем, инструментов, песочницы, проверок) и подгружает профильные
+справочники из `references/` только по триггеру. Платформонезависимый
+Markdown-пакет (Codex, Antigravity, Claude Code, Cursor).
+
+```text
+Используй $skill-installer и установи глобально skill prompt-architect из:
+https://github.com/dezvin/codex-skills/tree/main/skills/prompt-architect
 
 Если skill уже установлен, не перезаписывай его и сообщи об этом.
 ```
