@@ -50,6 +50,7 @@ https://github.com/dezvin/codex-skills
 | Должен отслеживать изменения схем и инструкций подключённого MCP-сервера, пересматривать `disabledTools` и поддерживать навигационный skill в актуальном состоянии (в Antigravity) | [`mcp-navigator-sync`](skills/mcp-navigator-sync) |
 | Должен спроектировать, проаудировать, оптимизировать или сжать промпт, системную инструкцию, `SKILL.md` или `AGENTS.md` | [`prompt-architect`](skills/prompt-architect) |
 | Должен подготовить или отредактировать продажный ответ клиенту, напоминание, разобрать переписку или проаудировать скрипт продаж | [`sales-messaging`](skills/sales-messaging) |
+| Должен разобрать, расшифровать, проверить экранный контент локальной видеозаписи или подготовить MP4 (720p, 30 fps) для публикации | [`agentic-video-review`](skills/agentic-video-review) |
 
 ## Каталог и установка
 
@@ -411,6 +412,23 @@ https://github.com/dezvin/codex-skills/tree/main/skills/prompt-architect
 ```text
 Используй $skill-installer и установи глобально skill sales-messaging из:
 https://github.com/dezvin/codex-skills/tree/main/skills/sales-messaging
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+```
+
+### [`agentic-video-review`](skills/agentic-video-review)
+
+Анализирует, расшифровывает и проверяет локальные видеозаписи (скринкасты,
+уроки, созвоны, лекции) с экономией контекста: извлекает `1.0x` аудиочанки для
+`flash`-субагента, строит контакт-листы (`grid` / `scenes`) и точечные кадры
+полного разрешения, а также при необходимости перекодирует видео в MP4 (720p,
+30 fps) для публикации. Требует Python 3.10+ (без сторонних библиотек) и
+`ffmpeg`/`ffprobe` в `PATH`; рассчитан на среду с мультимодальным `read_file` и
+`flash`-субагентами (например, Google Antigravity).
+
+```text
+Используй $skill-installer и установи глобально skill agentic-video-review из:
+https://github.com/dezvin/codex-skills/tree/main/skills/agentic-video-review
 
 Если skill уже установлен, не перезаписывай его и сообщи об этом.
 ```
