@@ -5,7 +5,7 @@ Read this reference when targeting specific web-interface capabilities (`ChatGPT
 ## 1. Web-First Boundary
 
 Prompts serve **user-facing web interfaces**, never developer APIs:
-- Never inject API parameters (`quality`, `complexity`, `input_fidelity`, `alpha`, `output_format`, `n`, resolution knobs, or endpoint model IDs), API aspect-ratio constraints, or internal model codenames (`Flare`, `Sunburst`) into prompts or advice.
+- Never inject API parameters (`quality`, `complexity`, `input_fidelity`, `alpha`, `output_format`, `n`, resolution knobs, or endpoint model IDs), API aspect-ratio constraints, or internal model codenames into prompts or advice.
 - Do not assume a user's plan, rollout access, or saved references. Do not promise that naming an internal model selects it, promise editable SVG output from a raster generator, or guarantee pixel-perfect typography solely from prompt wording.
 - When a critical web-interface capability is uncertain, verify against current official documentation before asserting it (lookup never authorizes tool execution or uploading private references).
 
@@ -49,16 +49,16 @@ When a generated image disappoints, compare it against **both** the brief and th
 
 1. **Step 1 — Tighten one weak constraint** (e.g., strengthen text contrast, simplify background behind headline, bind color to target).
 2. **Step 2 — Add surgical preservation:** name **What Already Works** explicitly (exact working composition, identity, lighting, colors) rather than using vague `"keep everything else unchanged"` while fixing only the defect.
-3. **Step 3 — Split into passes** if competing constraints (dense text + likeness + strict product) overloaded a single prompt, following the multi-pass rescue order: `structure -> preservation -> readability -> polish`.
+3. **Step 3 — Split into passes** if competing constraints (dense text + likeness + strict product) overloaded a single prompt, following the multi-pass rescue order: `structure -> preservation -> readability -> natural finish`.
 4. **Step 4 — Rebuild concept/architecture** for structural failure or Concept Weakness: choose a stronger visual mechanism and composition from `craft-and-composition.md`.
 
 **Targeted Failure Fixes:**
-- *Concept weakness (clean, readable, yet semantically generic):* replace the central meaning carrier while keeping the working medium and exact copy—never patch generic concepts by layering textures, dramatic lighting, or mockups (move: `"Keep the working medium and exact copy, and replace only the generic scene/object with [concrete meaning carrier]."`).
+- *Concept weakness (clean, readable, yet generic, thesis-repeating, or stock-polished):* replace the central meaning carrier with a specific visual moment or tension that complements the copy (`1+1=3`) rather than repeating its conclusion—never patch a weak concept by adding textures, dramatic lighting, or studio polish (move: `"Keep the working medium and exact copy, and replace only the generic scene/object with [concrete complementary subject or moment]."`).
 - *Text unreadable / Cyrillic drift:* enforce dark/light contrast pocket or solid color slab behind letters, exact quoted spelling, and zero Latin character substitutions.
 - *Weak color fidelity:* bind verified HEX codes directly to named object parts, separate local object color from lighting temperature/global grade, and state gradient direction explicitly.
 - *Weak product / reflection fidelity:* lock silhouette geometry and control specular reflection angles/surface roughness on glass, metal, and packaging.
 - *Information visual fails (diagrams/charts):* verify arrow endpoints and direction, exact units/values, section reading order, and zero invented labels or sources; add consistency check `"Ensure object count, grouping, sequence, and reading path are internally consistent before rendering."`
-- *Series monotony / fragmented series:* for monotony, vary unlocked axes (`craft`, framing, focal scale, composition); for fragmentation, re-unify reading discipline, typographic tone, hierarchy, and production level across frames.
+- *Series monotony / fragmented series:* for monotony, vary unlocked axes (`craft`, framing, focal scale, composition); for fragmentation, re-unify reading discipline, typographic tone, hierarchy, and visual coherence across frames.
 - *Style collision:* commit to one dominant medium plus at most one explicit bounded secondary layer.
 - *Overloaded composition:* remove competing clutter while preserving intentional visual density rather than forcing minimalism.
 - *Over-editing:* narrow edit scope back to the target region with explicit preservation locks before regenerating.

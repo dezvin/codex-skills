@@ -51,7 +51,7 @@ One defining document may suffice for a fact. Many agreeing publications do not 
 
 ## Neutrality And Domain Methodology
 
-Investigate a working hypothesis without requiring the desired answer. Preserve an accepted product boundary. If its factual premise is disputed, investigate that premise rather than silently inviting the researcher to replace the owner's decision.
+Investigate a working hypothesis without requiring the desired answer. Preserve an accepted product boundary. If its factual premise is disputed, investigate that premise rather than silently inviting the researcher to replace the owner's decision. For open quantitative estimation without a single canonical table (such as prices, rates, percentiles, or market ranges), you may include a substantive neutrality condition not to embed guessed target numbers, ranges, or expected conclusions into search queries, without prescribing specific search strings.
 
 For open exploration or expansion of an existing picture, specify this methodological order:
 

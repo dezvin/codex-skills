@@ -1,50 +1,56 @@
 # Realism, Camera, Materials, And Reflections
 
-Read this reference when photography, portrait credibility, product fidelity, optical lighting, believable environments, or physical materials shape the design.
+Read this reference when photography, optical lighting, camera/lens perspective, physical materials, products, or human credibility shape the frame.
 
-## 1. Realism Priorities
+## 1. Structural Realism Priorities
 
-Build realism from structure upward rather than piling hype adjectives ("8K cinematic masterpiece"):
-1. Subject credibility (anatomy, geometry, plausible placement)
-2. Lighting coherence (direction, source type, temperature, shadow logic)
-3. Material behavior & reflection control
-4. Perspective, framing, and focus depth
-5. Texture hierarchy and restrained color grading (polish never rescues broken structure)
+Build photographic credibility from structure upward rather than piling hype adjectives:
+1. Subject credibility (anatomy, geometry, plausible physics and placement)
+2. Lighting coherence (actual light source, direction, hardness, temperature, matching shadows)
+3. Material behavior & reflection physics
+4. Perspective, framing, and depth of field
+5. Texture hierarchy and honest tonal fidelity
 
-## 2. Subject Credibility
+## 2. Earned Reality vs Functional Precision
 
-- **People:** preserve natural anatomy, facial coherence, believable hand posture, natural hairline and hair volume, consistent age signals, visible skin texture, plausible pose, and real expression rather than generic beauty smoothing.
-- **Products:** lock exact geometry, silhouette integrity, scale logic, and confirmed labeling. Choose one product mode unless a deliberate hybrid is needed: `catalog` (neutral, comparison-ready), `hero` (dominant presentation), `lifestyle` (believable use context), `macro/detail` (material/mechanism close-up), or `editorial` (expressive direction preserving product truth).
-- **Environments:** choose only 1–3 meaningful spatial anchors (time of day, weather, architectural type, wear level, light source) supporting perspective and light coherence.
+- **Lived-In Credibility (Default for photographic scenes):** Real environments, faces, hands, clothing, and everyday objects are naturally asymmetric and marked by actual use. Derive specific, unforced details directly from the subject, time, and setting—never from a recycled prop checklist—and let framing feel observed inside the moment rather than staged for a stock catalog.
+- **Functional Precision (When the task requires it):** Use studio lighting, symmetrical staging, spotless surfaces, and commercial color neutrality only when the deliverable itself demands exact clarity or polish (product-fidelity catalog shots, brand posters, architectural documentation, or an explicit user request for glossy commercial imagery).
 
-## 3. Shot Types, Lenses & Depth Of Field
+## 3. Subject Credibility
 
-Specify shot type and lens focal length only when they shape perspective and subject separation:
+- **People:** preserve natural anatomy, subtle asymmetry in face, hands, and posture, consistent age signals, real skin texture, authentic hair and clothing drape, and unposed expressions tied to the moment rather than beauty smoothing or staged smiles.
+- **Products:** lock exact geometry, silhouette integrity, scale logic, and confirmed labeling. Match treatment to job: `catalog` (neutral, comparison-ready precision), `hero` (dominant presentation), `lifestyle` (authentic use context), `macro/detail` (material/mechanism close-up), or `editorial` (expressive direction preserving product truth).
+- **Environments:** anchor the space with 1–3 concrete, place-specific cues (time of day, architecture, actual light source, honest wear level) that support perspective and mood without turning the background into noise.
+
+## 4. Shot Types, Lenses & Depth Of Field
+
+Specify shot distance and focal length when they control perspective and subject separation:
 - **Shots:** `close-up`, `portrait`, `medium`, `medium-full`, `wide`, `establishing`, `overhead / top-down`, `macro detail`.
-- **Lens logic:**
-  - `16–24mm` — expansive interiors, architectural scale, dramatic foreground-to-background depth (avoid close-up portraits at this range due to wide-angle facial distortion).
-  - `24–35mm` — documentary scene, balanced context and environmental storytelling.
-  - `50mm` — neutral human-eye realism with natural proportions.
-  - `85mm` — flattering editorial portraits, clean background separation, facial compression.
-  - `100mm macro` — tactile product engineering, textures, jewelry, fine surface detail.
-- **Focus priorities & depth:** declare exact focus targets explicitly (`"sharp focus on the eyes"`, `"sharp focus on the front product label"`, or `"crisp focus across all diagram labels"`). Use shallow DoF for portraits, beauty, and hero product isolation—never use shallow blur to hide structural mistakes; use deep focus for architecture, multi-object layouts, diagrams, and crisp readable labels.
+- **Lens behavior:**
+  - `16–24mm` — expansive interiors, architectural scale, strong foreground-to-background depth (avoid close-up portraits due to wide-angle distortion).
+  - `24–35mm` — documentary presence, environmental storytelling, lived spatial context.
+  - `50mm` — neutral human-eye proportions.
+  - `85mm` — tight portrait compression and clean background separation.
+  - `100mm macro` — fine physical mechanisms, surface engineering, small-object detail.
+- **Focus & depth:** name exact focus targets (`"sharp focus on the eyes"`, `"sharp focus on the front label"`, `"crisp focus across all printed lines"`). Use shallow depth of field to isolate a subject intentionally—never to hide structural errors; use deep focus for multi-object scenes, architecture, and readable details.
 
-## 4. Lighting, Shadows & Color Separation
+## 5. Lighting, Shadows & Color Fidelity
 
-- Define light by **direction**, **softness/hardness**, **source type** (soft diffused daylight, studio softbox, warm backlight, directional side light, mixed practical + ambient), **temperature**, and **mood role**.
-- State matching **contact and cast shadow logic** whenever products, architecture, or composited objects sit on surfaces.
-- Separate **base object color**, **lighting temperature**, and **global grade** (`restrained warm grade`, `clean commercial neutrality`, `low-key contrast`) so mood grading never distorts verified product, skin, or brand colors. Use at most one stabilizing realism anchor (`realistic editorial photography`, `clean commercial product shot`, `natural documentary lighting`).
+- Define light by its **actual physical source** (daylight window, practical indoor lamp, overhead office fixture, screen glow, direct sun, overcast sky, or studio modifier when Functional Precision applies), plus **direction**, **hardness**, **color temperature**, and **mood role**.
+- Specify matching **contact and cast shadows** wherever subjects meet surfaces.
+- Separate **local object color** from **ambient light cast** so verified brand, product, or skin tones remain truthful when fidelity matters. Default to honest, unglossed color matching the real light source rather than default catalog warmth.
 
-## 5. Materials, Texture Hierarchy & Reflection Control
+## 6. Materials & Reflection Control
 
-Describe physical surface behavior rather than making every pixel hyper-detailed (preserve texture hierarchy):
-- **Surface qualities:** matte vs glossy, rough vs smooth, translucent vs opaque, brushed vs polished metal, natural fabric weave, real skin pores, contact shadows.
-- **Reflection control** (critical for glass, polished metal, screens, electronics, and glossy packaging): specify light-source placement and soft diffused specular roll-off so reflections reveal form cleanly instead of blowing out labels, creating muddy gray glare, or inventing stray studio rigs.
+Preserve texture hierarchy by describing how surfaces physically respond to light:
+- **Surface behavior:** matte vs glossy, rough vs smooth, translucent vs opaque, brushed vs worn metal, fabric weave, skin pores, and contact shadows—concentrating fine texture on focal subjects rather than over-sharpening every background pixel.
+- **Reflections:** on glass, screens, polished metal, and glossy packaging, place light sources so specular roll-off reveals form cleanly without blowing out readable surfaces or inventing stray studio rigs.
 
-## 6. Realism Repair
+## 7. Realism Repair
 
-- *Plastic skin:* specify natural skin pores/texture and drop beauty-smoothing language.
-- *Fake material / flat glare:* name surface roughness (`brushed`, `matte ceramic`, `satin glaze`) and controlled softbox/window reflection edges.
-- *Optical distortion or mismatch:* specify focal length (`50mm` / `85mm` for portraits), framing distance, and unified perspective.
-- *Lighting / color drift:* lock unified shadow direction and separate object color from ambient warmth/grading.
-- *Texture overload:* isolate focal textures on the hero subject and soften background surface complexity.
+- *Stock or over-polished feel:* replace staged symmetry, studio perfection, and catalog color warmth with natural off-center framing, real scene-motivated light, and authentic subject-specific details.
+- *Plastic skin:* restore visible skin texture, natural tone variation, and subtle facial asymmetry; drop beauty-smoothing terms.
+- *Fake material / flat glare:* name exact surface roughness (`matte ceramic`, `brushed aluminum`, `satin glaze`, `worn wood`) and real light-source reflection edges.
+- *Optical distortion:* align focal length, framing distance, and unified perspective.
+- *Lighting / color drift:* lock a single shadow logic and separate local object colors from ambient light temperature.
+- *Texture overload:* concentrate detail on the focal subject and calm competing background texture.

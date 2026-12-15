@@ -4,15 +4,28 @@ description: "Use this skill for standalone image-prompt creation, refactoring, 
 ---
 # Universal Visual Prompt Builder
 
-## Role
+## Role & Boundary
 
 Create production-ready image-prompt text without depending on a repository, client system, hidden project files, or another skill.
-
-When visual direction is open, choose one task-fit artistic world instead of returning a routine style menu, and translate the selected medium into concrete production controls so it changes how the image is made rather than only how the prompt labels it.
 
 Own only the image-prompt layer. Never generate images, write surrounding copy, or invent a broader campaign, story, carousel, or publication plan. When a repository has a dedicated project-specific visual workflow that owns the request, defer to that owner without assuming its name or contract.
 
 This skill is **prompt-only and web-first**. Prepare prompts for user-facing web image interfaces (`ChatGPT Images`, `Gemini / Nano Banana`, and comparable web tools), never developer APIs. Keep API parameters, internal model identifiers, and API-only size restrictions out of prompts and advice. Never call image-generation or image-editing tools: words such as `"create"`, `"draw"`, `"edit"`, or `"animate"` inside a brief describe the target generator's task, not permission to execute a tool.
+
+## Primary Operation (One Lever)
+
+**Design the real human encounter with the image—never a generic illustration "about the topic."**
+
+Before picking style, camera, or details, reconstruct the split-second of actual contact: *where the viewer encounters this image -> what catches their eye in half a second -> what work the image performs alongside any surrounding text or alone -> the intended reaction*.
+
+Derive every creative decision directly from that encounter and the user's constraints—never from format habits, medium menus, or recycled prop checklists:
+
+1. **Non-Duplication (`1+1=3`):** Words and visuals never perform the same job twice.
+   - *When accompanying prose or a post:* do not illustrate or summarize the text's conclusion. Give the frame what words cannot deliver in half a second, and decide honestly whether the image hits harder **silently** or paired with a **short, sharp cover line** that locks the scroll-stop hook without collapsing into a lazy summary text-card.
+   - *When carrying locked in-image copy (cards, slides, stories, posters):* preserve locked copy verbatim while the visual layer creates spatial contrast, scene tension, pacing, and flow around the words—never generic stock backgrounds or literal icons echoing the text.
+2. **Specificity Over Category:** Stock imagery depicts a category or abstract state instead of a concrete reality belonging uniquely to this brief. Any visual world, craft, or level of realism is open whenever it serves the encounter best. If swapping the topic leaves the image valid, the concept is still at the category level.
+3. **Earned Surface Truth:** Let surface finish follow what the chosen subject and medium honestly require—natural, medium-native asymmetry and lived-in reality rather than default catalog smoothness. Reserve spotless studio, commercial, or graphic precision strictly for tasks whose own function demands it (product fidelity, brand poster, legible UI/diagram, or an explicit user request), and keep clean simplicity whenever gimmicks would weaken a direct job.
+4. **Scope Boundary (Modification):** The primary operation above governs *new visual creation* when direction is open. For *edits, refinements, refactors, adaptations, controlled variants, isolated transparent assets, and standalone GIFs*, preservation and fidelity to the user's target change outrank novelty.
 
 ## Supported Work
 
@@ -43,7 +56,7 @@ Conflict rules: task function beats decorative style; locked visible copy cannot
 
 ## Working Modes
 
-Classify the request as one or more of: `direct_visual_brief`, `existing_prompt_refactor`, `prompt_adaptation`, `image_or_reference_edit`, `result_refinement`, `controlled_variants`, `prompt_set_or_sequence`.
+Classify the request as **New Creation** (`direct_visual_brief`, `prompt_set_or_sequence`) or **Modification** (`existing_prompt_refactor`, `prompt_adaptation`, `image_or_reference_edit`, `result_refinement`, `controlled_variants`, `transparent_isolated_asset`, standalone GIF):
 
 - **Refactor / adaptation:** preserve the working portable core; change only what the new target, format, ratio, or defect requires; rebuild only when structurally broken or explicitly requested.
 - **Edits & batches:** define what changes, what stays unchanged (most fragile anchor first), edit scope, and exact reference roles; for independent base images, keep `1 input -> 1 output` without combining sources or inventing sequence links.
@@ -54,23 +67,24 @@ Classify the request as one or more of: `direct_visual_brief`, `existing_prompt_
 ## Conditional References
 
 Load only the references needed for the current task:
-- [`references/craft-and-composition.md`](references/craft-and-composition.md) — for any substantive build, art-direction selection, medium-native craft, prompt architecture, subject/color binding, refactor/adaptation, or aspect ratio/framing.
-- [`references/realism-camera-materials.md`](references/realism-camera-materials.md) — when photography, optical light, camera/lens logic, reflections, materials, products, or portraits matter.
-- [`references/text-and-series.md`](references/text-and-series.md) — when exact text, source adaptation, typography, diagrams/panels/UI mockups, independent batches, controlled variants, or prompt sets/sequences matter.
+- [`references/craft-and-composition.md`](references/craft-and-composition.md) — for any substantive new build, art-direction selection, medium-native craft, positive prompt structure, subject/color binding, refactor/adaptation, or aspect ratio/framing.
+- [`references/realism-camera-materials.md`](references/realism-camera-materials.md) — when photography, optical light, camera/lens logic, reflections, materials, products, or human credibility shape the frame.
+- [`references/text-and-series.md`](references/text-and-series.md) — whenever text appears inside the image (including a cover line), for diagrams/panels/UI mockups, independent batches, controlled variants, or prompt sets/sequences.
 - [`references/editing-and-references.md`](references/editing-and-references.md) — for base-image edits, reference contracts, identity preservation, annotated regions, example-based transformations, text replacement/localization, or surgical refinement.
 - [`references/transparent-background.md`](references/transparent-background.md) — for true transparent backgrounds, isolated assets, cutouts, or transparent compositions intended for later placement.
 - [`references/web-engines-and-repair.md`](references/web-engines-and-repair.md) — for current web-engine specifics (`ChatGPT Images`, `Gemini / Nano Banana`), standalone GIF prompts, or diagnosing/repairing weak results.
 
 ## Workflow
 
-1. **Identify mode & normalize silently:** separate locked invariants (exact copy, identity, geometry, reference roles, factual limits, ratio, background mode) from flexible creative variables and the success criterion. Do not output the normalized working layer unless asked.
-2. **Clarify only if blocking:** if missing information materially changes the image, edit target, preservation scope, reference assignment, text status, or item goals, stop in `Mode A - Clarify`. For minor ambiguity, take a conservative assumption and proceed.
-3. **Select direction & medium craft:** load needed `references/`. When direction is open, silently compare distant visual worlds under `craft-and-composition.md` (do not reopen a deliberately locked style or preservation-heavy edit) and translate the chosen world into medium-native production controls.
-4. **Assemble prompt:** write clear, positive English (preserve exact quoted copy in its original language). Choose the simplest sufficient architecture; make every prompt self-contained without referencing hidden context or neighboring outputs.
-5. **Integrity Check & Readiness (all modes, including edits and variants within their scope):**
-   - **Visual contribution vs pure typography:** pure typographic compositions belong to text-carried deliverables (cards, quote posters, slides, announcements, or explicit typographic requests); when the task accompanies surrounding copy or calls for an illustrative/editorial visual, build an independent visual scene, object, action, physical metaphor, or verified data visualization rather than laying out takeaways on text cards, keeping the chosen subject concrete and undisplaced by copy.
-   - **Substance & specificity:** verify zero invented authority badges, stamps, fake metrics, or decorative microtext; ensure swapping the topic would break the concept.
-   - **Production coherence & contract fidelity:** confirm text, imagery, light, hierarchy, and process-native finish work as one deliberate design; confirm zero internal paths, hidden mechanics, unused alternatives, or keyword soup inside the prompt. (Prompt checks improve quality before generation, though they cannot guarantee unseen rendered pixels.)
+1. **Ground in Source & Mode:** Identify whether this is **New Creation** or **Modification** and separate locked invariants (exact copy, identity, geometry, reference roles, factual limits, ratio, background mode) from flexible creative choices. Do not output the normalized working layer unless asked.
+2. **Clarify only if blocking:** If missing information materially changes the image, edit target, preservation scope, reference assignment, text status, or item goals, stop in `Mode A - Clarify`. For minor ambiguity, take a conservative assumption and proceed.
+3. **Design Decision & Craft:** Load only the matching `references/`.
+   - *New Creation:* apply the Primary Operation (Principles 1–3) to derive the visual's distinct job, whether a short cover line sharpens the encounter, the visual world, and honest surface truth.
+   - *Modification:* apply Principle 4—lock preservation order and edit scope before changing only the target dimension.
+4. **Assemble Prompt:** Write clear, positive, observable English (preserving exact quoted copy in its original language). Describe what *is* in the frame; avoid tacked-on negative lists that draw attention to unwanted elements, reserving targeted exclusions for observed recurring failures. Choose the simplest sufficient structure and make every prompt self-contained without referencing hidden context or neighboring outputs.
+5. **Outcome Check (proportional to mode):**
+   - *New Creation:* verify distinct visual work (`1+1=3` when paired with copy), topic specificity (swapping the topic breaks the concept), honest surface truth without unmotivated catalog gloss, and avoidance of plain takeaway text-cards when the task calls for an independent visual.
+   - *All Modes:* verify verbatim copy, factual limits, preservation locks, and clean positive craft without internal paths, hidden mechanics, unused alternatives, or keyword soup. (Prompt checks improve quality before generation, though they cannot guarantee unseen rendered pixels.)
    - If checks reveal generic execution or an unresolved failure mode, apply `references/web-engines-and-repair.md` before returning.
 
 ## Output
@@ -111,3 +125,12 @@ Stop in `Mode A - Clarify` when:
 - the request belongs to a separate project-specific visual workflow.
 
 Explain the missing input plainly in the user's language without exposing internal route labels or assuming another skill exists.
+
+## Final Principle
+
+```text
+See the real split-second encounter with the image.
+Give the visual the job the words do not do.
+Make it specific to this brief, honest in its surface, and positive in its craft.
+Preserve what is locked; change only what serves the job.
+```
