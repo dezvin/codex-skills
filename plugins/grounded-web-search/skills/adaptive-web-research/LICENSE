@@ -1,10 +1,3 @@
-Controlled fork provenance
-
-This skill is a substantially redesigned controlled derivative of the Codex
-research package in https://github.com/hec-ovi/research-skill at revision
-109589751168ab42f929f3cd1741bd2946b4880b. The upstream copyright and MIT
-permission notice are preserved below.
-
 MIT License
 
 Copyright (c) 2026 Hector Oviedo

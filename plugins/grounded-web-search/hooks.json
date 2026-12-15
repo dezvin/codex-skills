@@ -1,0 +1,24 @@
+{
+  "grounded-web-search": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "search_web",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B scripts/web_search_hooks.py pre_tool_use",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python -B scripts/web_search_hooks.py pre_invocation",
+        "timeout": 12
+      }
+    ]
+  }
+}

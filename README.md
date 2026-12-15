@@ -40,7 +40,7 @@ https://github.com/dezvin/codex-skills
 | Должен явно сохранить читаемую историю чата с отметками о прочитанных файлах в `.txt` | [`export-current-thread`](skills/export-current-thread) |
 | Должен исследовать аудиторию через Jobs to be Done | [`analyze-audience-jtbd`](skills/analyze-audience-jtbd) |
 | Должен собрать поисковые формулировки и доступные частотности по теме или сравнить несколько тем | [`wordstat`](skills/wordstat) |
-| Должен провести сложное веб-исследование с разделением поиска, анализа и исключительного усиления | [`adaptive-web-research`](skills/adaptive-web-research) |
+| Должен провести сложное веб-исследование с проверкой первоисточников (только Google Antigravity, плагин со skill `adaptive-web-research`) | [`grounded-web-search`](plugins/grounded-web-search) |
 | Должен подготовить задание для Deep Research / Deep Search или проверить предложенный системой план перед запуском | [`research-prompter`](skills/research-prompter) |
 | Должен прочитать конкретные публичные посты Telegram по прямым ссылкам | [`telegram-post-reader`](skills/telegram-post-reader) |
 | Должен подготовить переносимый промпт для генерации изображения | [`universal-visual-prompt-builder`](skills/universal-visual-prompt-builder) |
@@ -215,18 +215,6 @@ Skill не должен включаться по мягким формулир�
 ```text
 Используй $skill-installer и установи глобально skill analyze-audience-jtbd из:
 https://github.com/dezvin/codex-skills/tree/main/skills/analyze-audience-jtbd
-
-Если skill уже установлен, не перезаписывай его и сообщи об этом.
-```
-
-### [`adaptive-web-research`](skills/adaptive-web-research)
-
-Проводит адаптивное веб-исследование по реально прочитанным источникам и
-распределяет поиск, анализ и исключительное усиление между отдельными моделями.
-
-```text
-Используй $skill-installer и установи глобально skill adaptive-web-research из:
-https://github.com/dezvin/codex-skills/tree/main/skills/adaptive-web-research
 
 Если skill уже установлен, не перезаписывай его и сообщи об этом.
 ```
@@ -433,6 +421,41 @@ https://github.com/dezvin/codex-skills/tree/main/skills/agentic-video-review
 Если skill уже установлен, не перезаписывай его и сообщи об этом.
 ```
 
+## Плагины для Google Antigravity
+
+Плагины из папки `plugins/` предназначены только для **Google Antigravity** (в
+OpenAI Codex они не устанавливаются через `$skill-installer`).
+
+### [`grounded-web-search`](plugins/grounded-web-search)
+
+Пакет для source-grounded веб-поиска и исследований в Google Antigravity (заменяет
+прежний отдельный skill `adaptive-web-research`). Объединяет:
+
+- skill [`adaptive-web-research`](plugins/grounded-web-search/skills/adaptive-web-research)
+  с двухуровневой маршрутизацией (прямая проверка в координаторе или изолированные
+  `flash`-субагенты `Web Researcher`);
+- глобальное правило [`rules/AGENTS.md`](plugins/grounded-web-search/rules/AGENTS.md)
+  с гигиеной запросов и проверкой первоисточников;
+- хуки `PreToolUse` / `PreInvocation` (`hooks.json` +
+  [`scripts/web_search_hooks.py`](plugins/grounded-web-search/scripts/web_search_hooks.py))
+  для защиты от перегруженных запросов и автоматического раскрытия redirect-ссылок
+  `search_web` с датами публикации;
+- HTML/PDF-ридер [`scripts/fetch_web_sources.py`](plugins/grounded-web-search/scripts/fetch_web_sources.py)
+  с поиском по странице (`--find`) и извлечением ссылок (`--links`), требующий
+  Python 3.10+ (без сторонних библиотек).
+
+Установка в Google Antigravity:
+
+```text
+Установи плагин grounded-web-search для Google Antigravity из:
+https://github.com/dezvin/codex-skills/tree/main/plugins/grounded-web-search
+
+Скопируй всю папку plugins/grounded-web-search в ~/.gemini/config/plugins/grounded-web-search
+(если такая папка уже существует, не перезаписывай её молча и сообщи об этом).
+После копирования включи или обнови плагин в Google Antigravity (Plugins Manager)
+и убедись, что правила, хуки и skill adaptive-web-research активны.
+```
+
 ## Как обновлять установленные skills
 
 Папка в этом репозитории — опубликованный источник. Установленный skill в
@@ -552,45 +575,46 @@ skill-проектов эти правила не загружаются.
 горизонт. Дальняя часть пути остаётся предположительной, пока для неё не
 появятся основания.
 
-### `adaptive-web-research`
+### `grounded-web-search` (`adaptive-web-research`)
 
-`adaptive-web-research` нужен для вопросов, где одного поиска недостаточно:
-нужно закрыть несколько существенных направлений, сравнить варианты, разобрать
-противоречия или обосновать рекомендацию. Один координатор сохраняет общую
-картину, GPT-6 Luna с reasoning effort `max` ищет и читает источники,
-GPT-6 Sol с effort `high` сопоставляет найденное, а отдельный агент на
-GPT-5.6 Sol подключается только для действительно сложного нерешённого узла.
+Плагин для **Google Antigravity**, который заменяет прежний отдельный skill
+`adaptive-web-research` и работает только в Antigravity.
 
-Три вспомогательных агента входят в пакет как проверяемые шаблоны. При каждой
-активации skill сначала убеждается, что их личные копии установлены и не
-отличаются. Если файлов не хватает, Codex один раз просит разрешение и ставит
-только отсутствующие. Существующие отличающиеся файлы он не перезаписывает.
-После первой установки может понадобиться новый чат или перезапуск Codex,
-чтобы маршруты появились в текущем окружении.
+Внутри два контура:
+- **Детерминированные хуки и ридер:** `PreToolUse` проверяет гигиену запросов
+  `search_web` (против склеивания тем и навязанных доменных фильтров),
+  `PreInvocation` автоматически раскрывает редиректы `vertexaisearch` с датами
+  публикации и доменами, а `scripts/fetch_web_sources.py` читает HTML/PDF
+  страницы (`--fetch`, `--find`, `--links`) без сторонних зависимостей.
+- **Двухуровневая маршрутизация (`SKILL.md`):** для 1–2 известных URL или узкого
+  факта проверка идёт прямо в координаторе (Tier 0), а для открытого поиска,
+  сравнений и споров запускается 1 или 2–3 параллельных изолированных
+  `Web Researcher` на `flash`-субагентах (Tier 1; `inherit` — только при
+  высокой цене ошибки).
 
 ## Происхождение и адаптации
 
-`adaptive-web-research` — существенно переработанная адаптация
+`grounded-web-search` (`skills/adaptive-web-research`) — существенно
+переработанная адаптация
 [`research-skill`](https://github.com/hec-ovi/research-skill/tree/109589751168ab42f929f3cd1741bd2946b4880b)
 Гектора Овьедо. Первоисточник опубликован под
-[`MIT License`](https://github.com/hec-ovi/research-skill/blob/109589751168ab42f929f3cd1741bd2946b4880b/LICENSE).
+[`MIT License`](https://github.com/hec-ovi/research-skill/blob/109589751168ab42f929f3cd1741bd2946b4880b/LICENSE)
+(копия лицензии лежит в
+[`plugins/grounded-web-search/skills/adaptive-web-research/LICENSE`](plugins/grounded-web-search/skills/adaptive-web-research/LICENSE)).
 
 Из первоисточника сохранена главная идея: исследование должно развиваться по
-найденным данным, а не идти по заранее раздутому плану. Эта версия отличается
-тем, что собрана под штатные возможности Codex: использует только нативный
-веб-поиск, разделяет получение источников и их анализ между отдельными агентами,
-оставляет дополнительную проверку условным шагом, проверяет фактическое чтение страниц и
-не создаёт скрытое постоянное состояние.
+найденным данным, а не идти по заранее раздутому плану. Текущая версия собрана
+в виде плагина для **Google Antigravity**: объединяет встроенный `search_web`,
+хуки гигиены запросов и раскрытия redirect-ссылок, собственный HTML/PDF-ридер
+`fetch_web_sources.py` и двухуровневое делегирование в `flash`-субагенты без
+скрытого постоянного состояния на диске.
 
-Причина отличия практическая: исходный пакет рассчитан на другой рабочий
-контур, а здесь важны встроенные модели, технически read-only агенты и честная
-граница доступных инструментов Codex. По объёму заимствования это не перенос
-пакета целиком: сохранена базовая исследовательская идея и происхождение,
-тогда как маршрутизация моделей, контракты результатов, нормализация ссылок,
-проверки источников и установка агентов спроектированы для этой версии. Грубо
-по смыслу около четверти составляет методологическое ядро первоисточника, а
-около трёх четвертей — новая реализация и правила для Codex. Это оценка состава
-идей, а не механический подсчёт строк.
+Причина отличия практическая: в Antigravity вместо `.toml`-субагентов Codex
+используются встроенные `self`-субагенты, плагинные хуки (`PreToolUse` /
+`PreInvocation`) и локальный скрипт чтения страниц. По объёму заимствования около
+четверти составляет методологическое ядро первоисточника, а около трёх четвертей —
+новая реализация плагина, хуков, ридера и правил для Antigravity. Это оценка
+состава идей, а не механический подсчёт строк.
 
 `skill-designer` - адаптация
 [`Skill Conductor`](https://github.com/smixs/skill-conductor/tree/3c21d2f19c336d3a3333bfe4f45eee041bd13beb/skills/skill-conductor)

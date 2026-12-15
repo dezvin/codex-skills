@@ -1,0 +1,14 @@
+{
+  "name": "grounded-web-search",
+  "displayName": "Grounded Web Search",
+  "description": "Portable web verification toolkit for Antigravity: automatic search_web redirect resolution with publication dates, query hygiene guard, HTML/PDF reader with in-page search (--find) and link extraction (--links), and the adaptive-web-research skill.",
+  "version": "1.2.0",
+  "license": "MIT",
+  "keywords": [
+    "search",
+    "research",
+    "verification",
+    "pdf",
+    "hooks"
+  ]
+}
