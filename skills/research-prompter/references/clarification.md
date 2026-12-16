@@ -27,6 +27,7 @@ A missing critical file or authorized excerpt is an input dependency. A minimal 
 | The user deliberately leaves direction open | Preserve exploration and the researcher's ability to discover useful structure. |
 | The value changes only optional presentation polish | Choose a reasonable form or omit it; do not block delivery. |
 | Binding requirements are incompatible | Identify the exact conflict. If authority cannot settle it, ask which condition may change. |
+| Task clearly fits a single quick lookup, or bundles unrelated scopes that degrade one run | Do not silently refuse or auto-split into multiple runs; briefly note the mismatch or ask whether to narrow to one focus / split into sequential runs. |
 
 Do not infer a market from the conversation language, business criteria from a topic name, or a preferred strategy from an industry default. Subject knowledge is not owner preference.
 

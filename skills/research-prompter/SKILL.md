@@ -85,7 +85,7 @@ Keep a compact evidence core: substantial conclusions must be supported by verif
 
 For an already defined narrow assignment with a clear task, material boundaries and result, skip this reference only when none of the loading conditions above applies. Do not load it for package completeness. Clarification alone does not automatically require the second reference.
 
-Select applicable content rather than filling a form. Preserve the force of requirements, priorities, and assumptions. Use the user's language for the assignment and report unless directed otherwise; source languages follow the subject, not the conversation's geography. Leave search queries, expansion, search trees, tool allocation and search iteration to the researcher, except for substantive methodological conditions necessary for validity.
+Select applicable content rather than filling a form. Preserve the force of requirements, priorities, and assumptions. Use the user's language for the assignment and report unless directed otherwise; source languages follow the subject, not the conversation's geography. Leave search queries, expansion, search trees, tool allocation and search iteration to the researcher, except for substantive methodological conditions necessary for validity. Write constraints cleanly for modern reasoning researchers: state format preferences positively, briefly give the substantive reason behind non-obvious limits, avoid all-caps urgency or redundant "double-check" rituals, and do not ask the researcher to print hidden reasoning.
 
 ## Make The Handoff Self-Contained
 
@@ -114,7 +114,7 @@ Before delivery, check the applicable properties:
 - needed attachments are named and access is not invented;
 - evidence and missing-data requirements fit the task without guarantees of accuracy or absolute completeness;
 - conditions are compatible and have not been silently weakened;
-- search is not micromanaged without a methodological reason, and drafting history, empty fields and redundant blocks are absent;
+- search is not micromanaged without a methodological reason; drafting history, empty fields, redundant blocks, all-caps coercion, negative-only formatting rules, and requests to expose hidden reasoning are absent;
 - any orientation lookup respected its purpose and stopping boundary, its consequential findings have suitable grounds, and unresolved critical framing is not concealed.
 
 Repair a material defect before delivery. Return to clarification only for a real unresolved choice or dependency. This self-check does not verify future findings or prove the skill's effectiveness.

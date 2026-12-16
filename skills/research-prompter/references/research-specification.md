@@ -32,6 +32,7 @@ The entrypoint owns the compact evidence core. Add only conditions relevant to t
 - Connect consequential claims to source content actually read and its applicable context.
 - Distinguish observation, a source's claim, interpretation, and inference when the difference affects the conclusion.
 - Prefer suitable direct grounds; official or academic status alone does not establish every claim.
+- For commercial, product, market, or vendor comparisons, explicitly separate vendor marketing claims from documented specifications and independent evidence.
 - Trace origin and independence, including material supplied by the user. Reprints, summaries, or reformulations of the same material are not additional corroboration.
 - Test alternative explanations and counterevidence for evaluative or causal work and conclusions that would exclude a material option, group, or explanation.
 - Compare definitions, periods, populations, methods, and conditions before treating statements as contradictory.
@@ -73,14 +74,14 @@ A named applicable methodology may determine questions, inclusion criteria, data
 | Intended contribution | Request when material |
 | --- | --- |
 | Orientation in a new field | Main approaches and distinctions, nature of evidence, consequential unknowns and useful directions; distinguish external findings from supplied examples without predefining the entire field. |
-| Comparison for a decision | Comparable criteria, applicability, trade-offs and evidential limits; do not preselect a winner. |
-| Hypothesis or causal explanation | Support, refutations, alternatives and the strength of conclusion actually permitted. |
+| Comparison for a decision | Comparable criteria, applicability, trade-offs, evidential limits, and what specific evidence or condition would change the recommendation; do not preselect a winner. |
+| Hypothesis or causal explanation | Support, refutations, competing explanations, the strength of conclusion actually permitted, and what evidence would flip the verdict. |
 | Enrichment or update | What was supplied, independently supported, changed, refuted, or remains unknown; separate new external contribution from the baseline, including cases supplied as ordinary narrative. |
 | Material for further analysis | Verifiable findings linked to interpretations, provenance and limitations that survive synthesis. |
 | Data for processing | Required fields, units, dates, origin and explicit semantics of missing values; use a strict schema when the consumer needs it. |
 | Bounded inventory | Object set, inclusion / exclusion criteria, demonstrable coverage and limits. |
 
-Use narrative, tables, JSON, or another requested format according to use. Do not prohibit JSON or require a separate conversion pass. A prompt's format request does not guarantee technical schema enforcement in an unknown environment.
+Use narrative, tables, JSON, or another requested format according to use. Do not prohibit JSON or require a separate conversion pass. A prompt's format request does not guarantee technical schema enforcement in an unknown environment. For human-facing decision or comparison reports without a user-fixed structure, request a decision-first layout (compact answer, comparison, and key caveats upfront; supporting evidence and citations below) so conclusions are not buried in long prose.
 
 For "find everything," recover a meaningful set boundary. If unavailable, clarify a consequential user choice or define an explicitly bounded investigation; do not promise absolute completeness of the open web.
 
