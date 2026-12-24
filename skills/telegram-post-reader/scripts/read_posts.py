@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Retrieve exact public Telegram posts and download attached images."""
+"""Retrieve exact public Telegram posts and download attached images and videos."""
 
 from __future__ import annotations
 
 import argparse
 import html as html_module
+from http.client import HTTPException
 import json
 import re
 import shutil
@@ -37,6 +38,9 @@ MAX_HTML_BYTES = 2 * 1024 * 1024
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 MAX_BATCH_IMAGE_BYTES = 100 * 1024 * 1024
 
+MAX_VIDEO_BYTES = 512 * 1024 * 1024
+MAX_BATCH_VIDEO_BYTES = 1024 * 1024 * 1024
+
 TEMP_PREFIX = "telegram-post-reader-"
 MARKER_NAME = ".telegram-post-reader"
 MARKER_CONTENT = "telegram-post-reader-v1\n"
@@ -67,7 +71,7 @@ class Target:
 class ArtifactStore:
     def __init__(self) -> None:
         self.directory: Path | None = None
-        self.total_bytes = 0
+        self.total_bytes = {"image": 0, "video": 0}
 
     def ensure(self) -> Path:
         if self.directory is None:
@@ -192,9 +196,9 @@ def http_failure(exc: HTTPError, unavailable: bool = False) -> ItemFailure:
     return ItemFailure("http_error", f"Telegram returned HTTP {exc.code}.")
 
 
-def fetch_post_html(target: Target) -> str:
+def fetch_post_html(target: Target, *, preview: bool = False) -> str:
     request = Request(
-        target.retrieval_url,
+        target.retrieval_url.split("?", 1)[0] if preview else target.retrieval_url,
         headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
     )
     try:
@@ -246,7 +250,40 @@ def extract_photo_urls(root, retrieval_url: str) -> tuple[list[str], bool]:
     return found, bool(nodes)
 
 
-def extract_post(target: Target, html: str) -> tuple[dict, list[str], bool, list[str]]:
+def extract_video_urls(root, base: str) -> list[str | None]:
+    # One entry per player, including players with no publicly exposed file.
+    urls = []
+    selector = ".tgme_widget_message_video_player, .tgme_widget_message_roundvideo, .tgme_widget_message_video, video"
+    for node in root.select(selector):
+        if node.find_parent(class_=["tgme_widget_message_video_player", "tgme_widget_message_roundvideo",
+                                    "tgme_widget_message_video", "tgme_widget_message_link_preview",
+                                    "tgme_widget_message_reply", "tgme_widget_message_quote"]):
+            continue
+        video = node if node.name == "video" else node.find("video")
+        source = None
+        if video:
+            child = video.select_one("source[src]")
+            source = video.get("src") or video.get("data-src") or (child and child["src"])
+        url = safe_link(base, source)
+        urls.append(url if url and url.startswith("https://") else None)
+    return urls
+
+
+def preview_text(target: Target) -> str | None:
+    # Channel pages can also have og:description. Require the exact post widget.
+    soup = BeautifulSoup(fetch_post_html(target, preview=True), "html.parser")
+    widget = soup.select_one("script[data-telegram-post]")
+    if not widget or widget["data-telegram-post"].casefold() != f"{target.username}/{target.message_id}":
+        return None
+    for selector in ('meta[property="og:description"]', 'meta[name="twitter:description"]'):
+        tag = soup.select_one(selector)
+        text = compact_text(tag.get("content")) if tag else None
+        if text and not text.casefold().startswith("please open telegram to view this post"):
+            return text
+    return None
+
+
+def extract_post(target: Target, html: str) -> tuple[dict, list[str], bool, list[str], list[str | None]]:
     soup = BeautifulSoup(html, "html.parser")
     error_node = soup.select_one(".tgme_widget_message_error")
     if error_node is not None:
@@ -332,21 +369,19 @@ def extract_post(target: Target, html: str) -> tuple[dict, list[str], bool, list
         ".tgme_widget_message_audio, .tgme_widget_message_voice"
     ):
         unprocessed.append("audio")
-    if exact_root.select_one(
-        ".tgme_widget_message_video, .tgme_widget_message_video_player, "
-        ".tgme_widget_message_roundvideo"
-    ):
-        unprocessed.append("video")
+    video_urls = extract_video_urls(exact_root, target.retrieval_url)
 
     generic_unsupported = exact_root.select_one(".message_media_not_supported") is not None
-    if not text and not has_photo_node and not unprocessed:
-        if generic_unsupported:
-            raise ItemFailure(
-                "content_not_exposed",
-                "Telegram found the exact post but its public HTML does not expose the post content.",
-            )
+    if not text and generic_unsupported and not has_photo_node and not unprocessed and not video_urls:
+        result["text"] = preview_text(target)
+        if not result["text"]:
+            raise ItemFailure("content_not_exposed", "No readable text in the exact post or its public preview.")
+        result["text_source"] = "html_metadata"
+        result["limitations"] = ["text_may_be_truncated", "images_unavailable", "videos_unavailable",
+                                 "embedded_link_targets_unavailable"]
+    if not result["text"] and not has_photo_node and not unprocessed and not video_urls:
         raise ItemFailure("no_meaningful_content", "The exact post has no readable text or supported media.")
-    return result, photo_urls, has_photo_node, unprocessed
+    return result, photo_urls, has_photo_node, unprocessed, video_urls
 
 
 def valid_image_signature(mime_type: str, head: bytes) -> bool:
@@ -356,57 +391,66 @@ def valid_image_signature(mime_type: str, head: bytes) -> bool:
     return any(head.startswith(signature) for signature in signatures)
 
 
-def download_image(url: str, store: ArtifactStore, post_index: int, image_index: int) -> dict:
-    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
-    part_path: Path | None = None
+def download_media(url: str | None, store: ArtifactStore, post_index: int, index: int, kind: str) -> dict:
+    if not url:
+        raise ItemFailure(f"{kind}_url_not_found", f"Telegram did not expose a downloadable {kind} URL.")
+    video = kind == "video"
+    limit = MAX_VIDEO_BYTES if video else MAX_IMAGE_BYTES
+    batch_limit = MAX_BATCH_VIDEO_BYTES if video else MAX_BATCH_IMAGE_BYTES
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": f"{kind}/*"})
+    part_path = None
     try:
-        with urlopen(request, timeout=IMAGE_TIMEOUT_SECONDS) as response:
-            final = urlsplit(response.geturl())
-            if final.scheme.lower() != "https":
-                raise ItemFailure("image_redirect_rejected", "The image redirected to a non-HTTPS URL.")
+        with urlopen(request, timeout=60 if video else IMAGE_TIMEOUT_SECONDS) as response:
+            if urlsplit(response.geturl()).scheme != "https":
+                raise ItemFailure(f"{kind}_redirect_rejected", "Expected an HTTPS attachment.")
+            if response.status != 200:
+                raise ItemFailure(f"{kind}_http_error", f"Expected a full file, received HTTP {response.status}.")
+            mime = response.headers.get_content_type().lower()
+            if video and mime in {"video/mp4", "application/octet-stream", "video/webm"}:
+                extension = ".webm" if mime == "video/webm" else ".mp4"
+            elif not video and mime in IMAGE_TYPES:
+                extension = IMAGE_TYPES[mime][0]
+            else:
+                raise ItemFailure(f"unsupported_{kind}_type", f"Unexpected {kind} content type: {mime}.")
 
-            mime_type = response.headers.get_content_type().lower()
-            if mime_type not in IMAGE_TYPES:
-                raise ItemFailure("unsupported_image_type", f"Unsupported image content type: {mime_type}.")
+            def check_size(size):
+                if size > limit:
+                    raise ItemFailure(f"{kind}_too_large", f"Attachment exceeds {limit} bytes.")
+                if store.total_bytes[kind] + size > batch_limit:
+                    raise ItemFailure(f"{kind}_batch_too_large", f"Batch exceeds {batch_limit} bytes for {kind}.")
 
-            declared_length = response.headers.get("Content-Length")
-            if declared_length and int(declared_length) > MAX_IMAGE_BYTES:
-                raise ItemFailure("image_too_large", "The image exceeds the per-image safety limit.")
-
-            directory = store.ensure()
-            extension = IMAGE_TYPES[mime_type][0]
-            final_path = directory / f"post-{post_index}-image-{image_index}{extension}"
-            part_path = final_path.with_suffix(f"{extension}.part")
+            length = response.headers.get("Content-Length")
+            expected = int(length) if length and length.isdecimal() else None
+            if expected is not None:
+                check_size(expected)
+            final_path = store.ensure() / f"post-{post_index}-{kind}-{index}{extension}"
+            part_path = final_path.with_suffix(extension + ".part")
             size = 0
             head = b""
             with part_path.open("xb") as output:
-                while True:
-                    chunk = response.read(65536)
-                    if not chunk:
-                        break
+                while chunk := response.read(65536):
                     size += len(chunk)
-                    if size > MAX_IMAGE_BYTES:
-                        raise ItemFailure("image_too_large", "The image exceeds the per-image safety limit.")
-                    if store.total_bytes + size > MAX_BATCH_IMAGE_BYTES:
-                        raise ItemFailure("image_batch_too_large", "Downloaded images exceed the batch safety limit.")
+                    check_size(size)
                     if len(head) < 16:
-                        head += chunk[: 16 - len(head)]
+                        head += chunk[:16 - len(head)]
                     output.write(chunk)
-
-            if not valid_image_signature(mime_type, head):
-                raise ItemFailure("invalid_image", "The downloaded file does not match its declared image type.")
+            if expected is not None and size != expected:
+                raise ItemFailure(f"incomplete_{kind}", "Attachment length differs from Content-Length.")
+            if video:
+                valid = head.startswith(bytes.fromhex("1a45dfa3")) if extension == ".webm" else head[4:8] == b"ftyp"
+            else:
+                valid = valid_image_signature(mime, head)
+            if not valid:
+                raise ItemFailure(f"invalid_{kind}", "Unexpected attachment signature.")
             part_path.replace(final_path)
             part_path = None
-            store.total_bytes += size
-            return {"index": image_index, "status": "downloaded", "local_path": str(final_path.resolve())}
+            store.total_bytes[kind] += size
+            return {"index": index, "status": "downloaded", "local_path": str(final_path)}
     except HTTPError as exc:
-        if exc.code == 429:
-            raise ItemFailure("image_rate_limited", "Telegram rate-limited the image request.") from exc
-        raise ItemFailure("image_http_error", f"The attached image returned HTTP {exc.code}.") from exc
-    except (URLError, TimeoutError, OSError) as exc:
-        if isinstance(exc, ItemFailure):
-            raise
-        raise ItemFailure("image_network_error", f"Could not download the attached image: {exc}") from exc
+        code = "rate_limited" if exc.code == 429 else "http_error"
+        raise ItemFailure(f"{kind}_{code}", f"Attached {kind} returned HTTP {exc.code}.") from exc
+    except (URLError, OSError, HTTPException) as exc:
+        raise ItemFailure(f"{kind}_network_error", f"Could not download {kind}: {exc}") from exc
     finally:
         if part_path is not None:
             part_path.unlink(missing_ok=True)
@@ -426,43 +470,28 @@ def item_error(raw: str, failure: ItemFailure, target: Target | None = None) -> 
 
 def process_target(target: Target, store: ArtifactStore, post_index: int) -> dict:
     html = fetch_post_html(target)
-    result, photo_urls, has_photo_node, unprocessed = extract_post(target, html)
-
-    image_results: list[dict] = []
-    for image_index, url in enumerate(photo_urls, start=1):
-        try:
-            image_results.append(download_image(url, store, post_index, image_index))
-        except ItemFailure as failure:
-            image_results.append(
-                {
-                    "index": image_index,
-                    "status": "error",
-                    "error": {"code": failure.code, "message": failure.message},
-                }
-            )
-
-    if has_photo_node and not photo_urls:
-        image_results.append(
-            {
-                "index": 1,
-                "status": "error",
-                "error": {
-                    "code": "image_url_not_found",
-                    "message": "Telegram exposed an attached image but no downloadable image URL.",
-                },
-            }
-        )
+    result, photo_urls, has_photo_node, unprocessed, video_urls = extract_post(target, html)
 
     media = {}
-    if image_results:
-        media["images"] = image_results
+    failed = False
+    for kind, urls in (("image", photo_urls or ([None] if has_photo_node else [])), ("video", video_urls)):
+        if not urls:
+            continue
+        items = []
+        for index, url in enumerate(urls, 1):
+            try:
+                items.append(download_media(url, store, post_index, index, kind))
+            except ItemFailure as failure:
+                failed = True
+                items.append({"index": index, "status": "error",
+                              "error": {"code": failure.code, "message": failure.message}})
+        media[kind + "s"] = items
     if unprocessed:
         media["unprocessed_types"] = unprocessed
     if media:
         result["media"] = media
 
-    image_failed = any(item["status"] != "downloaded" for item in image_results)
-    result["status"] = "partial" if image_failed or unprocessed else "complete"
+    result["status"] = "partial" if failed or unprocessed or result.get("limitations") else "complete"
     return result
 
 
@@ -486,7 +515,7 @@ def cleanup_artifacts(raw_path: str) -> dict:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Retrieve exact public Telegram posts and attached images."
+        description="Retrieve exact public Telegram posts and attached images and videos."
     )
     parser.add_argument("--cleanup", metavar="ARTIFACT_DIR")
     parser.add_argument("urls", nargs="*")

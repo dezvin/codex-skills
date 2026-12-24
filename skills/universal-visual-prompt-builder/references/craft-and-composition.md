@@ -20,8 +20,7 @@ Replace vague prestige adjectives ("cinematic masterpiece", "high quality", "ult
 2. **Form & Reading Path:** define silhouette clarity, focal hierarchy, spatial depth vs flatness, and intentional density or breathing room so the eye lands immediately on the hook.
 3. **Light & Color Binding:** bind every color and verified HEX value directly to a named target (`"deep slate blue #0F172A reserved for the vertical accent bar only"`), specify gradient direction when used, and never invent unverified brand HEX codes. Separate base object color from lighting temperature so ambient light never distorts verified brand or product colors.
 4. **Surface Truth vs Functional Precision:**
-   - Let living scenes, people, everyday objects, and tactile media carry organic, medium-native asymmetry, variation, and real trace of use—derived from the specific subject, never from a recycled prop checklist.
-   - Use crisp studio, commercial, or spotless graphic finish only when the task's own function requires precision (product fidelity, brand poster, legible UI/diagram, or an explicit user request).
+   - Let the chosen visual form and task function govern finish: organic asymmetry and real trace of use whenever the subject is lived-in or tactile (never from a recycled prop checklist), and crisp precision whenever the form or task function demands clarity—never hollow stock smoothness for its own sake.
    - **Coherence rule:** texture, grain, or grading never rescues a weak concept; surface traits belong natively to the subject and medium.
 
 ## 3. Prompt Construction & Binding

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Продажи в переписке"
+  short_description: "Ответы покупателям, выбор следующего шага и разбор продаж"
+  default_prompt: "Используй $sales-messaging, чтобы разобраться в переписке и подготовить ответ покупателю."
+
+policy:
+  allow_implicit_invocation: true

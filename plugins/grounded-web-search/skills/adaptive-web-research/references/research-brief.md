@@ -52,6 +52,7 @@ Add only the clauses that actually change correctness for this task—never past
 - **Source policy:** preserve exact force—`use only` (hard boundary; do not widen if empty) vs `start with / prioritize` (check first, allow other primary sources).
 - **Definitions & units:** specify exact terms/units only when ambiguity would invalidate findings.
 - **Provenance independence:** treat reprints, press-release syndications, and secondary summaries of one upstream source as a single source, not independent corroboration.
+- **AI generation gate:** for any research on AI capabilities, limits, reliability, benchmarks, or error rates, require verifying the **exact model generation and test date** of every cited study. **Discard** superseded-generation evaluations as evidence about the current frontier (never carry old rates into findings as cautions); return `no current-generation benchmark found` instead of filling the gap with older papers.
 
 ---
 
