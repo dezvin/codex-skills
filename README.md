@@ -51,6 +51,7 @@ https://github.com/dezvin/codex-skills
 | Должен спроектировать, проаудировать, оптимизировать или сжать промпт, системную инструкцию, `SKILL.md` или `AGENTS.md` | [`prompt-architect`](skills/prompt-architect) |
 | Должен подготовить или отредактировать продажный ответ клиенту, напоминание, разобрать переписку или проаудировать скрипт продаж | [`sales-messaging`](skills/sales-messaging) |
 | Должен разобрать, расшифровать, проверить экранный контент локальной видеозаписи или подготовить MP4 (720p, 30 fps) для публикации | [`agentic-video-review`](skills/agentic-video-review) |
+| Должен по явному вызову расширить анализ через книгу идей для рассуждений, открытий и переноса опыта (`NZT` / `НЗТ`) | [`nzt`](skills/nzt) |
 
 ## Каталог и установка
 
@@ -419,6 +420,19 @@ Python 3.10+ (без сторонних библиотек) и `ffmpeg`/`ffprobe
 ```text
 Используй $skill-installer и установи глобально skill agentic-video-review из:
 https://github.com/dezvin/codex-skills/tree/main/skills/agentic-video-review
+
+Если skill уже установлен, не перезаписывай его и сообщи об этом.
+```
+
+### [`nzt`](skills/nzt)
+
+По явному вызову (`NZT`, `НЗТ`, «съешь таблетку» и т. п.) загружает книгу эссе
+`references/NZT.md` об идеях для рассуждений, открытий и переноса опыта между
+задачами как источник неочевидных подходов, а не жёстких инструкций.
+
+```text
+Используй $skill-installer и установи глобально skill nzt из:
+https://github.com/dezvin/codex-skills/tree/main/skills/nzt
 
 Если skill уже установлен, не перезаписывай его и сообщи об этом.
 ```
