@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import io
+import sqlite3
+from contextlib import closing
 import json
 import math
 import os
@@ -110,14 +113,14 @@ def codex_home() -> Path:
 def read_jsonl(path: Path) -> tuple[list[dict[str, Any]], int]:
     records: list[dict[str, Any]] = []
     invalid_line_count = 0
-    with path.open("r", encoding="utf-8-sig") as handle:
+    with path.open("rb") as handle:
         for line_number, line in enumerate(handle, start=1):
             line = line.strip()
             if not line:
                 continue
             try:
-                value = json.loads(line)
-            except json.JSONDecodeError:
+                value = json.loads(line.decode("utf-8-sig"))
+            except (UnicodeError, json.JSONDecodeError):
                 invalid_line_count += 1
                 continue
             if isinstance(value, dict):
@@ -138,17 +141,17 @@ def session_meta_id(records: list[dict[str, Any]]) -> str | None:
     return None
 
 
+UUID_PATTERN = r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"
+ROLLOUT_NAME = re.compile(
+    r"rollout-(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2}-)?"
+    rf"({UUID_PATTERN})(?:_({UUID_PATTERN}))?\.jsonl",
+    re.IGNORECASE | re.ASCII,
+)
+
+
 def filename_thread_id(path: Path) -> str | None:
-    match = re.search(
-        r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
-        path.name,
-    )
+    match = ROLLOUT_NAME.fullmatch(path.name)
     return match.group(1) if match else None
-
-
-def verified_thread_id(path: Path, records: list[dict[str, Any]]) -> str | None:
-    del path  # A filename is only a discovery hint, never proof of thread identity.
-    return session_meta_id(records)
 
 
 def rollout_roots(include_archived: bool) -> list[Path]:
@@ -198,90 +201,202 @@ def rollout_source(
     }
 
 
-def discover_rollouts(
-    thread_id: str,
-    include_archived: bool,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    candidates: list[Path] = []
-    for root in rollout_roots(include_archived):
-        candidates.extend(root.rglob("rollout-*.jsonl"))
+def active_pointer(thread_id):
+    # Read only this thread's pointer. Do not create a DB or initialize WAL sidecars.
+    home = Path(os.environ.get("CODEX_SQLITE_HOME") or codex_home()).expanduser()
+    db = home / "state_5.sqlite"
+    if not db.is_file():
+        return None, "pointer_absent"
+    wal, shm = (Path(str(db) + suffix) for suffix in ("-wal", "-shm"))
+    if wal.exists() != shm.exists():
+        return None, "pointer_wal_unavailable"
+    try:
+        # Immutable access prevents sidecar creation for a standalone snapshot.
+        # Never ignore a live WAL. Check again in case a writer appeared.
+        mode = "?mode=ro" if wal.exists() else "?mode=ro&immutable=1"
+        with closing(sqlite3.connect(db.resolve().as_uri() + mode, uri=True, timeout=1)) as cx:
+            cx.execute("PRAGMA query_only=ON")
+            row = cx.execute("SELECT rollout_path FROM threads WHERE id=?", (thread_id,)).fetchone()
+        if "immutable" in mode and wal.exists():
+            return None, "pointer_changed_during_read"
+        if row and isinstance(row[0], str) and row[0]:
+            return Path(row[0].removeprefix("\\\\?\\")), None
+        return None, "pointer_row_absent"
+    except (OSError, sqlite3.Error):
+        return None, "pointer_unreadable"
 
-    sources: list[dict[str, Any]] = []
-    failures: list[dict[str, Any]] = []
-    for path in sorted(set(candidates), key=lambda item: str(item).casefold()):
-        filename_match = filename_thread_id(path) == thread_id
+
+def rollout_ids(path):
+    name = path.name.removesuffix(".zst")
+    m = ROLLOUT_NAME.fullmatch(name)
+    if not m:
+        return None, None
+    return m[1], m[2] or m[1]
+
+
+def read_segment(path, owner, end=None):
+    # No buffered read ahead into a foreign header's tail or a parent's discarded suffix.
+    if path.suffix == ".zst":
+        raise ValueError("compressed_segment_unsupported")
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("not_regular_rollout")
+    limit = end["end_byte_offset"] if end else None
+    with path.open("rb", buffering=0) as raw:
+        number = 0
+        while True:
+            line = raw.readline() if limit is None else raw.readline(limit - raw.tell())
+            number += 1
+            if not line:
+                raise ValueError("missing_session_meta_thread_id")
+            if line.decode("utf-8-sig").strip():
+                break
+        header = json.loads(line.decode("utf-8-sig"))
+        if not isinstance(header, dict) or not session_meta_id([header]):
+            raise ValueError("missing_session_meta_thread_id")
+        meta = header["payload"]
+        if meta["id"] != owner:
+            raise ValueError("thread_id_mismatch")
+        if meta.get("history_mode", "legacy") not in ("legacy", "paginated"):
+            raise ValueError("unsupported_history_mode")
+        header["_source_line"] = number
+        rows = [header]
+        base = meta.get("history_base")
+        start = base.get("end_ordinal_exclusive") if isinstance(base, dict) else 0
+        paged = meta.get("history_mode") == "paginated" or header.get("ordinal") is not None
+        if end and not paged:
+            raise ValueError("unverified_parent_format")
+        if paged and (type(start) is not int or type(header.get("ordinal")) is not int or header["ordinal"] != start):
+            raise ValueError("invalid_header_ordinal")
+        if end:
+            remaining = limit - raw.tell()
+            if remaining < 0 or remaining > os.fstat(raw.fileno()).st_size - raw.tell():
+                raise ValueError("prefix_out_of_bounds")
+            data = raw.read(remaining)
+            if len(data) != remaining or not (data or line).endswith(b"\n"):
+                raise ValueError("invalid_prefix_byte_boundary")
+            stream = io.BytesIO(data)
+        else:
+            stream = io.BufferedReader(raw)
+        invalid = 0
+        with stream:
+            for number, line in enumerate(stream, number + 1):
+                if not line.strip():
+                    continue
+                try:
+                    rec = json.loads(line.decode("utf-8"))
+                    if not isinstance(rec, dict) or not isinstance(rec.get("type"), str):
+                        raise ValueError()
+                    if rec["type"] in {"event_msg", "response_item", "session_meta"} and not isinstance(rec.get("payload"), dict):
+                        raise ValueError()
+                except ValueError:
+                    invalid += 1
+                    continue
+                if paged and rec.get("ordinal") != start + len(rows) + invalid:
+                    if end:
+                        raise ValueError("non_contiguous_prefix")
+                    header["_ordinal_gap"] = True
+                rec["_source_line"] = number
+                rows.append(rec)
+        if end and (invalid or start + len(rows) != end["end_ordinal_exclusive"]):
+            raise ValueError("prefix_ordinal_mismatch")
+    return rollout_source(path, rows, invalid)
+
+
+def discover_rollouts(thread_id, include_archived):
+    roots = rollout_roots(include_archived)
+    index = {}
+    for root in roots:
+        for path in root.rglob("rollout-*.jsonl*"):
+            owner, rid = rollout_ids(path)
+            if owner:
+                index.setdefault(rid, set()).add(path)
+    candidates = {p for paths in index.values() for p in paths if rollout_ids(p)[0] == thread_id}
+    pointer, problem = active_pointer(thread_id)
+    failures = []
+    if pointer:
+        matches = [p for p in candidates if p.absolute() == pointer.absolute()]
+        if len(matches) != 1:
+            return [], [candidate_failure(pointer, "active_pointer_outside_available_sources")]
+        leaf = matches[0]
+    elif len(candidates) == 1:
+        leaf = next(iter(candidates))
+        if problem not in ("pointer_absent", "pointer_row_absent") or rollout_ids(leaf)[1] != thread_id:
+            failures.append(candidate_failure(leaf, problem))
+    elif candidates:
+        return [], [candidate_failure(p, "ambiguous_active_rollout", pointer=problem)
+                    for p in sorted(candidates)]
+    else:
+        raise FileNotFoundError("No matching Codex rollout in the selected roots")
+
+    sources = []
+    path, end, seen = leaf, None, set()
+    while True:
+        owner, rid = rollout_ids(path)
+        if rid in seen:
+            failures.append(candidate_failure(path, "lineage_cycle"))
+            break
+        if not any(path.resolve().is_relative_to(root.resolve()) for root in roots):
+            failures.append(candidate_failure(path, "outside_source_root"))
+            break
+        seen.add(rid)
         try:
-            records, invalid_line_count = read_jsonl(path)
-        except (OSError, UnicodeDecodeError) as exc:
-            if filename_match:
-                failures.append(candidate_failure(path, "read_error", detail=str(exc)))
-            continue
-
-        internal_thread_id = session_meta_id(records)
-        if internal_thread_id != thread_id:
-            if filename_match:
-                failures.append(
-                    candidate_failure(
-                        path,
-                        "thread_id_mismatch" if internal_thread_id else "missing_session_meta_thread_id",
-                        observed_thread_id=internal_thread_id,
-                    )
-                )
-            continue
-
-        if not records:
-            failures.append(candidate_failure(path, "no_readable_records"))
-            continue
-
-        source = rollout_source(path, records, invalid_line_count)
-        sources.append(source)
-        if invalid_line_count:
-            failures.append(
-                candidate_failure(
-                    path,
-                    "unreadable_jsonl_lines",
-                    invalid_line_count=invalid_line_count,
-                )
-            )
-        if source["first_timestamp"] is None:
+            src = read_segment(path, owner, end)
+        except (OSError, ValueError) as exc:
+            reason = "unreadable_segment" if isinstance(exc, (OSError, UnicodeError, json.JSONDecodeError)) else str(exc)
+            failures.append(candidate_failure(path, reason))
+            break
+        sources.append(src)
+        if src["invalid_line_count"]:
+            failures.append(candidate_failure(path, "unreadable_jsonl_lines", invalid_line_count=src["invalid_line_count"]))
+        if src["records"][0].get("_ordinal_gap"):
+            failures.append(candidate_failure(path, "non_contiguous_ordinals"))
+        if not src["first_timestamp"]:
             failures.append(candidate_failure(path, "missing_event_timestamp"))
-
-    if not sources:
-        raise FileNotFoundError(f"Could not find a verified Codex rollout for thread id {thread_id}")
-
-    sources.sort(
-        key=lambda source: (
-            timestamp_sort_value(source["first_timestamp"]),
-            str(source["path"]).casefold(),
-        )
-    )
+        meta = src["records"][0]["payload"]
+        end = meta.get("history_base")
+        if meta.get("attached_thread") or meta.get("subagent_history_start_ordinal") is not None:
+            failures.append(candidate_failure(path, "restricted_inheritance_not_followed"))
+            break
+        if end is None:
+            if meta.get("forked_from_ordinal_exclusive") and meta.get("history_mode") == "paginated":
+                failures.append(candidate_failure(path, "missing_fork_base"))
+            break
+        if (not valid_base(end)
+                or src["records"][0].get("ordinal") != end["end_ordinal_exclusive"]):
+            failures.append(candidate_failure(path, "invalid_history_base"))
+            break
+        parent = end["thread_id"]
+        options = index.get(parent, set())
+        if len(options) != 1:
+            failures.append(candidate_failure(path, "missing_or_ambiguous_prefix", rollout_id=parent))
+            break
+        path = next(iter(options))
+    if not pointer and sources and sources[0]["records"][0].get("ordinal") is not None and not failures:
+        failures.append(candidate_failure(leaf, problem))
+    if active_pointer(thread_id)[0] != pointer:
+        return [], [candidate_failure(leaf, "active_pointer_changed")]
+    sources.reverse()
     return sources, failures
 
 
-def load_explicit_rollout(
-    path: Path,
-    thread_id: str,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    if not path.exists():
-        raise FileNotFoundError(f"Rollout file does not exist: {path}")
-    records, invalid_line_count = read_jsonl(path)
-    if not records:
-        raise RuntimeError(f"No readable JSONL records found in {path}")
-    internal_thread_id = verified_thread_id(path, records)
-    if internal_thread_id != thread_id:
-        raise RuntimeError(
-            f"Rollout id mismatch: expected {thread_id}, got {internal_thread_id or 'unverified'}"
-        )
-    failures: list[dict[str, Any]] = []
-    if invalid_line_count:
-        failures.append(
-            candidate_failure(
-                path,
-                "unreadable_jsonl_lines",
-                invalid_line_count=invalid_line_count,
-            )
-        )
-    return [rollout_source(path, records, invalid_line_count)], failures
+def valid_base(base):
+    return (isinstance(base, dict) and isinstance(base.get("thread_id"), str)
+            and re.fullmatch(UUID_PATTERN, base["thread_id"], re.I)
+            and all(type(base.get(k)) is int and base[k] > 0
+                    for k in ("end_byte_offset", "end_ordinal_exclusive")))
+
+
+def load_explicit_rollout(path, thread_id):
+    source = read_segment(path, thread_id)
+    issues = []
+    if source["records"][0].get("_ordinal_gap"):
+        issues.append(candidate_failure(path, "non_contiguous_ordinals"))
+    if source["invalid_line_count"]:
+        issues.append(candidate_failure(path, "unreadable_jsonl_lines",
+                                        invalid_line_count=source["invalid_line_count"]))
+    if source["records"][0]["payload"].get("history_base") is not None:
+        issues.append(candidate_failure(path, "explicit_source_excludes_prefix"))
+    return [source], issues
 
 
 def merge_rollout_records(
@@ -322,11 +437,18 @@ def binary_placeholder(value: dict[str, Any]) -> dict[str, Any]:
 
 def sanitize_binary(value: Any) -> tuple[Any, int]:
     if isinstance(value, dict):
+        if value.get("type") in ("reasoning", "thinking", "redacted_thinking", "encrypted_content") or (
+            value.get("type") == "message" and value.get("role") in ("system", "developer")
+        ):
+            return {"internal_content": "omitted"}, 1
         if is_binary_node(value):
             return binary_placeholder(value), 1
         cleaned: dict[str, Any] = {}
         removed = 0
         for key, child in value.items():
+            if key in {"thinking", "reasoning_content", "encrypted_content", "system_prompt", "developer_instructions"}:
+                removed += 1
+                continue
             next_value, count = sanitize_binary(child)
             cleaned[key] = next_value
             removed += count
@@ -389,31 +511,6 @@ def tool_argument_value(kind: str, payload: dict[str, Any]) -> Any:
     return raw
 
 
-def structured_read_paths(value: Any, parent_key: str = "") -> list[str]:
-    paths: list[str] = []
-    if isinstance(value, dict):
-        for key, child in value.items():
-            lowered = str(key).lower()
-            if lowered in READ_PATH_KEYS:
-                if isinstance(child, str) and child.strip():
-                    paths.append(normalize_path_literal(child))
-                elif isinstance(child, list):
-                    for item in child:
-                        if isinstance(item, str) and item.strip():
-                            paths.append(normalize_path_literal(item))
-            paths.extend(structured_read_paths(child, lowered))
-        return paths
-    if isinstance(value, list):
-        for child in value:
-            paths.extend(structured_read_paths(child, parent_key))
-        return paths
-    if isinstance(value, str):
-        parsed = parse_json_string(value)
-        if parsed is not None:
-            paths.extend(structured_read_paths(parsed, parent_key))
-    return paths
-
-
 def literal_path_mentions(text: str) -> set[str]:
     normalized = text.replace("\\\\", "\\")
     paths = {normalize_path_literal(match.group(1)) for match in WINDOWS_PATH_RE.finditer(normalized)}
@@ -447,16 +544,6 @@ def quoted_literal_at(text: str, start: int) -> tuple[str | None, int]:
         if char != "\\":
             escaped = False
     return None, start
-
-
-def named_string_literals(text: str, key: str) -> list[str]:
-    values: list[str] = []
-    pattern = re.compile(rf"\b{re.escape(key)}\s*:\s*")
-    for match in pattern.finditer(text):
-        value, _ = quoted_literal_at(text, match.end())
-        if value is not None:
-            values.append(value)
-    return values
 
 
 def powershell_literal_variables(command: str) -> dict[str, str]:
@@ -606,145 +693,228 @@ def shell_read_paths(command: str, workdir: str | None) -> list[str]:
     return paths
 
 
-def nested_direct_read_paths(body: str) -> list[str]:
-    paths: list[str] = []
-    tool_pattern = re.compile(
-        rf"\btools\.(?:{'|'.join(sorted(DIRECT_FILE_READ_TOOLS))})\s*\(",
-        re.IGNORECASE,
-    )
-    for match in tool_pattern.finditer(body):
-        end = body.find(");", match.end())
-        segment = body[match.end() : end if end >= 0 else len(body)]
-        for key in READ_PATH_KEYS:
-            paths.extend(named_string_literals(segment, key))
-    return paths
+def source_address(value):
+    """Filter UTM keys without re-encoding retained URL components."""
+    from urllib.parse import unquote, urlsplit
+    try:
+        url = urlsplit(value)
+        if url.scheme not in ("https", "http") or not url.hostname:
+            return ""
+    except ValueError:
+        return ""
+    main, anchor, fragment = value.partition("#")
+    base, sep, query = main.partition("?")
+    if not sep:
+        return value
+    fields = query.split("&")
+    kept = [field for field in fields
+            if not unquote(field.partition("=")[0]).casefold().startswith("utm_")]
+    return base + ("?" + "&".join(kept) if kept else "") + anchor + fragment
 
 
-def file_read_paths(kind: str, payload: dict[str, Any], body: str) -> list[str]:
-    tool_name = str(payload.get("name") or "").casefold()
-    base_tool_name = tool_name.rsplit("__", 1)[-1].rsplit(".", 1)[-1]
-    raw_value = tool_argument_value(kind, payload)
-    paths: list[str] = []
-    if base_tool_name in DIRECT_FILE_READ_TOOLS:
-        paths.extend(structured_read_paths(raw_value))
+def web_targets(data):
+    if isinstance(data, str):
+        data = {"query": data}
+    if not isinstance(data, dict):
+        return
+    action = data.get("action")
+    if isinstance(action, dict):
+        yield from web_targets(action)
+        if action.get("type") or action.get("query") or action.get("queries"):
+            return
+    mode = str(data.get("type", "")).lower()
+    for key, value in data.items():
+        key = key.lower()
+        for item in value if isinstance(value, list) else [value]:
+            if key == "query" and data.get("queries"):
+                continue
+            if key in {"search_query", "image_query", "literature_search_query", "open", "find", "click"}:
+                if isinstance(item, dict):
+                    yield from web_targets(item)
+                elif isinstance(item, str) and key == "search_query":
+                    yield "WEB SEARCH", item
+            elif isinstance(item, str):
+                if key in {"q", "query", "queries", "searchquery", "search_term"} and mode in ("", "search"):
+                    yield "WEB SEARCH", item
+                elif key in {"url", "ref_id", "uri"}:
+                    if source_address(item):
+                        yield "URL READ", item
+                    elif re.fullmatch(r"turn\d+[a-z]+\d+", item):
+                        yield "WEB REFERENCE", item
 
-    commands: list[str] = []
-    workdir = extract_workdir(raw_value)
-    if isinstance(raw_value, dict) and base_tool_name in SHELL_TOOLS:
-        command = raw_value.get("command")
-        if isinstance(command, str):
-            commands.append(command)
-    elif base_tool_name == "exec":
-        commands.extend(named_string_literals(body, "command"))
-        nested_workdirs = named_string_literals(body, "workdir")
-        if nested_workdirs:
-            workdir = normalize_path_literal(nested_workdirs[0])
-        paths.extend(nested_direct_read_paths(body))
 
-    for command in commands:
-        paths.extend(shell_read_paths(command, workdir))
+def patch_targets(patch):
+    for line in patch.splitlines():
+        for prefix, label in (("*** Add File: ", "FILE CREATE"), ("*** Update File: ", "FILE MODIFY"),
+                              ("*** Move to: ", "FILE MOVE TO"), ("*** Delete File: ", "FILE DELETE")):
+            if line.startswith(prefix):
+                yield label, line[len(prefix):]
 
-    unique: list[str] = []
-    seen: set[str] = set()
-    for path in paths:
-        normalized = normalize_path_literal(path)
-        if any(char in normalized for char in "*?["):
+
+def literal_calls(code):
+    """Recognize literal arguments only. Skip strings and comments outside calls."""
+    tokens = re.finditer(r"""//[^\n]*|/\*.*?\*/|(["'`])(?:\\.|(?!\1).)*\1|\btools\.(\w+)\s*\(|[(){}]""", code, re.S)
+    name, depth = None, 0
+    for m in tokens:
+        if m[2] and not name:
+            name, start, depth = m[2], m.end(), 1
+        elif name:
+            if m[2] or m[0] == "(":
+                depth += 1
+            elif m[0] == ")":
+                depth -= 1
+                if not depth:
+                    yield name, code[start:m.start()].strip()
+                    name = None
+
+
+def nested_fields(body):
+    # Mask quoted values before identifying keys. Never evaluate JavaScript.
+    pattern = r"""//[^\n]*|/\*.*?\*/|(["'`])(?:\\.|(?!\1).)*\1|(\w+)|([^\s])"""
+    tokens = [m[0] for m in re.finditer(pattern, body, re.S) if not m[0].startswith(("//", "/*"))]
+    def literal(token):
+        if token.startswith("`") and token.endswith("`") and "`" not in token[1:-1]:
+            return token[1:-1] if "$" + "{" not in token else None
+        return quoted_literal_at(token, 0)[0]
+    if len(tokens) == 1:
+        yield "input", literal(tokens[0])
+    for i in range(len(tokens)-2):
+        if tokens[i+1] == ":" and (i == 0 or tokens[i-1] in ("{", ",")):
+            key = tokens[i].strip("'\"")
+            if i+3 == len(tokens) or tokens[i+3] in (",", "}", "]"):
+                yield key, literal(tokens[i+2])
+
+
+def shell_targets(cmd, workdir):
+    # Skip multiline code payloads embedded in a shell script.
+    cmd = re.sub(r"""(?ms)@(['"])\s*\r?\n.*?^\1@""", "", cmd)
+    cmd = re.sub(r"""(?i)\$env:\w+""", "?", cmd)
+    if "<<" in cmd or any(x in cmd for x in ("@'", '@"')):
+        return
+    variables = powershell_literal_variables(cmd)
+    # Split only outside quotes so a value containing "; Get-Content ..." stays data.
+    segments = re.finditer(r"""(?:'[^']*'|"[^"]*"|[^'"\r\n;|])+""", cmd)
+    for segment in segments:
+        part = segment[0]
+        part = part.strip()
+        if not part or part.startswith(("#", "echo ", "Write-Output ")):
             continue
-        key = normalized.casefold()
-        if normalized and key not in seen:
-            seen.add(key)
-            unique.append(normalized)
-    return unique
+        if re.match(r"(?i)^(?:Get-Content|gc)\s+-Encoding\s+\S+\s+",part):
+            part = re.sub(r"(?i)\s+-Encoding\s+\S+\s+", " ", part, count=1)
+        match = re.match(r"(?i)(Get-Content|gc|type|cat|Set-Content|Add-Content|Out-File|New-Item)\s+(.+)", part)
+        if match:
+            verb, args = match[1].lower(), match[2]
+            # Ignore flag-like strings inside text being written or a search pattern.
+            flags = re.sub(r"""'[^']*'|"[^"]*" """.strip(), lambda m: " " * len(m[0]), args)
+            pos = re.search(r"(?i)(?:^|\s)-(?:LiteralPath|Path|FilePath)\s", flags)
+            target = next((v for k in ("LiteralPath", "Path", "FilePath")
+                           if pos and (v := argument_after_flag(args[pos.start():], k))), None)
+            if not target and not args.startswith("-"):
+                target = argument_after_flag("-Path " + args, "Path")
+            if target and not target.startswith(("-", "@")):
+                if target.startswith("$") and not re.fullmatch(r"\$\w+",target):
+                    continue
+                path = resolve_powershell_path(target, variables)
+                if path:
+                    yield ("FILE READ" if verb in {"get-content","gc","type","cat"} else "FILE WRITE"), path
+                continue
+        if not re.match(r"(?i)^(?:Get-Content|gc|Select-String|rg|type|more)\b", part):
+            continue
+        for path in shell_read_paths(part, workdir):
+            yield "FILE READ", path
 
 
-def extract_workdir(value: Any) -> str | None:
-    if isinstance(value, dict):
-        for key in ("workdir", "cwd"):
-            raw = value.get(key)
-            if isinstance(raw, str) and raw.strip():
-                return normalize_path_literal(raw)
-        for child in value.values():
-            found = extract_workdir(child)
-            if found:
-                return found
-        return None
-    if isinstance(value, list):
-        for child in value:
-            found = extract_workdir(child)
-            if found:
-                return found
-        return None
-    if not isinstance(value, str):
-        return None
-
-    parsed = parse_json_string(value)
-    if parsed is not None:
-        found = extract_workdir(parsed)
-        if found:
-            return found
-
-    match = re.search(
-        r"\b(?:workdir|cwd)\s*:\s*([\"'])(?P<value>(?:\\.|(?!\1).)*)\1",
-        value,
-        re.DOTALL,
-    )
-    return normalize_path_literal(match.group("value")) if match else None
-
-
-def text_fragments(value: Any) -> list[str]:
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, list):
-        result: list[str] = []
-        for child in value:
-            result.extend(text_fragments(child))
-        return result
-    if isinstance(value, dict):
-        result = []
-        for key, child in value.items():
-            if key in {"text", "output_text", "error", "message", "stderr", "stdout"}:
-                result.extend(text_fragments(child))
-            elif isinstance(child, (dict, list)):
-                result.extend(text_fragments(child))
-        return result
-    return []
+def activity_targets(name, args):
+    if str(name).lower() in {"web.run","web__run","tools.web__run"}:
+        yield from web_targets(args)
+        return
+    name = str(name).lower().rsplit(".",1)[-1].rsplit("__",1)[-1]
+    if name == "apply_patch":
+        patch = args.get("patch", args.get("input")) if isinstance(args, dict) else args
+        if isinstance(patch, str):
+            yield from patch_targets(patch)
+    elif name == "exec" and isinstance(args, str):
+        for tool, body in literal_calls(args):
+            for key, value in nested_fields(body):
+                if value:
+                    yield from activity_targets(tool, {key:value})
+    elif isinstance(args, dict):
+        if name in {"web_search", "web_search_call", "web_search_end", "search_web", "web",
+                    "open_url", "read_url_content", "web_fetch", "fetch_url", "open_page"}:
+            yield from web_targets(args)
+        elif name in SHELL_TOOLS or name == "run_command":
+            cmd = args.get("cmd") or args.get("command") or args.get("CommandLine")
+            if isinstance(cmd, str):
+                yield from shell_targets(cmd, args.get("workdir"))
+        elif name in DIRECT_FILE_READ_TOOLS | {"view_file", "write_file", "create_file", "edit_file",
+                "write_to_file", "replace_file_content", "multi_replace_file_content", "update_file"}:
+            label = "FILE READ"
+            if name in {"write_file","write_to_file","create_file"}:
+                label = "FILE CREATE" if name=="create_file" or args.get("Overwrite") is False else "FILE WRITE"
+            elif name in {"edit_file","replace_file_content","multi_replace_file_content","update_file"}:
+                label = "FILE MODIFY"
+            for key, val in args.items():
+                if isinstance(key, str) and key.lower() in READ_PATH_KEYS | {"targetfile","target_file","absolutepath","filepath"}:
+                    for path in val if isinstance(val,list) else [val]:
+                        if isinstance(path,str):
+                            yield label,path
 
 
-def boolean_ok(value: Any) -> bool | None:
-    if isinstance(value, dict):
-        if isinstance(value.get("ok"), bool):
-            return value["ok"]
-        for child in value.values():
-            found = boolean_ok(child)
-            if found is not None:
-                return found
-    elif isinstance(value, list):
-        for child in value:
-            found = boolean_ok(child)
-            if found is not None:
-                return found
-    return None
+def mark_activity(pending, targets, stamp, status="attempt"):
+    count = 0
+    for label, target in targets:
+        target = target.strip()
+        if not target or re.search(r"[\x00-\x1f]", target):
+            continue
+        if label == "FILE READ" and re.match(r"(?i)^https?://", target):
+            label = "URL READ"
+        if label.startswith("FILE") and not re.match(r"(?i)^https?://", target):
+            if target.startswith(("$","@","data:")) or any(c in target for c in ("|","*","?","$(","=>","{","}")):
+                continue
+            target = normalize_path_literal(target)
+        elif label == "WEB SEARCH":
+            target = re.sub(r"(?i)https?://\S+", lambda m: source_address(m[0]), target)
+        elif label != "WEB REFERENCE":
+            target = source_address(target)
+        if not target:
+            continue
+        suffix = {"success":"", "attempt":" ATTEMPT", "unknown":" OUTCOME UNKNOWN", "failure":" FAILED"}[status]
+        pending.setdefault((label + suffix, target),stamp)
+        count += 1
+    return count
 
 
-def parse_result_status(body: str) -> tuple[str, int | None]:
+def emit_activity(events, included, pending):
+    for (label, target), stamp in pending.items():
+        kind = label.lower().replace(" ", "_")
+        events.append(dict(timestamp=stamp, label=label, body=target, kind=kind, attrs={}))
+        included[kind] += 1
+    pending.clear()
+
+
+def read_result_status(body: str) -> str:
+    # Inspect the tool envelope, never a nested "ok" in the file being read.
     parsed = parse_json_string(body)
-    searchable = "\n".join(text_fragments(parsed)) if parsed is not None else body
-    exit_match = re.search(
-        r"(?im)^(?:Exit code|Process exited with code):\s*(-?\d+)\s*$",
-        searchable,
-    )
-    if exit_match:
-        exit_code = int(exit_match.group(1))
-        return ("success" if exit_code == 0 else "failure"), exit_code
+    if isinstance(parsed, list) and len(parsed) == 1 and isinstance(parsed[0], dict):
+        parsed = parsed[0]
+    if isinstance(parsed, dict):
+        if parsed.get("isError") is True or parsed.get("error"):
+            return "failure"
+        if type(parsed.get("exit_code")) is int:
+            return "success" if parsed["exit_code"] == 0 else "failure"
+        if isinstance(parsed.get("ok"), bool):
+            return "success" if parsed["ok"] else "failure"
+        if isinstance(parsed.get("text"), str):
+            body = parsed["text"]
+    match = re.search(r"(?im)^(?:Exit code:|Process exited with code:?)\s*(-?\d+)\s*$",
+                      body.split("\nOutput:", 1)[0])
+    if match:
+        return "success" if int(match[1]) == 0 else "failure"
+    return "unknown"
 
-    ok = boolean_ok(parsed)
-    if ok is not None:
-        return ("success" if ok else "failure"), None
-    return "recorded", None
 
-
-def confirmed_tool_results(records: list[dict[str, Any]]) -> dict[str, bool]:
-    confirmed: dict[str, bool] = {}
+def tool_results(records: list[dict[str, Any]]) -> dict[str, str]:
+    results: dict[str, str] = {}
     for record in records:
         if record.get("type") != "response_item":
             continue
@@ -758,28 +928,9 @@ def confirmed_tool_results(records: list[dict[str, Any]]) -> dict[str, bool]:
         if not call_id:
             continue
         body, _ = render_value(payload.get("output", ""))
-        status, _ = parse_result_status(body)
-        if status != "failure":
-            confirmed[call_id] = True
-        else:
-            confirmed.setdefault(call_id, False)
-    return confirmed
-
-
-def file_read_event(paths: list[str], timestamp: str) -> dict[str, Any]:
-    if len(paths) == 1:
-        label = "FILE READ"
-        body = paths[0]
-    else:
-        label = "FILES READ"
-        body = "\n".join(f"- {path}" for path in paths)
-    return {
-        "timestamp": timestamp,
-        "label": label,
-        "attrs": {},
-        "body": body,
-        "kind": "file_read_marker",
-    }
+        status = read_result_status(body)
+        results[call_id] = status if results.get(call_id, status) == status else "unknown"
+    return results
 
 
 def message_body(
@@ -788,6 +939,8 @@ def message_body(
     omit_injected_user_parts: bool = False,
 ) -> tuple[str, int, int]:
     content = payload.get("content")
+    if omit_injected_user_parts and isinstance(content, str):
+        content = [{"text": content}]
     if not isinstance(content, list):
         text, removed = render_value(content if content is not None else "")
         return text, removed, 0
@@ -797,6 +950,9 @@ def message_body(
     injected_removed = 0
     for item in content:
         if isinstance(item, dict):
+            if item.get("type") in ("reasoning", "thinking", "redacted_thinking", "system", "developer"):
+                injected_removed += 1
+                continue
             if is_binary_node(item):
                 text, count = render_value(item)
                 parts.append(text)
@@ -806,9 +962,12 @@ def message_body(
             if not isinstance(text_value, str):
                 text_value = item.get("output_text")
             if isinstance(text_value, str):
-                if omit_injected_user_parts and text_value.lstrip().startswith(INJECTED_USER_PART_PREFIXES):
-                    injected_removed += 1
-                    continue
+                if omit_injected_user_parts:
+                    cleaned = clean_user(text_value)
+                    injected_removed += int(cleaned != text_value)
+                    if not cleaned.strip():
+                        continue
+                    text_value = cleaned
                 parts.append(text_value)
                 continue
         text, count = render_value(item)
@@ -1061,6 +1220,12 @@ def response_event(
 
 def technical_event(record: dict[str, Any], *, full: bool) -> dict[str, Any] | None:
     payload = record.get("payload")
+    if record.get("type") == "compacted":
+        # Never copy replacement_history, which can include private context.
+        summary = payload.get("message") if isinstance(payload, dict) else None
+        payload = {"type": "context_compacted"}
+    else:
+        summary = None
     if not isinstance(payload, dict):
         return None
     kind = str(payload.get("type") or "")
@@ -1073,6 +1238,8 @@ def technical_event(record: dict[str, Any], *, full: bool) -> dict[str, Any] | N
         return None
     selected = {key: payload[key] for key in fields if payload.get(key) is not None}
     body = json.dumps(selected, ensure_ascii=False, indent=2, sort_keys=True) if selected else ""
+    if isinstance(summary, str) and summary.strip():
+        body = summary.strip()
     attrs: dict[str, Any] = {}
     if full:
         if record.get("_source_rollout"):
@@ -1081,7 +1248,7 @@ def technical_event(record: dict[str, Any], *, full: bool) -> dict[str, Any] | N
             attrs["source_line"] = record["_source_line"]
     return {
         "timestamp": str(record.get("timestamp") or ""),
-        "label": f"TECHNICAL EVENT: {kind}" if full else "CONTEXT COMPACTED",
+        "label": "CONTEXT COMPACTED: SUMMARY" if summary and body else (f"TECHNICAL EVENT: {kind}" if full else "CONTEXT COMPACTED"),
         "attrs": attrs,
         "body": body,
         "dedupe_key": None,
@@ -1107,7 +1274,7 @@ def collect_events(
         event: dict[str, Any] | None = None
         if outer_type == "response_item":
             event = response_event(record, excluded, full=full)
-        elif outer_type == "event_msg":
+        elif outer_type in {"event_msg", "compacted"}:
             event = technical_event(record, full=full)
             if event is None:
                 payload = record.get("payload")
@@ -1136,21 +1303,14 @@ def collect_transcript_events(
     excluded: Counter[str] = Counter()
     included: Counter[str] = Counter()
     seen: set[tuple[str, str]] = set()
-    confirmed_results = confirmed_tool_results(records)
-    pending_paths: list[str] = []
-    pending_keys: set[str] = set()
-    pending_timestamp = ""
+    results = tool_results(records)
+    pending = {}
+    patch_results = {p.get("call_id") for r in records if r.get("type") == "event_msg"
+                     and isinstance((p := r.get("payload")),dict) and p.get("type") == "patch_apply_end"
+                     and p.get("call_id") and p.get("changes")}
 
-    def flush_file_reads() -> None:
-        nonlocal pending_timestamp
-        if not pending_paths:
-            return
-        event = file_read_event(pending_paths.copy(), pending_timestamp)
-        events.append(event)
-        included[event["kind"]] += 1
-        pending_paths.clear()
-        pending_keys.clear()
-        pending_timestamp = ""
+    def flush_activity():
+        emit_activity(events, included, pending)
 
     for record in records:
         outer_type = record.get("type")
@@ -1161,7 +1321,7 @@ def collect_transcript_events(
                 continue
             kind = str(payload.get("type") or "")
             if record.get("_collapse_replayed_user"):
-                flush_file_reads()
+                flush_activity()
                 events.append(
                     {
                         "timestamp": str(record.get("timestamp") or ""),
@@ -1174,32 +1334,43 @@ def collect_transcript_events(
                 included["rollout_resumed_marker"] += 1
                 excluded["proven_replayed_user_message"] += 1
                 continue
+            stamp = str(record.get("timestamp") or "")
+            if kind == "web_search_call":
+                mark_activity(pending, web_targets(payload), stamp)
+                continue
             if kind in {"custom_tool_call", "function_call"}:
-                call_id = str(payload.get("call_id") or "")
-                argument_key = "input" if kind == "custom_tool_call" else "arguments"
-                body, binary_count = render_value(payload.get(argument_key, ""))
-                if binary_count:
-                    excluded["binary_content_blocks"] += binary_count
-                paths = file_read_paths(kind, payload, body)
-                if paths and confirmed_results.get(call_id, False):
-                    if not pending_timestamp:
-                        pending_timestamp = str(record.get("timestamp") or "")
-                    for path in paths:
-                        key = path.casefold()
-                        if key not in pending_keys:
-                            pending_keys.add(key)
-                            pending_paths.append(path)
-                    included["confirmed_file_read_call"] += 1
-                elif paths:
-                    excluded["unconfirmed_file_read_call"] += 1
-                else:
-                    excluded["non_file_read_tool_call"] += 1
+                name = str(payload.get("name") or "")
+                args = tool_argument_value(kind, payload)
+                if name.endswith("apply_patch") and payload.get("call_id") in patch_results:
+                    continue
+                targets = list(activity_targets(name, args))
+                status = results.get(str(payload.get("call_id") or ""), "attempt")
+                short = name.rsplit(".",1)[-1].rsplit("__",1)[-1]
+                if short in SHELL_TOOLS or short == "exec" or len(targets) > 1:
+                    if status != "attempt":
+                        status = "unknown"
+                if not mark_activity(pending, targets, stamp, status):
+                    excluded["other_tool_call"] += 1
                 continue
             if kind in {"custom_tool_call_output", "function_call_output"}:
                 excluded["tool_result"] += 1
                 continue
             event = response_event(record, excluded, full=False)
-        elif outer_type == "event_msg":
+        elif outer_type in {"event_msg", "compacted"}:
+            payload = record.get("payload") or {}
+            if outer_type == "event_msg" and payload.get("type") == "web_search_end":
+                mark_activity(pending, web_targets(payload), str(record.get("timestamp") or ""))
+                continue
+            if outer_type == "event_msg" and payload.get("type") == "patch_apply_end":
+                labels = {"add": "FILE CREATE", "update": "FILE MODIFY", "delete": "FILE DELETE"}
+                changes = payload.get("changes")
+                if isinstance(changes, dict):
+                    for path, change in changes.items():
+                        if isinstance(change, dict):
+                            label = labels.get(change.get("type"), "FILE WRITE")
+                            status = "success" if payload.get("success") is True else "unknown"
+                            mark_activity(pending, [(label,path)], str(record.get("timestamp") or ""),status)
+                continue
             event = technical_event(record, full=False)
             if event is None:
                 payload = record.get("payload")
@@ -1219,11 +1390,11 @@ def collect_transcript_events(
             continue
         if key is not None:
             seen.add(key)
-        flush_file_reads()
+        flush_activity()
         included[event["kind"]] += 1
         events.append(event)
 
-    flush_file_reads()
+    flush_activity()
     return events, included, excluded
 
 
@@ -1395,10 +1566,10 @@ def build_export_text(
             "Codex conversation recovery transcript",
             f"Thread ID: {thread_id}",
             *coverage_lines,
-            f"Exported: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+            f"Exported: {datetime.now().astimezone().isoformat(timespec='seconds')}",
             "Coverage: user, assistant, and subagent messages; context-compaction markers; "
-            "and confirmed file reads placed where they occurred.",
-            "Repeated chunk reads are collapsed only within the same interval between messages. "
+            "and recognizable file actions, web queries and requested URLs in order.",
+            "Repeated markers may be grouped between messages. "
             "Other tool calls and all tool results are omitted.",
             "System/developer messages, hidden reasoning, injected environment blocks, token telemetry, "
             "unknown internal records, and typed binary content are excluded.",
@@ -1415,7 +1586,7 @@ def build_export_text(
             )
         lines.append("")
         for event in events:
-            lines.append(f"[{event['label']}]")
+            lines.append(f"[{event['label']}]" + clock_label(event.get("timestamp")))
             if event["body"]:
                 lines.append(event["body"])
             lines.append("")
@@ -1434,7 +1605,7 @@ def build_export_text(
         title,
         f"Thread ID: {thread_id}",
         *coverage_lines,
-        f"Exported: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        f"Exported: {datetime.now().astimezone().isoformat(timespec='seconds')}",
         f"Events: {len(events)}",
         f"Coverage: {coverage}",
         "Excluded by deterministic record type: system/developer messages, hidden reasoning, "
@@ -1465,7 +1636,7 @@ def build_export_text(
     for index, event in enumerate(events, start=1):
         header = f"[{index:06d}]"
         if event["timestamp"]:
-            header += f"[{event['timestamp']}]"
+            header += clock_label(event["timestamp"])
         header += f"[{event['label']}]"
         attrs = event["attrs"]
         if attrs:
@@ -1506,10 +1677,168 @@ def cleanup_export(raw_path: str) -> dict[str, Any]:
     return {"ok": True, "deleted": True, "output_path": str(path)}
 
 
+def clean_user(text):
+    text = re.sub(r"(?s)^\s*# AGENTS\.md instructions.*?</INSTRUCTIONS>", "", text)
+    text = re.sub(r"(?s)<(environment_context|recommended_plugins|skill|codex_internal_context|goal_context|subagent_notification|turn_aborted|user_shell_command|external_\w+)\b[^>]*>.*?</\1>", "", text)
+    if text.lstrip().startswith("# AGENTS.md instructions") and "<INSTRUCTIONS>" in text:
+        return ""
+    if text.lstrip().startswith(INJECTED_USER_PART_PREFIXES):
+        # A broken header must not consume an explicit following request.
+        return text.partition("\n")[2].strip() if text.lstrip().startswith("# AGENTS.md instructions") else ""
+    return text
+
+
+def reduce_legacy(records, failures):
+    kept, starts = [], []
+    paged = bool(records and records[0].get("ordinal") is not None)
+    for r in records:
+        p = r.get("payload") or {}
+        kind = r.get("type")
+        if kind == "session_meta" and r.get("_source_line") == 1:
+            paged = paged or p.get("history_mode") == "paginated" or r.get("ordinal") is not None
+        if kind == "event_msg" and p.get("type") == "thread_rolled_back":
+            n = p.get("num_turns")
+            if paged:
+                # Paginated migration already projected the surviving turns.
+                failures.append(candidate_failure(r["_source_rollout"], "unexpected_paged_rollback"))
+            elif type(n) is not int or n < 0 or n > len(starts):
+                failures.append(candidate_failure(r["_source_rollout"], "unknown_rollback_boundary"))
+                kept.clear()
+                starts.clear()
+            elif n:
+                del kept[starts[-n]:]
+                del starts[-n:]
+            continue
+        if kind == "response_item" and not paged and not r.get("_collapse_replayed_user"):
+            meta = p.get("internal_chat_message_metadata_passthrough") or {}
+            if (p.get("type") == "agent_message" or
+                    (p.get("role") == "user" and canonical_replay_body(r)
+                     and not meta.get("realtime_session_end_input"))):
+                starts.append(len(kept))
+        kept.append(r)
+    return kept
+
+
+def ag_sequence(records):
+    # An index alone cannot distinguish a duplicate from a new branch.
+    rows, issues, positions = [], [], {}
+    replacements = 0
+    for i, r in enumerate(records):
+        idx = r.get("step_index")
+        if type(idx) is not int or idx < 0:
+            if not issues or not issues[-1].endswith("missing or invalid index"):
+                issues.append(f"record {i+1}: missing or invalid index")
+        elif idx in positions:
+            at = positions[idx]
+            old = rows[at]
+            following = records[i+1] if i+1 < len(records) else {}
+            def request(item):
+                return extract_antigravity_user_request(str(item.get("content") or ""))[0]
+            if (r.get("type") == old.get("type") == "USER_INPUT"
+                    and r.get("_source_line", i+1) + 1 == following.get("_source_line", i+2)
+                    and not any(x.get("_uncertain") for x in rows[at:])
+                    and request(r) and request(old) and request(r) != request(old)
+                    and any(x.get("type") == "PLANNER_RESPONSE" for x in rows[at+1:])
+                    and following.get("step_index") == idx+1
+                    and following.get("type") == "PLANNER_RESPONSE"
+                    and all(x.get("step_index") == idx+j for j,x in enumerate(rows[at:]))):
+                del rows[at:]
+                positions = {k:v for k,v in positions.items() if v < at}
+                replacements += 1
+            else:
+                issues.append(f"record {i+1}: ambiguous repeated index {idx}, no automatic deletion")
+                for disputed in rows[at:]:
+                    disputed["_uncertain"] = True
+                r["_uncertain"] = True
+        elif rows and type(rows[-1].get("step_index")) is int and idx != rows[-1]["step_index"] + 1:
+            issues.append(f"record {i+1}: discontinuity before index {idx}")
+        elif not rows and idx != 0:
+            issues.append(f"first available index {idx}")
+        if type(idx) is int:
+            positions.setdefault(idx, len(rows))
+        rows.append(r)
+    return rows, list(dict.fromkeys(issues)), replacements
+
+
+def clock_label(value):
+    if not value:
+        return ""
+    raw = str(value)
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if not dt.tzinfo:
+        return f" [{raw} (zone unspecified)]"
+    return " [" + re.sub(r"[.,]\d+(?=Z|[+-]\d\d:?\d\d$)", "", raw) + "]"
+
+
+def integrity(source, branch, material, notes):
+    return dict(source_status=source, branch_status=branch, material_status=material,
+                coverage_notes=list(dict.fromkeys(notes)))
+
+
+def annotate(content, info):
+    title, _, rest = content.partition("\n")
+    header = [title, "Source: {source_status} | Branch: {branch_status} | Material: {material_status}".format(**info)]
+    header.extend("! " + s for s in info["coverage_notes"])
+    if "recovery transcript" in title.lower():
+        header.append("Markers show recognized calls only. Web searches are not page reads. Only utm_* query fields omitted. Links may grant access. "
+                      "ATTEMPT has no verified result. OUTCOME UNKNOWN cannot establish individual effects.")
+    header.append("Historical evidence only. Recheck current agreements and permissions before acting.")
+    return "\n".join(header + [rest])
+
+
+def publish(path, content, temporary):
+    # Persistent names are published only after verification. mkstemp already owns temporary paths.
+    stage = path
+    data = content.encode("utf-8")
+    completed = False
+    if not temporary:
+        fd, name = tempfile.mkstemp(dir=path.parent, suffix=".part")
+        os.close(fd)
+        stage = Path(name)
+    try:
+        with stage.open("wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        if stage.read_bytes() != data:
+            raise OSError("Transcript verification failed")
+        if not temporary:
+            if os.name == "nt":
+                stage.rename(path)  # Windows refuses an existing destination.
+            else:
+                os.link(stage, path)
+        completed = True
+        return len(data)
+    finally:
+        if not temporary or not completed:
+            stage.unlink(missing_ok=True)
+
+
+def material_gaps(events, excluded, full):
+    gaps = []
+    if not events:
+        gaps.append("No supported events in the available sequence.")
+    if full:
+        calls = Counter(e["attrs"].get("call_id") for e in events if e["label"] == "TOOL CALL")
+        results = Counter(e["attrs"].get("call_id") for e in events if e["label"] == "TOOL RESULT")
+        if calls != results or None in calls or any(n > 1 for n in calls.values()):
+            gaps.append("Tool call/result pairing incomplete or unverifiable.")
+    for k, n in excluded.items():
+        if k.startswith(("malformed_", "step_type:", "record:")) or (
+            k.startswith("response_item:") and k not in {"response_item:reasoning", "response_item:encrypted_content"}
+        ):
+            gaps.append(f"Skipped {n} unsupported {k} records.")
+    return gaps
+
+
 def export_thread(args: argparse.Namespace) -> dict[str, Any]:
-    thread_id = args.thread_id or os.environ.get("CODEX_THREAD_ID")
-    if not thread_id:
-        raise RuntimeError("CODEX_THREAD_ID is unavailable; the current Codex thread cannot be identified safely")
+    current = os.environ.get("CODEX_THREAD_ID")
+    thread_id = args.thread_id or current
+    if not thread_id or (current and thread_id != current):
+        raise RuntimeError("Missing or conflicting current Codex thread ID")
 
     explicit_rollout = bool(args.rollout)
     if explicit_rollout:
@@ -1524,8 +1853,19 @@ def export_thread(args: argparse.Namespace) -> dict[str, Any]:
 
     replayed_user_records = proven_rollout_replays(sources)
     records = merge_rollout_records(sources, replayed_user_records)
-    if not records:
-        raise RuntimeError("No readable JSONL records found in the verified rollout set")
+    source_status = "unavailable" if not sources else (
+        "partial" if any(not x["reason"].startswith("pointer_") for x in candidate_failures) else "read")
+    records = reduce_legacy(records, candidate_failures)
+    branch = "single_source" if explicit_rollout else ("unverified" if candidate_failures else "resolved")
+    if branch == "resolved" and sources[0]["records"][0].get("ordinal") is None:
+        branch = "single_legacy_source"
+    notes = [f"{Path(x['path']).name}: {x['reason']}" for x in candidate_failures]
+    if branch == "single_legacy_source":
+        notes.append("Single legacy journal. No independent verification of the UI state.")
+    if explicit_rollout:
+        notes.append("Single selected source. Active thread and inherited history not verified.")
+    if branch == "unverified":
+        notes.append("Branch uncertain. Do not treat disputed turns as current decisions.")
 
     rollout_paths = [Path(source["path"]) for source in sources]
     invalid_line_count = sum(int(source["invalid_line_count"]) for source in sources)
@@ -1539,8 +1879,14 @@ def export_thread(args: argparse.Namespace) -> dict[str, Any]:
         events, included, excluded, pair_complete, missing_parts = collect_call_events(records, extracted_call_id)
     else:
         events, included, excluded = collect_events(records, full=full)
-    if not events:
-        raise RuntimeError("No supported observable work events found in the verified rollout set")
+    gaps = material_gaps(events, excluded, full)
+    if not extracted_call_id and not any(e["kind"] in {"message", "agent_message"} for e in events):
+        gaps.append("No conversation messages available.")
+    if extracted_call_id and not pair_complete:
+        gaps.append("Missing call parts: " + ", ".join(missing_parts))
+    if gaps or candidate_failures:
+        coverage_status = "single_rollout" if explicit_rollout else "partial_thread"
+    info = integrity(source_status, branch, "partial" if gaps or candidate_failures else "supported", notes + gaps)
     message_count = sum(event["kind"] in {"message", "agent_message"} for event in events)
 
     if args.temporary:
@@ -1550,7 +1896,6 @@ def export_thread(args: argparse.Namespace) -> dict[str, Any]:
         out_location = "system_temp"
     else:
         out_dir, out_location = persistent_output_dir(records, args.output_dir)
-    output_path = create_output_path(thread_id, args.temporary, out_dir)
     content = build_export_text(
         thread_id=thread_id,
         rollout_paths=rollout_paths,
@@ -1569,10 +1914,12 @@ def export_thread(args: argparse.Namespace) -> dict[str, Any]:
         pair_complete=pair_complete,
         missing_parts=missing_parts,
     )
-    output_path.write_text(content, encoding="utf-8", newline="\n")
-    byte_count = output_path.stat().st_size
+    content = annotate(content, info)
+    output_path = create_output_path(thread_id, args.temporary, out_dir).absolute()
+    byte_count = publish(output_path, content, args.temporary)
     char_count = len(content)
     result = {
+        **info,
         "ok": True,
         "temporary": bool(args.temporary),
         "export_kind": "call_details" if extracted_call_id else ("full" if full else "transcript"),
@@ -1602,7 +1949,7 @@ def export_thread(args: argparse.Namespace) -> dict[str, Any]:
                 "This export intentionally covers one explicitly selected rollout, not the complete thread."
                 if coverage_status == "single_rollout"
                 else (
-                    "The recovery transcript preserves messages and confirmed file-read markers in their "
+                    "The recovery transcript preserves messages and source/action markers in their "
                     "chronological positions. Other tool calls and all tool results are omitted; request a full "
                     "technical export when those details are required."
                     if not full
@@ -1612,6 +1959,8 @@ def export_thread(args: argparse.Namespace) -> dict[str, Any]:
             )
         ),
     }
+    if info["coverage_notes"]:
+        result["coverage_warning"] = " ".join(info["coverage_notes"])
     if extracted_call_id:
         result["pair_complete"] = pair_complete
         result["missing_parts"] = missing_parts
@@ -1652,9 +2001,10 @@ def extract_antigravity_user_request(text: str) -> tuple[str, str | None]:
     if summary_match:
         context_summary = summary_match.group(1).strip()
 
-    req_match = re.search(r"<USER_REQUEST>(.*?)</USER_REQUEST>", text, re.DOTALL)
-    if req_match:
-        return req_match.group(1).strip(), context_summary
+    requests = re.findall(r"<USER_REQUEST>(.*?)</USER_REQUEST>", text, re.DOTALL)
+    if requests:
+        # Outside explicit request envelopes the host may include private context.
+        return "\n\n".join(clean_user(x).strip() for x in requests), context_summary
 
     cleaned = text
     if summary_match:
@@ -1666,6 +2016,9 @@ def extract_antigravity_user_request(text: str) -> tuple[str, str | None]:
         "SUBAGENT_NOTIFICATION",
         "identity",
         "user_rules",
+        "system_instructions",
+        "developer_instructions",
+        "system_prompt",
         "skills",
         "subagents",
         "artifacts",
@@ -1674,103 +2027,40 @@ def extract_antigravity_user_request(text: str) -> tuple[str, str | None]:
     for tag in strip_tags:
         cleaned = re.sub(rf"<{tag}>.*?</{tag}>", "", cleaned, flags=re.DOTALL)
     cleaned = re.sub(r"<RULE\[.*?\]>.*?</RULE\[.*?\]>", "", cleaned, flags=re.DOTALL)
+    cleaned = re.sub(r"</?USER_REQUEST>", "", cleaned)
+    cleaned = clean_user(cleaned)
     return cleaned.strip(), context_summary
 
 
 def collect_antigravity_events(
     records: list[dict[str, Any]],
     *,
-    with_thinking: bool,
     full: bool,
 ) -> tuple[list[dict[str, Any]], Counter[str], Counter[str]]:
     events: list[dict[str, Any]] = []
     included: Counter[str] = Counter()
     excluded: Counter[str] = Counter()
 
-    pending_file_reads: list[str] = []
-    pending_url_reads: list[str] = []
+    pending = {}
 
-    def flush_reads() -> None:
-        if pending_file_reads:
-            seen: set[str] = set()
-            unique_paths: list[str] = []
-            for p in pending_file_reads:
-                norm = normalize_path_literal(p)
-                if norm not in seen:
-                    seen.add(norm)
-                    unique_paths.append(norm)
-            if len(unique_paths) == 1:
-                events.append({"label": "FILE READ", "body": unique_paths[0], "timestamp": None, "attrs": {}})
-            else:
-                events.append({"label": "FILES READ", "body": "\n".join(f"- {p}" for p in unique_paths), "timestamp": None, "attrs": {}})
-            included["file_read_marker"] += len(unique_paths)
-            pending_file_reads.clear()
-
-        if pending_url_reads:
-            seen_u: set[str] = set()
-            unique_urls: list[str] = []
-            for u in pending_url_reads:
-                u_str = u.strip().strip("\"'")
-                if u_str not in seen_u:
-                    seen_u.add(u_str)
-                    unique_urls.append(u_str)
-            if len(unique_urls) == 1:
-                events.append({"label": "URL READ", "body": unique_urls[0], "timestamp": None, "attrs": {}})
-            else:
-                events.append({"label": "URLS READ", "body": "\n".join(f"- {u}" for u in unique_urls), "timestamp": None, "attrs": {}})
-            included["url_read_marker"] += len(unique_urls)
-            pending_url_reads.clear()
+    def flush_reads():
+        emit_activity(events, included, pending)
 
     for data in records:
         step_idx = data.get("step_index")
         step_type = str(data.get("type") or "")
         created_at = str(data.get("created_at") or "")
 
-        if full:
-            if step_type == "USER_INPUT":
-                raw = str(data.get("content") or "")
-                _, summary = extract_antigravity_user_request(raw)
-                if summary:
-                    events.append({"label": "CONTEXT COMPACTED: SUMMARY", "body": summary, "timestamp": created_at, "attrs": {"step": step_idx}})
-                    included["context_compacted"] += 1
-                events.append({"label": "USER MESSAGE", "body": raw, "timestamp": created_at, "attrs": {"step": step_idx}})
-                included["user_message"] += 1
-            elif step_type == "PLANNER_RESPONSE":
-                if data.get("thinking"):
-                    events.append({"label": "THINKING", "body": str(data["thinking"]), "timestamp": created_at, "attrs": {"step": step_idx}})
-                    included["thinking"] += 1
-                for tc in data.get("tool_calls", []):
-                    tc_name = tc.get("name")
-                    events.append({
-                        "label": f"TOOL CALL: {tc_name}",
-                        "body": json.dumps(tc.get("args", {}), ensure_ascii=False, indent=2),
-                        "timestamp": created_at,
-                        "attrs": {"step": step_idx},
-                    })
-                    included[f"tool_call:{tc_name}"] += 1
-                if data.get("content"):
-                    events.append({"label": "ASSISTANT MESSAGE", "body": str(data["content"]), "timestamp": created_at, "attrs": {"step": step_idx}})
-                    included["assistant_message"] += 1
-            elif step_type == "GENERIC":
-                events.append({"label": "TOOL RESULT", "body": str(data.get("content") or ""), "timestamp": created_at, "attrs": {"step": step_idx}})
-                included["tool_result"] += 1
-            elif step_type == "SYSTEM_MESSAGE":
-                events.append({"label": "SYSTEM MESSAGE", "body": str(data.get("content") or ""), "timestamp": created_at, "attrs": {"step": step_idx}})
-                included["system_message"] += 1
-            elif step_type == "ERROR_MESSAGE":
-                events.append({"label": "ERROR MESSAGE", "body": str(data.get("error") or ""), "timestamp": created_at, "attrs": {"step": step_idx}})
-                included["error_message"] += 1
-            else:
-                excluded[f"step_type:{step_type}"] += 1
-            continue
-
-        # Default Recovery Transcript mode
+        if data.get("_uncertain"):
+            flush_reads()
+            events.append(dict(label="DISPUTED STEP", body=f"Index {step_idx}. Do not rely on this step as current.",
+                               timestamp=created_at, attrs={}))
         if step_type == "USER_INPUT":
             flush_reads()
             raw = str(data.get("content") or "")
             clean_req, summary = extract_antigravity_user_request(raw)
-            if summary:
-                events.append({"label": "CONTEXT COMPACTED: SUMMARY", "body": summary, "timestamp": created_at, "attrs": {}})
+            if summary is not None:
+                events.append({"label": "CONTEXT COMPACTED: SUMMARY" if summary else "CONTEXT COMPACTED", "body": summary, "timestamp": created_at, "attrs": {}})
                 included["context_compacted"] += 1
             if clean_req:
                 events.append({"label": "USER MESSAGE", "body": clean_req, "timestamp": created_at, "attrs": {}})
@@ -1779,41 +2069,39 @@ def collect_antigravity_events(
                 excluded["empty_user_message"] += 1
 
         elif step_type == "PLANNER_RESPONSE":
-            for tc in data.get("tool_calls", []):
+            for tc in data.get("tool_calls") or []:
+                if not isinstance(tc, dict):
+                    excluded["malformed_tool_call"] += 1
+                    continue
                 name = tc.get("name")
                 args = tc.get("args", {})
+                if full:
+                    body, _ = render_value(args)
+                    events.append(dict(label="TOOL CALL", body=body, timestamp=created_at,
+                                       attrs={"step": step_idx, "name": name, "call_id": tc.get("id")}))
+                    included["tool_call"] += 1
+                    continue
                 if isinstance(args, str):
-                    try:
-                        args = json.loads(args)
-                    except Exception:
-                        pass
-                if name == "view_file":
-                    p = args.get("AbsolutePath") or args.get("path")
-                    if p:
-                        pending_file_reads.append(str(p))
-                elif name == "read_url_content":
-                    u = args.get("Url") or args.get("url")
-                    if u:
-                        pending_url_reads.append(str(u))
-                else:
+                    args = parse_json_string(args) or args
+                if not mark_activity(pending, activity_targets(name, args), created_at):
                     excluded[f"tool_call:{name}"] += 1
-
-            if with_thinking and data.get("thinking"):
-                flush_reads()
-                events.append({"label": "THINKING", "body": str(data["thinking"]).strip(), "timestamp": created_at, "attrs": {}})
-                included["thinking"] += 1
 
             if data.get("content") and str(data["content"]).strip():
                 flush_reads()
-                events.append({"label": "ASSISTANT MESSAGE", "body": str(data["content"]).strip(), "timestamp": created_at, "attrs": {}})
+                events.append({"label": "ASSISTANT MESSAGE", "body": render_value(data["content"])[0].strip(), "timestamp": created_at, "attrs": {}})
                 included["assistant_message"] += 1
 
+        elif full and step_type in {"GENERIC", "ERROR_MESSAGE"}:
+            body, _ = render_value(data.get("error") or data.get("content") or "")
+            events.append(dict(label="TOOL RESULT", body=body, timestamp=created_at,
+                               attrs={"step": step_idx, "call_id": data.get("call_id")}))
+            included["tool_result"] += 1
         elif step_type == "SYSTEM_MESSAGE":
             content = str(data.get("content") or "")
             match = re.search(r"sender=([^\s]+)", content)
             if match:
                 sender = match.group(1)
-                if "/task-" in sender or sender.lower() == "system":
+                if "/task-" in sender or sender.lower() in {"system", "developer"} or "content=" not in content:
                     excluded["system_message_noise"] += 1
                 else:
                     flush_reads()
@@ -1824,7 +2112,8 @@ def collect_antigravity_events(
             else:
                 excluded["system_message_noise"] += 1
         else:
-            excluded[f"step_type:{step_type}"] += 1
+            if step_type not in {"GENERIC", "ERROR_MESSAGE", "THINKING", "SYSTEM_MESSAGE"}:
+                excluded[f"step_type:{step_type}"] += 1
 
     flush_reads()
     return events, included, excluded
@@ -1833,14 +2122,14 @@ def collect_antigravity_events(
 def build_antigravity_export_text(
     conv_id: str,
     log_path: Path,
+    coverage_status: str,
     events: list[dict[str, Any]],
     included: Counter[str],
     excluded: Counter[str],
     *,
-    with_thinking: bool,
     full: bool,
 ) -> str:
-    timestamp_now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    timestamp_now = datetime.now().astimezone().isoformat(timespec="seconds")
     message_count = sum(1 for ev in events if "MESSAGE" in ev["label"])
 
     first_ts = next((ev["timestamp"] for ev in events if ev.get("timestamp")), None)
@@ -1850,7 +2139,7 @@ def build_antigravity_export_text(
     lines = [
         title,
         f"Conversation ID: {conv_id}",
-        "Coverage status: complete_conversation",
+        f"Coverage status: {coverage_status}",
         f"Messages: {message_count}",
         f"First event timestamp: {first_ts or 'unavailable'}",
         f"Last event timestamp: {last_ts or 'unavailable'}",
@@ -1860,9 +2149,8 @@ def build_antigravity_export_text(
     if not full:
         lines.extend([
             "Coverage: user, assistant, and subagent messages; context-compaction markers; "
-            "and confirmed file/URL reads placed where they occurred.",
-            f"Thinking reasoning blocks: {'included' if with_thinking else 'omitted'}.",
-            "Repeated chunk reads are collapsed only within the same interval between messages. "
+            "and file actions, web queries and URL attempts without verified outcomes.",
+            "Repeated markers may be grouped between messages. "
             "Other tool calls and raw tool outputs are omitted.",
             "System messages, task manager notifications, and IDE UI metadata blocks are excluded.",
             "No model-based summarization, relevance filtering, or semantic rewriting was applied.",
@@ -1870,21 +2158,20 @@ def build_antigravity_export_text(
             "",
         ])
         for ev in events:
-            lines.append(f"[{ev['label']}]")
+            lines.append(f"[{ev['label']}]" + clock_label(ev.get("timestamp")))
             if ev.get("body"):
                 lines.append(ev["body"])
             lines.append("")
     else:
         lines.extend([
             f"Events: {len(events)}",
-            "Coverage: user and assistant messages, model thinking, all tool calls, raw tool results, "
-            "subagent messages, and system notifications.",
+            "Coverage: supported user and assistant messages, tool calls and recorded results. Internal instructions and reasoning excluded.",
             f"Included event counts: {json.dumps(dict(included), ensure_ascii=False, sort_keys=True)}",
             f"Excluded event counts: {json.dumps(dict(excluded), ensure_ascii=False, sort_keys=True)}",
             "",
         ])
         for idx, ev in enumerate(events, start=1):
-            ts = f"[{ev['timestamp']}]" if ev.get("timestamp") else ""
+            ts = clock_label(ev.get("timestamp"))
             header = f"[{idx:06d}]{ts}[{ev['label']}]"
             attrs = ev.get("attrs", {})
             if attrs:
@@ -1924,20 +2211,44 @@ def create_antigravity_output_path(conv_id: str, temporary: bool, output_dir: Pa
 
 def export_antigravity_conversation(args: argparse.Namespace) -> dict[str, Any]:
     conv_id = antigravity_conversation_id(args)
-    if not conv_id:
+    if (not conv_id or not re.fullmatch(r"[\w-]+", conv_id)
+            or os.environ.get("ANTIGRAVITY_CONVERSATION_ID", conv_id) != conv_id):
         raise RuntimeError("ANTIGRAVITY_CONVERSATION_ID is unavailable; the current Antigravity conversation cannot be identified safely")
 
     log_path, _ = discover_antigravity_log(conv_id)
-    records, invalid_line_count = read_jsonl(log_path)
+    fallback = None
+    try:
+        records, invalid_line_count = read_jsonl(log_path)
+    except OSError:
+        records, invalid_line_count = [], 0
+    if not records and log_path.name == "transcript_full.jsonl":
+        fallback = f"No readable records in transcript_full.jsonl ({invalid_line_count} invalid). Using transcript.jsonl."
+        log_path = log_path.with_name("transcript.jsonl")
+        records, invalid_line_count = read_jsonl(log_path)
     if not records:
         raise RuntimeError(f"No readable JSONL records found in Antigravity log: {log_path}")
 
     full = bool(args.full)
-    with_thinking = bool(args.with_thinking)
-    events, included, excluded = collect_antigravity_events(records, with_thinking=with_thinking, full=full)
-    if not events:
-        raise RuntimeError("No supported observable conversation events found in the Antigravity log")
+    records, issues, changes = ag_sequence(records)
 
+    events, included, excluded = collect_antigravity_events(records, full=full)
+    gaps = material_gaps(events, excluded, full)
+    if fallback:
+        gaps.append(fallback)
+    if full and log_path.name != "transcript_full.jsonl":
+        gaps.append("Only transcript.jsonl available. Technical detail may be missing.")
+    if not any("MESSAGE" in e["label"] for e in events):
+        gaps.append("No conversation messages available.")
+    notes = ["Recorded sequence only. An undo without a new message may leave the log unchanged. UI state not verified."]
+    if changes:
+        notes.append(f"Inferred replacement tails from user/response restarts: {changes}.")
+    if invalid_line_count:
+        notes.append(f"Skipped invalid records: {invalid_line_count}.")
+    if issues or invalid_line_count:
+        notes.append("Ambiguous sequence. Earlier decisions may be superseded. Verify before use.")
+    info = integrity("partial" if invalid_line_count or fallback else "read",
+                     "unverified" if issues or invalid_line_count else ("inferred" if changes else "recorded_only"),
+                     "partial" if gaps or issues or invalid_line_count else "supported", notes + issues + gaps)
     message_count = sum(1 for ev in events if "MESSAGE" in ev["label"])
     first_ts = next((ev["timestamp"] for ev in events if ev.get("timestamp")), None)
     last_ts = next((ev["timestamp"] for ev in reversed(events) if ev.get("timestamp")), None)
@@ -1950,29 +2261,31 @@ def export_antigravity_conversation(args: argparse.Namespace) -> dict[str, Any]:
     else:
         out_dir, out_location = antigravity_persistent_output_dir(args.output_dir)
 
-    output_path = create_antigravity_output_path(conv_id, args.temporary, out_dir)
+    coverage_status = "partial_conversation" if invalid_line_count or gaps or issues else "complete_conversation"
     content = build_antigravity_export_text(
+        coverage_status=coverage_status,
         conv_id=conv_id,
         log_path=log_path,
         events=events,
         included=included,
         excluded=excluded,
-        with_thinking=with_thinking,
         full=full,
     )
-    output_path.write_text(content, encoding="utf-8", newline="\n")
-    byte_count = output_path.stat().st_size
+    content = annotate(content, info)
+    output_path = create_antigravity_output_path(conv_id, args.temporary, out_dir).absolute()
+    byte_count = publish(output_path, content, args.temporary)
     char_count = len(content)
 
-    export_kind = "full" if full else ("transcript_with_thinking" if with_thinking else "transcript")
+    export_kind = "full" if full else "transcript"
     return {
         "ok": True,
+        **info,
         "host": "antigravity",
         "temporary": bool(args.temporary),
         "export_kind": export_kind,
         "thread_id": conv_id,
         "conversation_id": conv_id,
-        "coverage_status": "complete_conversation",
+        "coverage_status": coverage_status,
         "log_path": str(log_path),
         "first_event_timestamp": first_ts,
         "last_event_timestamp": last_ts,
@@ -1986,28 +2299,27 @@ def export_antigravity_conversation(args: argparse.Namespace) -> dict[str, Any]:
         "byte_count": byte_count,
         "character_count": char_count,
         "estimated_token_count": math.ceil(char_count / 4),
-        "coverage_warning": (
-            "The recovery transcript preserves user, assistant, and subagent messages, context-compaction markers, "
-            "and confirmed file/URL reads in chronological order. Other tool calls and raw tool outputs are omitted; "
-            "request a full technical export when those details are required."
-            if not full
-            else "The full technical export preserves user and assistant messages, model thinking, all tool calls, "
-            "raw tool results, subagent messages, and system notifications from the verified log."
-        ),
+        "coverage_warning": " ".join(info["coverage_notes"]),
     }
 
 
 def detect_host(args: argparse.Namespace) -> str:
     if args.rollout:
+        if os.environ.get("ANTIGRAVITY_CONVERSATION_ID") or os.environ.get("ANTIGRAVITY_AGENT"):
+            raise RuntimeError("Explicit rollouts require a Codex host")
         return "codex"
+    if os.environ.get("ANTIGRAVITY_CONVERSATION_ID"):
+        return "antigravity"
+    if os.environ.get("CODEX_THREAD_ID") and not os.environ.get("ANTIGRAVITY_AGENT"):
+        return "codex"
+    if os.environ.get("ANTIGRAVITY_AGENT"):
+        return "antigravity"
     if args.thread_id:
+        if not re.fullmatch(r"[\w-]+", args.thread_id):
+            raise ValueError("Invalid conversation ID")
         conv_dir = antigravity_app_data_dir() / "brain" / args.thread_id / ".system_generated" / "logs"
         if conv_dir.exists():
             return "antigravity"
-        return "codex"
-    if os.environ.get("ANTIGRAVITY_CONVERSATION_ID") or os.environ.get("ANTIGRAVITY_AGENT"):
-        return "antigravity"
-    if os.environ.get("CODEX_THREAD_ID"):
         return "codex"
     return "unknown"
 
@@ -2020,9 +2332,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--temporary", action="store_true", help="Create a managed temporary export.")
     parser.add_argument("--cleanup", metavar="PATH", help="Delete one managed temporary export and exit.")
     parser.add_argument(
-        "--with-thinking",
-        action="store_true",
-        help="Include model thinking blocks in Antigravity recovery transcript (Antigravity only).",
+        "--with-thinking", action="store_true", help=argparse.SUPPRESS
     )
     parser.add_argument(
         "--full",
@@ -2042,7 +2352,9 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     try:
-        if args.cleanup and (args.full or args.extract_call or args.with_thinking):
+        if args.with_thinking:
+            raise RuntimeError("Internal reasoning is excluded from all exports.")
+        if args.cleanup and (args.full or args.extract_call):
             raise RuntimeError("--cleanup cannot be combined with --full, --extract-call, or --with-thinking")
         if args.full and args.extract_call:
             raise RuntimeError("--full cannot be combined with --extract-call")
@@ -2057,8 +2369,6 @@ def main() -> int:
                     raise RuntimeError("--include-archived is supported only for Codex sessions")
                 result = export_antigravity_conversation(args)
             elif host == "codex":
-                if args.with_thinking:
-                    raise RuntimeError("--with-thinking is supported only for Antigravity conversations")
                 result = export_thread(args)
             else:
                 raise RuntimeError(

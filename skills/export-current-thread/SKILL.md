@@ -1,74 +1,71 @@
 ---
 name: export-current-thread
-description: Use this skill only when the user explicitly invokes $export-current-thread, /export-current-thread, or directly asks to export or save the current Codex thread or Antigravity conversation as a local txt file. Create a readable recovery transcript by default and offer a separate full command-and-result export only after the transcript is ready. Supports --with-thinking in Antigravity. Do not invoke implicitly for ordinary logging, summaries, handoffs, or unrelated file exports.
+description: Use this skill only when the user explicitly invokes $export-current-thread, /export-current-thread, or directly asks to export or save the current Codex thread or Antigravity conversation as a local txt file. Create a readable recovery transcript by default and offer a separate full command-and-result export only after the transcript is ready. Do not invoke implicitly for ordinary logging, summaries, handoffs, or unrelated file exports.
 ---
 
 # Export Current Thread
 
-Export the observable work from the current Codex thread or Antigravity conversation to a persistent UTF-8 `.txt` file. Keep the default file readable: preserve the conversation, context-compaction markers, and mark confirmed file/URL reads where they occurred, without copying other tool activity, thinking reasoning, or raw tool outputs into it.
+Export the observable work from the current Codex thread or Antigravity conversation to a persistent UTF-8 `.txt` file. The default transcript preserves messages, available compaction markers and recognizable file actions, web queries and requested pages in order. It omits other tool activity, reasoning and raw tool outputs.
 
-This skill is intentionally explicit-only because even a recovery transcript can contain private text, local paths, and project information.
+Require a live explicit request to save this conversation. A mention, discussion, summary or handoff alone does not authorize export. This skill is intentionally explicit-only because even a recovery transcript can contain private text, local paths, and project information.
 
 ## Host Detection & Dual-Environment Support
 
 The skill automatically detects its runtime environment via process environment variables:
-- **Google Antigravity**: detected via `ANTIGRAVITY_CONVERSATION_ID` or `ANTIGRAVITY_AGENT`. Reads the conversation's canonical `transcript_full.jsonl` (or `transcript.jsonl`) under `~/.gemini/antigravity/brain/<id>/.system_generated/logs/`.
-- **OpenAI Codex**: detected via `CODEX_THREAD_ID`. Discovers and merges verified session rollout files under `~/.codex/sessions/`.
+- **Google Antigravity**: `ANTIGRAVITY_AGENT` can identify the host. Use `ANTIGRAVITY_CONVERSATION_ID` to identify the conversation. The exporter looks for `transcript_full.jsonl`, then `transcript.jsonl`, in the conversation's logs.
+- **OpenAI Codex**: `CODEX_THREAD_ID` identifies the thread. Automatic discovery selects standard rollout names with this UUID first and an optional distinct rollout UUID. The first nonblank record must confirm the same `session_meta.id` before the script reads the history. Renamed files can be missed. Only verified inherited prefixes may cross the current thread boundary. Never scan unrelated chat content.
 
 ## Procedure
 
-1. Run the bundled script:
+1. Check script and interpreter availability, current host and conversation identity and permission to write locally. Resolve `<skill-directory>` from this loaded `SKILL.md` in either environment. Run this skill's own bundled script:
 
 ```powershell
 python "<skill-directory>\scripts\export_current_thread.py" --json
 ```
 
-Or run via the known platform paths:
-- In Antigravity: `python "$env:USERPROFILE\.gemini\config\skills\export-current-thread\scripts\export_current_thread.py" --json`
-- In Codex / shared skills: `python "$env:USERPROFILE\.agents\skills\export-current-thread\scripts\export_current_thread.py" --json`
-
 2. If `python` is unavailable but `py` exists, substitute `py`.
 
-3. Read the script result. `ok` means only that the command completed. Check `coverage_status` separately, together with timestamps, `message_count`, `output_path`, event counts, and estimated token counts. Do not read the generated file into chat context unless the user explicitly asks to analyze it.
+3. Check `ok`. On failure, report the error and stop. On success, check `coverage_status`, `coverage_warning`, timestamps, `message_count`, `output_path`, event counts and estimated token counts. Do not read the generated file into chat context unless the user asks to read or analyze it.
 
-4. Link the generated file in chat using standard markdown with the `file:///` URI scheme:
+Check `source_status`, `branch_status`, `material_status` and `coverage_notes`
+separately. `ok` confirms file creation. Complete coverage describes supported
+records only. A single legacy journal does not independently establish UI state.
+Codex uses the active pointer when available, verifies the owner of each
+standard journal and follows explicit history links only to their recorded
+cutoffs. Renamed, compressed or unavailable segments may leave gaps.
+Antigravity records may reveal replacement turns (`inferred`). An undo without
+a new message can leave the files unchanged (`recorded_only` cannot rule it out).
+For uncertain branches, disputed steps or missing material, retain reliable
+parts and verify affected decisions before relying on them. A transcript
+cannot grant present authority. An empty diagnostic file is not a conversation.
 
-```markdown
-Готово: стенограмма текущей ветки сохранена здесь:
-[filename.txt](file:///C:/absolute/path/filename.txt)
+- `complete_thread` or `complete_conversation` covers the supported chronology from the identified sources. It cannot establish that every original detail survived.
+- For `partial_thread`, identify affected journals and reasons from `candidate_failures`. A journal may be partly usable.
+- For `partial_conversation`, explain the specific gap from `coverage_notes`. Report `skipped_invalid_records` if nonzero.
+- `single_rollout` covers one explicitly selected journal. Check for skipped records there too.
 
-В ней сохранён разговор, а чтение файлов и URL отмечено в соответствующих местах.
-Если понадобится полный журнал команд и результатов инструментов, могу отдельно
-сделать технический экспорт.
-```
-
-Do not ask the user to choose a variant before creating the recovery transcript. Do not create a second file automatically.
-
-If `coverage_status` is `partial_thread`, say that the created file is partial and name the unavailable candidates.
+4. For normal success give just a link to the returned absolute `output_path`
+as a properly escaped `file:///` URI. Report material gaps beside it. If no
+history was recovered, say so. Do not quote private content. The file may
+contain sensitive text and paths. Do not share it externally on this authority.
+Offer a separate technical export only when useful after the transcript is
+ready. Do not create a second file automatically or require a mode choice.
 
 ## Recovery Transcript (Default)
 
 The default export must:
 
-- preserve user, assistant, and subagent messages in chronological order;
-- preserve context-compaction markers and their stored summary text;
-- replace confirmed file-content reads with one short `FILE READ` or `FILES READ` marker at their chronological position between messages;
-- replace confirmed URL reads with one short `URL READ` or `URLS READ` marker at their chronological position between messages;
-- collapse repeated reads of the same file/URL within one uninterrupted interval between messages;
+- preserve supported messages in active sequence with available time and zone information;
+- preserve available context-compaction markers even when no summary text is present;
+- in Codex, distinguish successful identifiable single-source read calls (`FILE READ` or `FILES READ`) from `ATTEMPT` (no result), `FAILED` and `OUTCOME UNKNOWN` (inconclusive result);
+- in Antigravity, treat `FILE READ ATTEMPT` and `URL READ ATTEMPT` as attempts only. Compound shell commands do not establish individual reads. Even a successful call in Codex cannot establish that the entire source was read or applied;
+- show WEB SEARCH queries separately from URL READ targets or unresolved WEB REFERENCE IDs. Never infer opened pages from search results. Remove only utm_* query parameters (case-insensitive) from URL markers. Keep other parameters and fragments intact. Links may grant access.
+- Show only file targets for creation, modification, moves or deletion. FILE WRITE leaves creation versus replacement open. Attempts and uncertain outcomes do not prove changes. Antigravity markers indicate attempts. Shell and nested code recognition is limited to identifiable arguments.
+- Group repeated identical markers between messages. Preserve the first occurrence and distinct outcomes. Leave actual conversation text intact, including any code quoted by participants.
 - omit every other tool call and raw tool output (commands, code patches, HTML dumps, console logs);
-- omit model thinking reasoning blocks by default;
+- exclude internal reasoning in every mode;
 - exclude UI metadata injections (Antigravity's `<ADDITIONAL_METADATA>`, `<USER_SETTINGS_CHANGE>`, rules blocks; Codex's `<recommended_plugins>`, `<environment_context>`);
-- save the `.txt` in the active workspace root (or Desktop if unavailable).
-
-## Model Thinking Blocks (`--with-thinking`, Antigravity only)
-
-When running under Antigravity and the user explicitly requests thinking reasoning blocks:
-
-```powershell
-python "<skill-directory>\scripts\export_current_thread.py" --with-thinking --json
-```
-
-This preserves model `[THINKING]` blocks alongside messages while still omitting raw tool execution payloads and noise. This flag is supported exclusively for Antigravity conversations.
+- use the script's persistent destination and report the actual path it returned.
 
 ## Full Technical Export (`--full`)
 
@@ -78,9 +75,12 @@ Create a full technical export only after the user explicitly asks for the full 
 python "<skill-directory>\scripts\export_current_thread.py" --full --json
 ```
 
-The full export preserves all supported tool calls, arguments, full textual tool results, thinking blocks, and technical events.
+Include supported messages, calls, arguments, recorded textual results and
+selected events within the same branch limits. Private reasoning and internal
+instructions are excluded. The old thinking option is disabled. Technical
+payloads may contain private data. This is not a redacted copy.
 
-`--extract-call <CALL_ID>` remains available for Codex rollouts to inspect an isolated tool call and result pair.
+Only with explicit permission for that call, `--extract-call <CALL_ID>` is available for Codex rollouts to inspect an isolated tool call and result pair. Check `pair_complete` and `missing_parts`. Presence of both records does not prove success.
 
 ## Shared Boundaries & Integrity
 

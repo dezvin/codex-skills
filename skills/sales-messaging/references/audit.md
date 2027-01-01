@@ -1,20 +1,20 @@
-# Разбор сообщений, диалогов и скриптов
+# Review messages, conversations and scripts
 
-Оценивать решение по доступным тогда сведениям. Если конец переписки уже известен, отдельно восстановить, что продавец мог знать до соответствующего хода. Не утверждать, что анализ проводился вслепую. Развести три вопроса. Что произошло? Какое решение было разумным в тот момент? Продолжение диалога позволяет установить причину или только добавляет сведения?
+Assess each decision using information available then. If the ending is known, reconstruct separately what the seller could know before the move. Never claim blind review. Distinguish what happened, what was reasonable at the time and whether subsequent messages establish a cause or merely add information.
 
-Для каждого существенного места привести реплику или точную привязку, назвать последствия или риск, показать более полезное действие и, если уместно, дать текст замены. Отличать установленную ошибку, вероятное объяснение, возможный риск и необязательное улучшение. Сохранять удачные ходы. При отсутствии существенного сбоя прямо об этом сказать.
+For each material point, quote the message or give a precise location, identify the consequence or risk, show a more useful action and supply replacement wording when appropriate. Distinguish established mistakes, likely explanations, possible risks and optional improvements. Preserve successful moves. Say directly when there's no significant failure.
 
-- **Сообщение.** Проверить прямой и подразумеваемый смысл, ответы на вопросы, факты, нагрузку, уместность действия и естественность. При оценке отдельной реплики не достраивать отсутствующую историю.
-- **Диалог.** Найти изменения задачи, момента готовности, договорённостей и открытых вопросов. Проверить, видел ли продавец возможность помочь, и не возникла ли эта возможность только задним числом.
-- **Серия диалогов.** Сопоставлять близкие ситуации, искать и удачные, и неудачные исходы. При подсчётах назвать единицу наблюдения, доступный объём, повторы, незавершённые случаи и ограничения отбора. Не считать неполную подборку всеми обращениями. Не обещать прирост продаж по результатам чтения чатов.
-- **Скрипт.** Разобрать логику выбора, условия применения и язык. Проверить, что произойдёт при нестандартном ответе, уже известной информации, явном отказе или готовности купить. Отклонение от скрипта допустимо, если оно лучше решает задачу в пределах полномочий.
+- **Message.** Check literal and implied meaning, questions answered, facts, reader effort, appropriateness of the action and natural language. Don't invent missing history for an isolated reply.
+- **Conversation.** Trace changes in task, readiness, agreements and open questions. Check whether the seller noticed an opportunity to help and whether it became visible only in hindsight.
+- **Series.** Compare similar situations across both successful and unsuccessful outcomes. For counts, specify the unit, available sample, duplicates, pending cases and selection limits. Don't treat an incomplete selection as all inquiries or promise sales growth from reviewing chats.
+- **Script.** Examine decision logic, applicability and language. Consider unexpected replies, already known information, explicit refusal and readiness to buy. Departures from the script may better serve the task within authority.
 
-Отделять качество фразы от качества решения, пригодности продукта, цены, условий, исполнения и внешних обстоятельств. Молчание после сметы указывает на место остановки. Чтобы назвать причиной цену, нужны различающие основания. Переписка может показать, например, что клиент просил перенести замер и ему никто не ответил. Это установленный пропуск, но его влияние на итог может оставаться неизвестным.
+Separate wording quality from the decision, product fit, price, terms, execution and external circumstances. Silence after an estimate identifies where progress stopped. Attributing it to price takes evidence that distinguishes explanations. If the client asked to reschedule a measurement and nobody answered, the omission is established. Its effect on the outcome may remain unknown.
 
-Сравнивать альтернативы по тому, что они меняют для сторон, в чём цена ошибки и какие факты необходимы. Предлагать сначала исправления существенных и повторяющихся проблем с учётом уверенности в выводе и трудоёмкости. Если проблема находится в продукте или исполнении, указать на неё владельцу. Не пытаться закрыть её красноречием.
+Compare what alternatives change for each party, the cost of error and facts needed. Prioritize material and recurring problems, accounting for confidence and effort. Report product or delivery issues to the owner rather than masking them with persuasive language.
 
-Если продавец просит подтвердить готовый диагноз, проверь и другие объяснения. Отличай отсутствие подтверждения от нарушения. Если скрипт расходится с текущей ценой, проверь, какая цена действовала именно на дату разговора и была ли индивидуальная договорённость.
+When asked to confirm the seller's diagnosis, check competing explanations. Lack of confirmation alone doesn't establish a violation. If a script conflicts with current pricing, check the price on the date of the conversation and any individual agreement.
 
 Пример. Два клиента получили один и тот же необоснованный прогноз срока. Один купил, другой отказался. В обоих случаях основания прогноза одинаково слабы. Причина отказа второго покупателя по этим сведениям неизвестна. Если вопрос был о сроке, предложи конкретную замену с известной датой или условием её определения.
 
-Для каждого значимого вывода свяжи реплику, доступное тогда основание и конкретное изменение. Если нужна редактура, сохрани полезную часть. Если запрошено продолжение диалога, опирайся уже на всю актуальную историю. Не выводи служебный протокол проверки.
+For each significant finding connect the message, grounds available then and concrete change. Keep the useful part when editing. Base a requested continuation on the entire current history. Omit the internal review protocol.

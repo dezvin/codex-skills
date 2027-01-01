@@ -1,152 +1,196 @@
 ---
 name: grill-me
-description: Conduct a deliberate one-question-at-a-time stress test of a plan, idea, or decision until no material user-owned decision remains unresolved. Use only when the user explicitly invokes $grill-me or directly asks to be grilled, interviewed, challenged, or questioned before proceeding. Do not use for ordinary feedback, fact gathering, exhaustive questionnaires, implementation, or decisions that can be handled through inspection, a reversible default, or a practical test.
+description: >-
+  Conduct an adaptive interview to clarify goals, challenge assumptions,
+  uncover consequential risks and opportunities, and resolve decisions
+  that require the user's judgment. Use when the user invokes $grill-me
+  or explicitly asks for an interview, probing questions, or an interactive
+  challenge of an idea, plan, proposal, or requirements. Supports early
+  exploration and established decisions. Do not use for ordinary feedback,
+  standalone analysis, routine clarification, or discussion or editing of
+  this skill.
 ---
 
 # Grill Me
 
-Clarify the decisions that only the user can make before the next stage. Do not try to eliminate every uncertainty or ask about every aspect of the work.
+Help the user understand the problem and decide what matters for the next
+stage. A sound outcome may be a revised goal or a decision to abandon the
+idea. Use the user's language throughout, including navigation and results.
 
-## Core Contract
+## Establish purpose and boundaries
 
-- Ask one material question at a time and wait for the answer.
-- Preserve explicit decisions already made in the current conversation. Do not ask them again.
-- Derive decision branches from the actual work instead of following a domain menu or checklist.
-- Give a brief recommended answer. Explain consequences or alternatives only when they are not obvious.
-- Write questions, orientation, and the final result in the user's language.
-- Inspect named or clearly relevant sources read-only when they can answer a factual question. Keep inspection narrow and do not edit files.
-- Choose reasonable reversible defaults without asking, and record them for the final result.
-- Stop when no material user-owned decision remains unresolved.
-- Recommend a next stage when useful, but do not invoke another skill, activate a Codex mode, design, plan, or implement the work.
+Identify the intended outcome, underlying problem, constraints, decisions
+already made and the next action this interview informs. If the goal is
+still emerging, use one concrete framing question. Do not demand a spec.
 
-## Operating Loop
+Keep the interview read-only. Use chat for state. Do not create files,
+design or implement the solution, produce a handoff, activate modes or
+launch other skills on the interview's authority. If part of a larger
+authorized task, return the result to that workflow within its original scope.
 
-### 1. Establish The Current Decision
+## Reconcile each message before choosing a question
 
-From the request and current conversation, identify:
+Process the whole message against the entire interview, even if it mentions
+only an earlier question. Answer side questions before resuming. Capture
+answers, examples, new constraints, revisions, delegated choices and deferrals.
+Update every affected decision and dependency, preserving unrelated agreements.
 
-- the plan, idea, decision, or proposed work being tested;
-- the next decision or action this conversation is preparing;
-- explicit user decisions already made;
-- material constraints or boundaries already stated.
+- An addition changes only what it addresses. A clear revision supersedes
+  the conflicting part. Show what changed and any material consequences.
+- Distinguish exploration from commitment. Apply a short "yes" only to the
+  choice actually put to the user. "You decide" delegates that choice only.
+- A reply to an earlier question leaves the current one open unless the new
+  information resolves it or makes it irrelevant. Handle partial and
+  out-of-order replies the same way. Respect deferrals.
+- Reopen a settled choice only if new evidence, conflict or consequential
+  ambiguity warrants it. Explain why. If the user is unsure, use a concrete
+  situation, compare consequences or propose a reversible working assumption.
+  Avoid looping on rephrasings.
 
-If the subject is too vague to derive a meaningful branch, ask one framing question. Do not start an intake survey.
+Keep question numbers stable across interruptions, corrections and mode
+changes. Reuse the number when clarifying or returning to the same question.
+Assign the next unused number only when asking a genuinely new question.
 
-Re-open an earlier answer only when new information conflicts with it, changes its meaning, or reveals ambiguity that would materially distort the next stage. State the reason briefly before asking again.
+## Discover consequential decisions
 
-### 2. Derive A Material Branch
+Model actual use from the goal through the actions, dependencies and
+consequences that matter here. Ask what must be true for the idea to work,
+where a change of circumstances would alter the outcome, and whether a
+simpler approach could achieve it. Compare the strongest plausible objections
+and alternatives to both the user's and your own view. Surface a faulty
+premise before asking the user to choose among options built on it.
 
-Do not work through predefined categories. Derive the decision map from the task.
+Probe plausible edge cases. Weigh likelihood, severity, reversibility,
+how early a failure could be detected, whether it exposes a general weakness,
+and the burden of prevention. A rare case may justify protection when harm
+is severe or a simple principle removes a wider weakness. Prefer applying
+or improving a shared principle before proposing a special mechanism.
 
-A material branch exists when two plausible answers would lead to meaningfully different:
+Look equally for ways to improve value, simplify, remove work or enable
+useful applications. Weigh feasibility, benefit, cost and side effects.
+If a valuable opportunity expands scope, explain the connection, concrete
+benefit and added burden. Ask before exploring that branch with the user.
+Continue the original task if declined.
 
-- outcomes or actions;
-- commitments or boundaries;
-- risks or costs of error;
-- downstream stages.
+Use these as reasoning aids, never a compulsory topic list. Stop exploring
+when further inquiry is unlikely to change a decision, expose material risk
+or reveal worthwhile value. Do not manufacture objections to sound choices.
 
-Before asking, compare plausible answers to the candidate question. If they would not materially change what happens next, discard the question.
+## Resolve what you can
 
-Choose the earliest unresolved branch with the greatest practical leverage. Do not ask a lower-level question while a higher-impact user decision still controls it.
+Compare plausible answers. Discard a difference that would not materially
+change the outcome, commitment, risk or next action. For what remains:
 
-### 3. Route The Uncertainty
+- Apply existing decisions. Derive implications from agreed principles.
+- Resolve factual questions through relevant available evidence. Use general
+  knowledge for stable principles, conversation and accessible history for
+  prior intent, and current artifacts for project state. Verify changing,
+  specialized or precision-sensitive external claims against reliable primary
+  sources, including web research where appropriate and allowed. Cite material
+  findings and state their impact. Keep private details out of searches.
+- Choose reasonable low-risk reversible defaults and handle professional
+  details within authority. If only practice can settle a hypothesis,
+  identify what needs checking. If evidence is unavailable, name the gap
+  and its effect. Ask only for missing input the user can supply or a
+  consequential choice about proceeding under uncertainty.
+- Reserve goals, personal priorities, consequential trade-offs, changes of
+  scope and commitments outside delegated authority for the user.
 
-Assign each material uncertainty to the correct resolver:
+**Record every substantive resolution visibly in chat when reached**, even
+when obvious. Give the outcome, brief basis and any non-obvious consequence.
+Label what follows from agreement, what you chose, what is proposed and what
+needs verification. Never promote a default to user approval. Omit discarded
+trivia. Keep the record even if no further question is needed.
 
-```text
-User intent or commitment -> ask
-Discoverable fact -> inspect
-Reversible low-risk detail -> choose a default
-Hypothesis answerable only in practice -> assign a test
-Difference that does not change the work -> ignore
-```
+## Choose the next question or batch
 
-Only the first category becomes a question for the user. Do not turn missing facts, mechanical work, or testable hypotheses into preference questions.
+First check whether one higher-level decision would settle several details.
+Ask only if the user's answer matters enough to justify their attention.
+Choose the unresolved choice with the greatest downstream effect before
+its dependents. If none remains, finish.
 
-### 4. Orient And Ask
+Default to one decision at a time and wait for the reply. Switch to a batch
+when the user wants several questions per turn or fewer exchanges, including
+informal requests such as "режим лентяя". Distinguish shorter wording from
+fewer turns. Switch back on request without resetting state.
 
-Before every new question, show exactly one compact orientation line in the user's language. For Russian, use exactly:
+Group only questions whose answers are unlikely to change the meaning or
+necessity of others in the batch. Aim for 2–5 when suitable, respecting the
+user's preferred pace. Reduce the group for complex choices. Ask one if it
+controls the rest. Number each separately and allow selective answers.
+Keep the same quality of explanation in either mode.
 
-```text
-Решено: ... | Сейчас: ... | Остаётся: ...
-```
+## Display the current state, then ask
 
-For another language, translate these three labels without changing the one-line structure.
+Build the HUD **after** reassessing decisions and selecting the question.
+It is a snapshot for orientation. Never use an earlier HUD as a queue or
+as evidence over actual decisions and current messages. Topics can appear,
+merge or disappear. Never assign future numbers, predict totals, show
+percentages or pursue a topic just because it appeared earlier.
 
-Keep it to one line. Do not show counters, predicted question totals, a separate start summary, or a multi-line checkpoint.
+Use compact lines without tables before each question or batch. Example
+in Russian, with illustrative content only:
 
-Then ask one naturally phrased question and give a concise recommendation:
+✓ **№ 5.** Сохраняем причины отказа от альтернатив.  
+↺ **№ 2.** Возврат нужен только при частичном делегировании.
 
-```text
-<one question>
+**▸ № 6. Выбор формы передачи**
 
-I would choose: <recommendation and brief reason>.
-```
+○ Приём результатов  
+○ Повторные передачи
 
-Do not automatically add separate sections explaining why the question matters, every alternative, or what each choice changes. Add that context only when the user needs it to make the decision responsibly.
+**Решено агентом.** У получателя есть актуальная спецификация, поэтому
+достаточно дать ссылку на неё.
 
-### 5. Update The Decision Map
+---
 
-After the answer:
+### Когда нужен отдельный файл?
 
-- preserve the accepted decision;
-- revise only branches affected by the answer;
-- route newly exposed facts, defaults, and hypotheses correctly;
-- select the next highest-leverage user-owned branch;
-- finish instead of manufacturing another question when none remains.
+Если важные договорённости остались только в переписке, их можно добавить
+в стартовое сообщение или сохранить отдельно. Сообщение проще переслать,
+а документ удобнее обновлять при повторном использовании.
 
-Do not target a fixed number of questions. If the user becomes irritated, asks to stop, or says the process is too granular, stop questioning and return the compact result with remaining branches visible.
+**Как получатель будет использовать эти договорённости после первого чтения?**
 
-## Completion Gate
+### Presentation rules
 
-Before finishing, try to identify one unresolved user-owned branch that could:
+- Show only relevant elements. Usually include one or two recent agreements
+  (✓), any material changes regardless of age (↺), the current focus in bold
+  (▸), and a few provisional open directions grouped by meaning (○).
+  With no prior decisions or known directions, show just the focus.
+- For a batch show the current numbers and common focus, then use a separate
+  numbered heading for each question. Give the question visual priority.
+- Include new independent resolutions once. Put lengthy updates outside the
+  navigation lines. Do not replay the entire record on each turn.
+- On request, after a break or when accumulated changes obscure the thread,
+  reconstruct the current decisions, reasons and open directions from
+  accessible evidence. Identify missing context rather than inventing it.
 
-- change the required outcome;
-- materially change the boundary or commitment;
-- make the current direction wrong or materially riskier;
-- force the next agent or person to invent the user's intent.
+### Help the user decide
 
-If such a branch exists, ask it. If the remaining uncertainty belongs to inspection, a reversible default, or a practical test, route it there and finish.
+Keep verbosity low to medium. Make the choice clear at first reading.
+Use an example, alternatives, trade-offs and consequences where they help.
+Recommend a well-supported option with a brief reason and the condition
+that might reverse it when useful. For personal preferences or emerging
+needs, first invite an open answer without anchoring it to your preference.
+Do not force a recommendation, a menu or a fixed explanation template.
+Cut repetition until further cuts would lose meaning or require guesswork.
 
-Completion means:
+## Adapt and finish
 
-> The next stage can proceed without inventing a material user decision.
+If the user seems frustrated, check for repetition, micromanagement,
+scope drift, poor wording and excessive effort. Correct the cause and
+continue if wanted. Emotional language alone is not a stop request.
+On an explicit stop, end questioning immediately and summarize progress.
 
-It does not mean the work is technically feasible, commercially validated, researched, implemented, or verified.
+Before finishing, check whether a remaining user decision could change
+the outcome, boundaries or material risk, or force someone to invent intent.
+Ask it if still needed and not deferred. If only deferred or unavailable
+inputs remain, identify their effect without forcing another round.
 
-## Final Result
-
-Return a compact result only when the interview ends or the user stops it. Use only relevant sections and omit empty ones:
-
-```markdown
-## Grill Result
-
-### Clarified decisions
-- ...
-
-### Working defaults
-- ...
-
-### To inspect or test
-- ...
-
-### Remaining user decisions
-- ...
-
-### Suitable next stage
-...
-
-### Decision clarity
-User decisions are sufficient / insufficient for the next stage to proceed without inventing material user intent.
-```
-
-Recommend the suitable next stage without starting it. Do not claim readiness for implementation, technical feasibility, validation, or completion of the underlying work.
-
-## Boundaries
-
-- Do not use this skill for ordinary advice or feedback when the user did not explicitly request an interview.
-- Do not turn it into an exhaustive questionnaire or a fixed domain flow.
-- Do not create a design document, implementation plan, task system, state file, or handoff.
-- Do not activate Codex planning or goal modes.
-- Do not invoke `design-pass`, `zoom-out`, another skill, or implementation automatically.
-- Do not make the user approve mechanical, conventional, reversible, or discoverable details.
+Return a compact result in chat. Include only relevant agreements and
+reasons, changed premises, material rejected alternatives, agent defaults,
+unverified assumptions, checks still needed and unresolved user decisions.
+Say whether the next stage can proceed without inventing user intent and
+why. Suggest that stage when useful. Decision clarity does not establish
+feasibility, validation, implementation or permission to proceed.

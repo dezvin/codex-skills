@@ -15,7 +15,7 @@ python <skill-directory>/scripts/read_posts.py "<url>" ["<url>" ...]
 
 Read the JSON result from stdout. Use successful text as source context. For every downloaded item in `media.images`, open its `local_path` with an available image viewer before interpreting it. Read every attached image from the exact post, including image albums. Do not treat avatars, emoji, reactions, link previews, or video thumbnails as attached images.
 
-For each downloaded video in `media.videos`, use its `local_path`. If asked to save or deliver a file, copy it outside the temporary directory to the requested or normal output location before cleanup, even if you cannot interpret it.
+Use each downloaded video's `local_path` in `media.videos`. Before cleanup, copy any requested images or videos outside Temp to the requested or normal output location, even if unreadable to you. Verify the saved copies and report any failure.
 
 For a post review, include relevant footage, on-screen text and speech using the capabilities actually available in this session. Assess vision and audio independently. Use supported inputs or built-in tools. If a modality is unavailable, state the limitation briefly and continue with what you can read. Do not write analysis scripts, install tools, or send files to external transcription services as a workaround. Never infer unseen footage or unheard speech from a caption, thumbnail or metadata.
 

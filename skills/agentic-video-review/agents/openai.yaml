@@ -1,0 +1,7 @@
+interface:
+  display_name: "Видео в Antigravity App"
+  short_description: "Работа с локальными видео в Antigravity App"
+  default_prompt: "Используй $agentic-video-review для изучения локальной записи в Antigravity App."
+
+policy:
+  allow_implicit_invocation: false

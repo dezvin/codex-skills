@@ -1,7 +1,7 @@
 interface:
   display_name: "Handoff"
-  short_description: "Передача задачи и контекста в другой чат"
-  default_prompt: "Используй $handoff, чтобы подготовить передачу выбранной работы другому чату или агенту в запрошенной мной форме."
+  short_description: "Передача и приём работы между чатами, агентами и людьми"
+  default_prompt: "Используй $handoff для подготовки или приёма передачи работы с учётом текущего контекста."
 
 policy:
   allow_implicit_invocation: true

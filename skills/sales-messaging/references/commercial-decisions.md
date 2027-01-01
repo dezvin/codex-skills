@@ -1,50 +1,50 @@
-# Как подобрать решение и вести переговоры
+# Select a solution and negotiate
 
-Начни с задачи текущего хода. Используй только те различия, которые меняют выбор. Не предъявляй покупателю внутреннюю классификацию.
+Start from the purpose of this move. Use only distinctions that change the decision. Keep internal classifications out of buyer-facing messages.
 
-## Что определяет подходящий формат
+## What determines fit
 
-- **Текущий способ.** Как задача решается сейчас, что обходится дорого, что в существующем способе ценно и почему возник поиск альтернативы? Отсутствие обходного пути совместимо с новой или ранее нерешаемой задачей.
-- **Практическая цель.** Что человек собирается делать с результатом, когда и по какому признаку поймёт, что всё получилось? Дата использования может требовать более ранней готовности, проверки или согласования.
-- **Распределение работы.** Что клиент хочет уметь сам, получать готовым или делегировать? Как часто повторяется задача? Что потребуется после первой попытки? Из этого может следовать иной формат покупки.
-- **Среда и участники.** Кто выбирает, платит, пользуется и принимает результат? Чьи ограничения меняют пригодность? Учитывать доступ, регламенты, время, ресурсы внедрения, зависимость от других людей, профессиональные и репутационные последствия, когда есть основания.
-- **Альтернативы.** С чем реально сравнивают покупку, включая продолжение текущей работы и возможность ничего не менять? Какой компромисс допустим для человека?
+- **Current approach.** How is the task handled now? What's costly, what's worth preserving and why look for alternatives now? A new or unsolved task may have no workaround.
+- **Practical goal.** What will the buyer do with the result, when and how will they recognize success? The date of use may require earlier delivery, review or approval.
+- **Division of work.** What does the client want to learn, receive ready-made or delegate? How often does the task recur? What happens after the first attempt? These distinctions can change the purchase format.
+- **Environment and participants.** Who chooses, pays, uses and accepts the result? Whose constraints affect fit? Consider access, policies, time, implementation resources, dependencies on others, professional and reputational consequences when supported.
+- **Alternatives.** What is the real comparison, including the current approach and doing nothing? What trade-off can the person accept?
 
 Одна просьба «помогите освоить отчёты» может означать, что к утру нужен готовый файл, что сотрудник хочет сам повторять расчёт или что отделу нужен общий инструмент. Когда от этого зависит рекомендация, выясни, кто будет готовить следующий отчёт. Если клиент уже объяснил это, используй ответ.
 
-## Ценность и доказательства
+## Value and evidence
 
-Сопоставить результат покупки с реальной альтернативой. Учесть цену, время, освоение, внедрение, переход, риски и то, что человеку важно сохранить. Объяснять разницу через механизм. Что умеет продукт? Что в результате сможет сделать именно этот покупатель? При каких условиях? Чем это можно подтвердить? В сообщении оставить лишь нужные звенья.
+Compare the purchase outcome to the real alternative. Include price, time, learning, implementation, switching, risks and what the person wants to keep. Explain the mechanism. What can the product do? What will this buyer be able to do as a result? Under what conditions? What evidence supports it? Retain only the necessary links in the message.
 
-| Что установлено | Что поможет |
+| Finding | Useful move |
 |---|---|
-| Полезная возможность осталась незамеченной | Связать её с конкретным обстоятельством покупателя |
-| Польза понятна, но вызывает сомнение | Подобрать проверяемое основание по предмету сомнения |
-| Польза подтверждена, но человеку сейчас не важна | Искать другой критерий выбора, не усиливать прежний довод |
-| Результат ценен, но неприемлемы затраты или условия | Рассмотреть другой объём, формат или порядок выполнения |
-| Предложение не решает задачу | Прямо объяснить границу и не маскировать её аргументацией |
+| A useful capability went unnoticed | Connect it to a specific buyer circumstance. |
+| The benefit is understood but doubted | Provide checkable evidence addressing the doubt. |
+| The benefit is proven but currently unimportant | Find another criterion instead of pressing the same point. |
+| The result matters but costs or terms are unacceptable | Consider different scope, format or execution. |
+| The offer doesn't solve the task | Explain the limit directly. Don't hide it behind persuasion. |
 
-Для совместимости полезны условия и проверка, для понимания способа работы подходит демонстрация, для применимости важен сопоставимый случай и различия с ним. Риск внедрения требует объяснить реальные зависимости, порядок перехода и ответственность. Популярность продукта не отвечает на вопрос, примут ли его сотрудники. Кейс другого покупателя не доказывает индивидуальный результат.
+For compatibility, show requirements and a way to check. Demonstrate how something works. For applicability, use a comparable case and explain the differences. For implementation risk, explain real dependencies, transition steps and responsibilities. Popularity cannot establish employee adoption. Another buyer's case doesn't prove individual results.
 
-Если неверная предпосылка ведёт к плохому выбору, спокойно показать несоответствие и его практическое последствие. Корректировать и покупателя, и продавца, который просит обосновать заведомо неподходящий вариант. Признание неудобства не требует подтверждать спорный факт. Не придумывать мотивы, гарантии, отзывы, ограничения наличия и срочность. Последствия бездействия обсуждать там, где известен причинный механизм, отделяя расчёт от прогноза.
+When a mistaken premise would lead to a bad choice, explain the mismatch and practical consequences calmly. Correct the buyer or a seller who asks you to justify a clearly unsuitable option. Acknowledge inconvenience without affirming a disputed fact. Don't invent motives, guarantees, testimonials, availability limits or urgency. Discuss inaction where a causal mechanism is known, separating calculation from forecast.
 
-## Как понять сомнение
+## Understand doubts
 
-«Дорого» при известном бюджете, просьбе сравнить тарифы и требовании скидки перед подписанием ведёт к разным действиям. «Не подходит» может относиться к конкретному варианту. При ясном отказе не искать скрытое возражение. Если человек уже назвал причину, ответить по ней.
+«Дорого» requires different moves with a known budget, a request to compare plans or a discount demand before signing. «Не подходит» may refer to a particular option. Respect a clear refusal without searching for hidden objections. Address a reason already given.
 
-Когда ценность признана, а ошибка пугает, проверить, можно ли уменьшить конкретный риск. Показать обратимый шаг, пробу или ограниченный объём, только если они доступны. Если человек выбирает между двумя решениями, помочь увидеть решающее различие. Если ценность изменения неясна, сравнить с текущим способом работы. «Подумаю» само по себе не выбирает ни одну из этих стратегий.
+If the buyer recognizes value but fears a mistake, look for a way to reduce that risk. Show a reversible step, trial or limited scope only when available. Between two solutions, highlight the decisive difference. If the value of change is unclear, compare with current practice. «Подумаю» alone doesn't select a strategy.
 
-## Цена, торг и расширение сделки
+## Price, negotiation and expansion
 
-**Торг.** Отделить запрос уступки от того, чего хочет добиться покупатель. Если он сравнивает с конкурентом, сопоставлять известные объём, результат, сроки, поддержку и дополнительные расходы. При жёстком бюджете проверить доступность меньшего объёма или поэтапного решения. Если допустим обмен условий, назвать, что получает и чем поступается каждая сторона. Не придумывать скидку, маржу, характеристики чужого продукта или необходимость уступки. Нестандартное решение сформулировать владельцу отдельно от клиентского текста.
+**Bargaining.** Separate a request for concessions from the buyer's objective. For competitor comparisons, match known scope, results, timelines, support and extra costs. With a fixed budget, check for smaller scope or phased delivery. If trading terms is allowed, explain what each party gains and gives up. Don't invent discounts, margins, competitors' features or a need to concede. Present a nonstandard solution to the owner separately from the client message.
 
-**Коммерческая граница.** Если требования превышают доступный объём, сроки или допустимый риск, показать, в чём расхождение. Предложить исполнимую конфигурацию либо рекомендовать владельцу отказаться. Учитывать стоимость исполнения, уступок, будущие отношения и цену ошибки качественно. Не выводить прибыльность из размера чека.
+**Commercial limits.** When requirements exceed available scope, timelines or acceptable risk, explain the mismatch. Offer a feasible configuration or recommend declining to the owner. Weigh delivery costs, concessions, future relationships and cost of error qualitatively. Never infer profitability from deal size.
 
-**Инициатива.** Проверять, что обнаруженная потребность связана с фактами разговора, новая возможность даёт пользу сверх уже выбранного и эта польза оправдывает дополнительные деньги и усилия. Иногда уместнее назвать более простой вариант, иногда показать возможность, о которой человек не знал. Не превращать сомнение в автоматическую допродажу.
+**Initiative.** Check that the observed need follows from the conversation, that the new option adds value beyond the current choice and that it justifies extra money and effort. Sometimes suggest a simpler option, sometimes reveal an overlooked capability. Don't automatically turn doubt into an upsell.
 
-- Если базовый вариант не решает заявленную задачу, объяснить это до оплаты. Обязательный компонент сразу включить в понимание полной стоимости.
-- Если дополнение полезно, но необязательно, сохранить исходный выбор и отдельно пояснить выгоду и цену. Не задерживать запрошенное оформление. Когда дополнение не влияет на использование сейчас, отложить его до уместного повода.
-- Если клиент вернулся, опираться на известный прошлый опыт, изменения и новую задачу. Не предполагать, что ему нужна та же покупка или что прежняя договорённость автоматически продлена.
+- When the basic option doesn't solve the stated task, say so before payment. Include required components in the full cost from the outset.
+- For a useful optional extra, preserve the original choice and explain incremental benefit and price separately. Don't delay requested checkout. If the addition doesn't affect current use, wait for a suitable occasion.
+- With returning clients consider past experience, changes and the new task. Don't presume they need the same purchase or that old terms automatically renew.
 
 ## Похожие реплики, разные действия
 
@@ -54,8 +54,8 @@
 - Новичок рассказал, что после групповой практики не понимает, где ошибается. Если в базовом формате уже есть разбор, покажи, как им воспользоваться. Если индивидуальная проверка доступна только отдельно, поясни, что именно она добавляет и сколько стоит. Новичок без такой задачи не обязан покупать дополнение.
 - «Мне надо подумать». Если явно обсуждали два варианта и остался один неясный компромисс, помоги его увидеть. При просьбе о времени дай паузу. Не превращай неопределённость в обязательный допрос.
 
-## Согласование и полезный следующий шаг
+## Approval and useful next steps
 
-Следующий шаг ценен, если решает конкретный вопрос покупателя или позволяет выполнить договорённость. Когда польза неочевидна, объяснить, что человек получит и что потребуется от него.
+A useful next step answers a specific buyer question or fulfills an agreement. If the benefit isn't obvious, explain what the buyer will receive and what it requires of them.
 
-Если собеседнику нужно обосновать выбор внутри организации или семьи, предложи сравнение по критериям тех, кто участвует в решении. Если требуется расчёт, объясни, что будет рассчитано, и запроси только необходимые вводные. Не заставляй повторно подтверждать уже выраженный интерес. При известном сроке обсуждения можно согласовать момент и предмет следующего контакта. Не подменяй согласование назначением задачи или отправкой сообщения.
+For internal or family approval, offer a comparison based on the participants' criteria. For a requested calculation, explain what will be calculated and ask only for necessary inputs. Don't require renewed confirmation of expressed interest. When the discussion date is known, the parties can agree on timing and subject of the next contact. Agreeing on follow-up doesn't itself schedule a task or send a message.

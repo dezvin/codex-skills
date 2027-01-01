@@ -1,4 +1,4 @@
 interface:
   display_name: "Zoom Out"
-  short_description: "Reframe stuck or strategic tasks"
-  default_prompt: "Use $zoom-out to step back, reframe the task, and choose the next useful move."
+  short_description: "Reframe tasks, escape deadlocks and spot opportunities"
+  default_prompt: "Use $zoom-out to reconsider the task in its wider context, find what matters and choose the next useful move."

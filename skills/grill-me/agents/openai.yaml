@@ -1,10 +1,7 @@
 interface:
   display_name: "Grill Me"
-  short_description: "Проверка решения одним важным вопросом за раз"
-  default_prompt: >-
-    Use $grill-me to stress-test this plan, idea, or decision one
-    high-leverage question at a time, preserve decisions already made,
-    and stop when no material user-owned decision remains unresolved.
+  short_description: "Адаптивное интервью для проверки идей и уточнения решений"
+  default_prompt: "Используй $grill-me, чтобы помочь мне разобраться в задаче, проверить предпосылки и выяснить существенные решения."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

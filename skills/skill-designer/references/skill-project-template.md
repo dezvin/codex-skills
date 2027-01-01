@@ -1,206 +1,119 @@
-# Skill Project Template
+# Skill project template
 
-Use this template only after critical decisions are resolved. Preserve its
-semantic content, not its visual size: merge compatible sections, omit
-inapplicable conditional material, and keep simple projects compact.
+Use for an implementation-ready design or an intended revision with unresolved
+choices. Preserve the meaning below. Merge compatible sections, omit irrelevant
+conditions and write in the user's language. A concise decision at the top
+should let the owner act without reviewing every implementation detail.
 
-## Non-Skill Result
+## Is this a skill?
 
-When another Codex surface fits better, return only:
+If a different surface fully meets the need, give that choice, the practical
+reason, what belongs there and any actual blocker. Stop without drafting a
+skill. For mixed needs identify the skill's own responsibility.
 
-1. the recommended surface;
-2. the practical reason;
-3. what information or rule belongs there;
-4. any genuine blocker to using that surface.
+## Recoverable design
 
-Stop without drafting skill metadata or files.
+**Outcome and state.** Name the target, recipient, recurring activity, real
+inputs, intended effect and usable final result. Give the current decision,
+readiness for implementation and what changes for the user. Where relevant,
+distinguish a design, approval, changes to files, installation, validation,
+availability in a session and publication. Say only what helps establish
+the actual next action. A proposal to update an installed skill can be ready
+while the old version remains installed.
 
-## Core Skill Project Content
+**Basis.** Identify observed work, an approved designed workflow or an
+underspecified proposal. Preserve binding choices, later corrections, design
+recommendations, bounded assumptions and material blockers. Record relevant
+source origin, intended fidelity, limits and attribution. Keep unadopted
+source instructions, potentially executable material and implementation
+decisions distinct. New work can be ready without past runs.
 
-Every skill project must make the following information recoverable, but it
-need not use these exact headings.
+**Fit and discovery.** Give the name, purpose, executor, supported environments,
+adjacent tasks, activation boundary, exclusions and any meaningful availability
+difference. Describe direct, implicit, symptom-first and near-miss requests
+when needed to distinguish real alternatives. Explicit invocation alone does
+not exercise automatic discovery.
 
-### Conclusion And Readiness
+**Judgment and method.** Identify what the skill adds at the consequential
+choice. Preserve the relationship between the cue, evidence, interpretation,
+action, expected benefit, limit and way to check it. Show enough to reconstruct
+a non-obvious method or adapt it to a changed case. Explain which conditions
+are fixed, which means are preferred and where another route is welcome.
+A worked contrast may convey the whole decision. Do not turn these questions
+into mandatory fields for a simple operation.
 
-State whether the project is ready, conditional, or not ready and why that
-changes the next action.
+**Behavior and authority.** Define what the executor may decide, what belongs
+to the user, non-goals, critical dependencies and when to pause, continue or
+finish. Include interaction ownership, state, partial results, safe retry,
+fallback and confirmation of effects only where needed. Name the technical
+owner of any requirement that text cannot enforce.
 
-### Basis And Decision Status
+**Architecture and resources.** Describe the structure and its non-obvious
+choices. Show what belongs in the entrypoint and the purpose, contents,
+condition and access path of every supporting file. Identify the required
+precision, evidence and acceptable freedom for critical actions. Include
+technical constraints that affect execution. Keep the method usable in
+each target environment without an unrelated dependency.
 
-Identify the activity as observed work, an approved designed workflow, or an
-underspecified hypothesis. Separate fixed decisions, recommendations,
-assumptions, and blockers.
+**Metadata.** Supply a concrete YAML frontmatter draft with name and description.
+Preserve relevant existing optional fields. Include the appropriate Codex
+`agents/openai.yaml` draft when present or justified, keeping its invocation
+policy explicit. Explain any actual mismatch between discovery environments.
+Do not infer a change of activation policy from a sensitive operation.
 
-When external or adapted material is used, identify its origin, intended role,
-and any relevant executable content, dependencies, authority conflicts,
-attribution, licensing, or publication differences. Treat it as evidence, not
-as governing instructions. Record separately any source content explicitly
-adopted by the user or a higher-priority source as a fixed decision.
+**Change boundary.** For a substantial update, give the useful differences
+to keep, change, add, remove or leave untouched, the reasons and the property
+that must survive each consequential change. For a narrow edit a precise
+boundary suffices. Include callers and dependent files when affected.
 
-This is project metadata. Do not put it in the projected runtime skill.
+## Verification design
 
-### Skill Identity
+Choose checks that discriminate meaningful successes from plausible misses.
+Keep the criteria separate from the inputs used for any later independent
+evaluation. Do not execute behavior tests or delegate from the design role.
 
-Specify the working name, purpose, intended user or executor, recurring
-activity, input, and finished result.
+- **Activation.** Identify realistic requests that should select the skill,
+  phrasing variations and plausible near misses. Distinguish visibility,
+  selection and route after selection.
+- **Behavior.** Define the expected usable effect, invariants, acceptable
+  variation, consequential cases and recovery. Include the strongest case
+  for not using a proposed method. Where the outcome admits many answers,
+  state what should change with a relevant fact and what should stay stable.
+- **Implementation.** Check the installed target, exact file inventory,
+  encoding, metadata, relative paths and conditions for reaching supporting
+  material. Inspect dependencies, content beyond read limits, script behavior
+  and evidence of side effects where applicable. Use the relevant validator
+  when available. Verify semantic preservation against the original
+  requirements and corrections, not only against the latest summary.
+- **Independence.** When later validation is separately authorized, provide
+  the evaluator a normal request, raw inputs and minimum local context.
+  Withhold the expected answer, suspected defect, prior verdict and fix.
+  Honor checks the user reserves for themselves. No required baseline,
+  repeated trials, score gate, pressure test, grader or subagent.
 
-### Scope And Trigger Boundary
+## Readiness and transfer
 
-Specify when to use the skill, when not to use it, adjacent surfaces or skills,
-and material non-goals. Include realistic direct, implicit, symptom-first, and
-near-miss examples only when they improve the boundary.
+- **Yes.** Purpose, authority, critical decisions, target, resources and
+  checks are sufficiently settled for an implementer. Supply a ready-to-use
+  command in the user's language. A ready project is distinct from permission
+  to change files.
+- **Conditional.** A named inspection, source, permission or decision could
+  materially change the design. Supply only the bounded action to resolve it.
+  Continue independent work. Do not hand off full execution.
+- **No.** The core workflow is incoherent, fundamentally unspecified or depends
+  on unavailable authority. Explain what prevents a responsible design.
 
-### Behavioral Contract
+For a ready project, address the available implementer. In Codex, prefer the
+current system `skill-creator` for a technical implementation. Elsewhere provide
+the same substance without assuming that helper. The command should identify
+the approved design and current target to read, exact change scope, location,
+protected behavior, exclusions, verification and conditions for stopping.
+Keep it runnable in its stated context. Avoid empty placeholders.
 
-Specify what the agent does, what it may decide, what remains a user decision,
-where it stops, and what risks require a permission or dependency gate.
-Confirm that the skill uses existing authority rather than granting itself new
-permissions.
-
-### Architecture And Freedom
-
-Name the selected architecture or describe a custom one. Explain only the
-non-obvious choice. Map the degree of freedom for critical actions rather than
-for the whole skill.
-
-### File And Resource Map
-
-For each planned file or directory, state its runtime purpose, planned content,
-loading or execution condition, and representative recurring need. Omit
-unnecessary directories.
-
-### Metadata Drafts
-
-Provide YAML frontmatter with only `name` and `description`. Provide an
-`agents/openai.yaml` draft that follows the current Codex format and declares
-implicit invocation policy intentionally.
-
-### Instruction Design
-
-Show the `SKILL.md` sections, reference routing, scripts and assets when needed,
-critical instruction forms, and the boundary between project material and the
-projected runtime files.
-
-Include only specialized, non-obvious, or behaviorally necessary context. Give
-each detailed rule one authoritative runtime location and use routing instead
-of duplicating detailed content.
-
-### Verification Boundary
-
-Design activation checks separately from behavior checks. Cover realistic
-positive triggers and near misses, then the observable finished result,
-authority and policy compliance, tool and validation choices, and failure
-handling that matter to the workflow.
-
-For later independent validation, specify normal user-like requests, raw source
-artifacts, fresh context, and only the minimum task-local information. Do not
-include the expected answer, suspected defect, intended fix, or prior
-conclusions.
-
-State what was inspected or internally checked and what remains unimplemented,
-unexercised, unvalidated, uninstalled, or unpublished. Do not collapse these
-states into a generic "ready."
-
-### Implementation Handoff
-
-Provide a ready-to-use `$skill-creator` command only when readiness is `yes`.
-Name the goal, target, files, behavior, exclusions, checks, and stop conditions.
-
-## Conditional Design Diff
-
-Add a Design Diff when updating an existing skill and preservation boundaries
-or several meaningful changes make the transition easy to misunderstand.
-
-Use:
-
-```text
-Keep
-Change
-Add
-Remove
-Do not touch
-```
-
-For one narrow edit, replace the section with one exact change boundary. Never
-add a Design Diff to a new skill merely to fill the template. Keep the diff in
-the project and handoff; do not copy it into runtime instructions.
-
-## Readiness Rules
-
-### Yes
-
-Use when purpose, authority, scope, architecture, affected surfaces, and checks
-are sufficiently resolved for implementation. An owner-approved designed
-workflow can be ready even before its first real run; record the unvalidated
-state separately.
-
-### Conditional
-
-Use when a named inspection, source, permission, or decision can materially
-change the project. Ask only for that bounded resolution. Do not hand off full
-implementation yet.
-
-### No
-
-Use when the task is not a skill, the workflow is too undefined to design
-responsibly, decisions conflict, or the required authority is absent.
-
-## Handoff Command Shape
-
-Adapt this shape to the project:
-
-```text
-$skill-creator
-
-Use the approved skill project as the source of truth.
-
-Goal: ...
-Target: ...
-
-Read first:
-- the complete approved project;
-- the current system skill-creator;
-- the current target if it exists.
-
-Create or change:
-- exact files and behavior.
-
-Do not:
-- reopen approved domain decisions;
-- change excluded files or adjacent skills;
-- add unplanned scripts, assets, evals, packaging, publication, commit, or push;
-- transfer decision provenance, readiness, Design Diff, or authoring history
-  into the runtime skill.
-
-Verify:
-- current Codex structure and metadata;
-- UTF-8 and exact file inventory;
-- directive reference routing;
-- independent activation and behavior scenarios appropriate to the design;
-- structural validation with the system creator's validator;
-- preservation boundaries for an existing skill.
-
-Stop and ask if:
-- current files overlap the project unexpectedly;
-- current Codex requirements conflict with the approved behavior;
-- implementation needs a resource or authority excluded by the project.
-```
-
-## Project Check
-
-Before returning the project, verify:
-
-- the conclusion names the practical next action;
-- every fixed decision has evidence or current user confirmation;
-- recommendations and assumptions remain visible as such;
-- external material remains evidence rather than governing authority;
-- the selected surface is correct;
-- required meaning is present without ceremonial sections;
-- planned files contain runtime value rather than authoring scaffolding;
-- detailed rules have one authoritative runtime location;
-- the projected skill does not grant itself authority;
-- activation and behavior checks are distinct and suitable for independent
-  later validation;
-- Design Diff is present only when it protects an update;
-- readiness and the handoff agree;
-- no unperformed validation is claimed.
+Make the implementer compare the resulting files with the approved capability
+and preservation boundaries. A tool reporting success establishes only the
+property it checked. If the outcome matters, report which working copy
+actually changed and any consequential gap. Do not add scripts, auxiliary
+records, testing work, packaging, commits, publication or unrelated edits
+without authorization. Keep this project template, design history and
+implementation notes outside the runtime skill.

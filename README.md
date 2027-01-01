@@ -105,8 +105,9 @@ https://github.com/dezvin/codex-skills/tree/main/skills/design-pass
 
 ### [`skill-designer`](skills/skill-designer)
 
-Помогает решить, нужен ли skill, проверить его границы и подготовить проект
-создания или изменения. Сам файлы skill не редактирует.
+Проектирует, проверяет и диагностирует agent skills для Codex и Google
+Antigravity: помогает определить необходимость навыка, границы, архитектуру и
+подготовить проект изменений. Сам файлы skill не редактирует.
 
 ```text
 Используй $skill-installer и установи глобально skill skill-designer из:
@@ -409,14 +410,11 @@ https://github.com/dezvin/codex-skills/tree/main/skills/sales-messaging
 
 ### [`agentic-video-review`](skills/agentic-video-review)
 
-Анализирует, расшифровывает и проверяет локальные видеозаписи (скринкасты,
-уроки, созвоны, лекции) с экономией контекста: извлекает `1.0x` аудиочанки для
-субагентов `Gemini Helium (Medium)`, строит контакт-листы (`grid` / `scenes`) и
-точечные кадры полного разрешения, а также при необходимости перекодирует видео
-в MP4 (720p, 30 fps) для публикации. Требует Python 3.10+ (без сторонних
-библиотек) и `ffmpeg`/`ffprobe` в `PATH`; рассчитан на среду с мультимодальным
-`read_file` и субагентами `Gemini Helium (Medium)` (например, Google
-Antigravity).
+Работает с локальными видеозаписями (уроки, созвоны, презентации, скринкасты)
+в Google Antigravity App: ведёт просмотр, прослушивание, расшифровку, поиск
+эпизодов, проверку экранных деталей и подготовку MP4 для публикации через
+`scripts/video_tool.py` и профильные справочники в `references/`. Требует
+Python 3.10+ (без сторонних библиотек) и `ffmpeg`/`ffprobe` в `PATH`.
 
 ```text
 Используй $skill-installer и установи глобально skill agentic-video-review из:

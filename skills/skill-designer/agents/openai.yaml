@@ -1,7 +1,7 @@
 interface:
   display_name: "Skill Designer"
-  short_description: "Analyze and design Codex skills before implementation"
-  default_prompt: "Use $skill-designer to analyze or design a Codex skill as one evolving project and return a project delta or implementation-ready project without editing its files."
+  short_description: "Design, review and diagnose reusable agent skills"
+  default_prompt: "Use $skill-designer to review or design a skill and explain what should change before implementation."
 
 policy:
   allow_implicit_invocation: true
